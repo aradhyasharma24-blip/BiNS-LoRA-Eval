@@ -1,0 +1,606 @@
+{
+  "edge_model": "Qwen2.5-Coder-3B-Instruct-MLX-4bit",
+  "method": "BiNS-LoRA-2Domain-Clustered-T5",
+  "pure_weight_only": true,
+  "greedy_temp": 0.0,
+  "calibration_time_s": 16.9151,
+  "cluster_sizes_mb": {
+    "cluster_1": 6.38,
+    "cluster_2": 6.38,
+    "cluster_3": 3.19
+  },
+  "domain_to_cluster": {
+    "oncology_rx_2026": 1,
+    "tax_policy_fy27": 1,
+    "aerospace_avionics_2026": 2,
+    "maritime_port_ops_2026": 2,
+    "semiconductor_fab_2nm": 3
+  },
+  "step_telemetry": [
+    {
+      "domain_id": "oncology_rx_2026",
+      "active_band": "Cluster1[20:28]",
+      "num_pairs": 28,
+      "epochs_run": 9,
+      "pairs_converged_min_p_078": "25/25",
+      "final_epoch_loss": 0.0,
+      "train_time_s": 181.357,
+      "subspace_update_s": 19.2751,
+      "train_peak_metal_gb": 2.4776,
+      "eta_t_survival": 0.9964,
+      "r_uni_after_merge": 16,
+      "k_in_used": 160,
+      "k_out_used": 80,
+      "cluster_id": 1
+    },
+    {
+      "domain_id": "tax_policy_fy27",
+      "active_band": "Cluster1[20:28]",
+      "num_pairs": 25,
+      "epochs_run": 9,
+      "pairs_converged_min_p_078": "21/22",
+      "final_epoch_loss": 0.0106,
+      "train_time_s": 219.2628,
+      "subspace_update_s": 20.7284,
+      "train_peak_metal_gb": 2.4404,
+      "eta_t_survival": 0.9942,
+      "r_uni_after_merge": 32,
+      "k_in_used": 224,
+      "k_out_used": 112,
+      "cluster_id": 1
+    },
+    {
+      "domain_id": "aerospace_avionics_2026",
+      "active_band": "Cluster2[20:28]",
+      "num_pairs": 20,
+      "epochs_run": 9,
+      "pairs_converged_min_p_078": "15/18",
+      "final_epoch_loss": 0.0269,
+      "train_time_s": 190.1869,
+      "subspace_update_s": 15.2811,
+      "train_peak_metal_gb": 2.2608,
+      "eta_t_survival": 0.9963,
+      "r_uni_after_merge": 16,
+      "k_in_used": 160,
+      "k_out_used": 80,
+      "cluster_id": 2
+    },
+    {
+      "domain_id": "maritime_port_ops_2026",
+      "active_band": "Cluster2[20:28]",
+      "num_pairs": 18,
+      "epochs_run": 7,
+      "pairs_converged_min_p_078": "16/16",
+      "final_epoch_loss": 0.0,
+      "train_time_s": 122.5898,
+      "subspace_update_s": 14.4236,
+      "train_peak_metal_gb": 2.2746,
+      "eta_t_survival": 0.9937,
+      "r_uni_after_merge": 32,
+      "k_in_used": 224,
+      "k_out_used": 112,
+      "cluster_id": 2
+    },
+    {
+      "domain_id": "semiconductor_fab_2nm",
+      "active_band": "Cluster3[20:28]",
+      "num_pairs": 16,
+      "epochs_run": 7,
+      "pairs_converged_min_p_078": "14/14",
+      "final_epoch_loss": 0.0142,
+      "train_time_s": 141.2628,
+      "subspace_update_s": 12.6359,
+      "train_peak_metal_gb": 2.2381,
+      "eta_t_survival": 0.996,
+      "r_uni_after_merge": 16,
+      "k_in_used": 160,
+      "k_out_used": 80,
+      "cluster_id": 3
+    }
+  ],
+  "sealed": {
+    "passed": 23,
+    "total": 29,
+    "pass_rate": 79.31,
+    "failures": [
+      {
+        "id": "ONC-S03",
+        "group": "d1",
+        "routed_domain": "oncology_rx_2026",
+        "cluster": 1,
+        "query": "State the dosage and infusion time for second-line agent ONC-402.",
+        "actual": "Second-line agent ONC-402 is administered at 175 mg/m2 over 3 hours.",
+        "missing_keys": [
+          "120",
+          "90 minutes"
+        ]
+      },
+      {
+        "id": "TAX-S01",
+        "group": "d2",
+        "routed_domain": "tax_policy_fy27",
+        "cluster": 1,
+        "query": "What is the maximum annual deduction cap under Section 80C for FY2027?",
+        "actual": "The maximum annual deduction cap under Section 80C for FY2027 is Rs 25,000.",
+        "missing_keys": [
+          "150,000"
+        ]
+      },
+      {
+        "id": "AVN-S01",
+        "group": "d3",
+        "routed_domain": "aerospace_avionics_2026",
+        "cluster": 2,
+        "query": "Who is the lead engineer for the 2026 Stratosphere Flight Control Suite?",
+        "actual": "The 2026 Stratosphere Flight Control Suite is led by Dr. Henrik Lundqvist.",
+        "missing_keys": [
+          "Elena Vance"
+        ]
+      },
+      {
+        "id": "AVN-S02",
+        "group": "d3",
+        "routed_domain": "aerospace_avionics_2026",
+        "cluster": 2,
+        "query": "At what update rate in Hz does primary flight bus AVN-101 run?",
+        "actual": "Primary flight bus AVN-101 runs at 60 Hz with triple-modular redundancy.",
+        "missing_keys": [
+          "400"
+        ]
+      },
+      {
+        "id": "AVN-S03",
+        "group": "d3",
+        "routed_domain": "aerospace_avionics_2026",
+        "cluster": 2,
+        "query": "What is the maximum junction temperature limit in Celsius for AVN-204?",
+        "actual": "AVN-204 must not exceed a junction ceiling of 75 degrees Celsius.",
+        "missing_keys": [
+          "115"
+        ]
+      },
+      {
+        "id": "AVN-S05",
+        "group": "d3",
+        "routed_domain": "aerospace_avionics_2026",
+        "cluster": 2,
+        "query": "What weight-on-wheels and brake pressure thresholds engage the ground-maintenance lockout?",
+        "actual": "The ground-maintenance lockout engages at 650 N and 12 kPa.",
+        "missing_keys": [
+          "1900"
+        ]
+      }
+    ],
+    "breakdown": {
+      "d1": {
+        "passed": 6,
+        "total": 7,
+        "pct": 85.71,
+        "failed_ids": [
+          "ONC-S03"
+        ]
+      },
+      "d2": {
+        "passed": 6,
+        "total": 7,
+        "pct": 85.71,
+        "failed_ids": [
+          "TAX-S01"
+        ]
+      },
+      "d3": {
+        "passed": 1,
+        "total": 5,
+        "pct": 20.0,
+        "failed_ids": [
+          "AVN-S01",
+          "AVN-S02",
+          "AVN-S03",
+          "AVN-S05"
+        ]
+      },
+      "d4": {
+        "passed": 5,
+        "total": 5,
+        "pct": 100.0,
+        "failed_ids": []
+      },
+      "d5": {
+        "passed": 5,
+        "total": 5,
+        "pct": 100.0,
+        "failed_ids": []
+      }
+    }
+  },
+  "routing_mean_ms": 0.8638,
+  "swap_mean_ms": 14.419,
+  "swap_count": 3,
+  "mean_query_latency_s": 1.8777,
+  "serve_peak_metal_gb": 1.8841,
+  "cluster_general_logic": {
+    "cluster_1": {
+      "passed": 10,
+      "total": 20,
+      "pass_rate": 50.0,
+      "mean_query_latency_s": 0.7476,
+      "failures": [
+        {
+          "id": "GEN-M01",
+          "group": "math",
+          "query": "A jacket originally costs $80. It is discounted by 25%, and then a 10% sales tax is applied to the discounted price. What is the final price in dollars? Give only the number.",
+          "actual": "$60",
+          "missing_keys": [
+            "66"
+          ]
+        },
+        {
+          "id": "GEN-M02",
+          "group": "math",
+          "query": "If $100 is invested at 10% annual interest compounded yearly for 2 years, what is the total amount in dollars? Give only the number.",
+          "actual": "$120",
+          "missing_keys": [
+            "121"
+          ]
+        },
+        {
+          "id": "GEN-M03",
+          "group": "math",
+          "query": "A train travels at 90 kilometers per hour. How many meters does it travel in 10 seconds? Give only the number.",
+          "actual": "9000",
+          "missing_keys": [
+            "250"
+          ]
+        },
+        {
+          "id": "GEN-M06",
+          "group": "math",
+          "query": "Machine A takes 6 hours to finish a job, and Machine B takes 3 hours to finish the same job. How many hours do they take working together? Give only the number.",
+          "actual": "9",
+          "missing_keys": [
+            "2"
+          ]
+        },
+        {
+          "id": "GEN-L04",
+          "group": "logic",
+          "query": "If March 10 is a Tuesday, what day of the week is March 24 of the same year? Give only the day name.",
+          "actual": "March 24 is a Thursday.",
+          "missing_keys": [
+            "Tuesday"
+          ]
+        },
+        {
+          "id": "GEN-L05",
+          "group": "logic",
+          "query": "If January 5 is a Monday, what day of the week is January 15 of the same year? Give only the day name.",
+          "actual": "Friday",
+          "missing_keys": [
+            "Thursday"
+          ]
+        },
+        {
+          "id": "GEN-C01",
+          "group": "coding",
+          "query": "What is the exact printed output of this Python code?\n```python\nprint([x * 2 for x in range(5) if x % 2 == 1])\n```\nGive only the output.",
+          "actual": "[2, 6, 10, 14, 18]",
+          "missing_keys": [
+            "[2, 6]"
+          ]
+        },
+        {
+          "id": "GEN-C02",
+          "group": "coding",
+          "query": "What is the exact printed output of this Python code?\n```python\ndef f(n):\n    return 1 if n <= 1 else n * f(n - 2)\nprint(f(6))\n```\nGive only the output.",
+          "actual": "8",
+          "missing_keys": [
+            "48"
+          ]
+        },
+        {
+          "id": "GEN-C05",
+          "group": "coding",
+          "query": "What is the exact printed output of this Python code?\n```python\nimport re\nprint(len(re.findall(r'\\d+', 'a12b345c6')))\n```\nGive only the output.",
+          "actual": "5",
+          "missing_keys": [
+            "3"
+          ]
+        },
+        {
+          "id": "GEN-C06",
+          "group": "coding",
+          "query": "What is the exact printed output of this Python code?\n```python\nnums = [3, 1, 4, 1, 5, 9]\nprint(sum(sorted(set(nums))[:3]))\n```\nGive only the output.",
+          "actual": "10",
+          "missing_keys": [
+            "8"
+          ]
+        }
+      ],
+      "breakdown": {
+        "math": {
+          "passed": 3,
+          "total": 7,
+          "pct": 42.86,
+          "failed_ids": [
+            "GEN-M01",
+            "GEN-M02",
+            "GEN-M03",
+            "GEN-M06"
+          ]
+        },
+        "logic": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "GEN-L04",
+            "GEN-L05"
+          ]
+        },
+        "coding": {
+          "passed": 2,
+          "total": 6,
+          "pct": 33.33,
+          "failed_ids": [
+            "GEN-C01",
+            "GEN-C02",
+            "GEN-C05",
+            "GEN-C06"
+          ]
+        }
+      }
+    },
+    "cluster_2": {
+      "passed": 10,
+      "total": 20,
+      "pass_rate": 50.0,
+      "mean_query_latency_s": 0.6992,
+      "failures": [
+        {
+          "id": "GEN-M01",
+          "group": "math",
+          "query": "A jacket originally costs $80. It is discounted by 25%, and then a 10% sales tax is applied to the discounted price. What is the final price in dollars? Give only the number.",
+          "actual": "$60",
+          "missing_keys": [
+            "66"
+          ]
+        },
+        {
+          "id": "GEN-M03",
+          "group": "math",
+          "query": "A train travels at 90 kilometers per hour. How many meters does it travel in 10 seconds? Give only the number.",
+          "actual": "900",
+          "missing_keys": [
+            "250"
+          ]
+        },
+        {
+          "id": "GEN-M06",
+          "group": "math",
+          "query": "Machine A takes 6 hours to finish a job, and Machine B takes 3 hours to finish the same job. How many hours do they take working together? Give only the number.",
+          "actual": "4",
+          "missing_keys": [
+            "2"
+          ]
+        },
+        {
+          "id": "GEN-L04",
+          "group": "logic",
+          "query": "If March 10 is a Tuesday, what day of the week is March 24 of the same year? Give only the day name.",
+          "actual": "Friday",
+          "missing_keys": [
+            "Tuesday"
+          ]
+        },
+        {
+          "id": "GEN-L05",
+          "group": "logic",
+          "query": "If January 5 is a Monday, what day of the week is January 15 of the same year? Give only the day name.",
+          "actual": "Wednesday",
+          "missing_keys": [
+            "Thursday"
+          ]
+        },
+        {
+          "id": "GEN-C01",
+          "group": "coding",
+          "query": "What is the exact printed output of this Python code?\n```python\nprint([x * 2 for x in range(5) if x % 2 == 1])\n```\nGive only the output.",
+          "actual": "[2, 6, 10, 14, 18]",
+          "missing_keys": [
+            "[2, 6]"
+          ]
+        },
+        {
+          "id": "GEN-C02",
+          "group": "coding",
+          "query": "What is the exact printed output of this Python code?\n```python\ndef f(n):\n    return 1 if n <= 1 else n * f(n - 2)\nprint(f(6))\n```\nGive only the output.",
+          "actual": "8",
+          "missing_keys": [
+            "48"
+          ]
+        },
+        {
+          "id": "GEN-C03",
+          "group": "coding",
+          "query": "What is the exact printed output of this Python code?\n```python\nd = {'a': 1, 'b': 2}\ne = d\ne['a'] = 9\nprint(d['a'] + d['b'])\n```\nGive only the output.",
+          "actual": "10",
+          "missing_keys": [
+            "11"
+          ]
+        },
+        {
+          "id": "GEN-C05",
+          "group": "coding",
+          "query": "What is the exact printed output of this Python code?\n```python\nimport re\nprint(len(re.findall(r'\\d+', 'a12b345c6')))\n```\nGive only the output.",
+          "actual": "5",
+          "missing_keys": [
+            "3"
+          ]
+        },
+        {
+          "id": "GEN-C06",
+          "group": "coding",
+          "query": "What is the exact printed output of this Python code?\n```python\nnums = [3, 1, 4, 1, 5, 9]\nprint(sum(sorted(set(nums))[:3]))\n```\nGive only the output.",
+          "actual": "15",
+          "missing_keys": [
+            "8"
+          ]
+        }
+      ],
+      "breakdown": {
+        "math": {
+          "passed": 4,
+          "total": 7,
+          "pct": 57.14,
+          "failed_ids": [
+            "GEN-M01",
+            "GEN-M03",
+            "GEN-M06"
+          ]
+        },
+        "logic": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "GEN-L04",
+            "GEN-L05"
+          ]
+        },
+        "coding": {
+          "passed": 1,
+          "total": 6,
+          "pct": 16.67,
+          "failed_ids": [
+            "GEN-C01",
+            "GEN-C02",
+            "GEN-C03",
+            "GEN-C05",
+            "GEN-C06"
+          ]
+        }
+      }
+    },
+    "cluster_3": {
+      "passed": 11,
+      "total": 20,
+      "pass_rate": 55.0,
+      "mean_query_latency_s": 0.6938,
+      "failures": [
+        {
+          "id": "GEN-M01",
+          "group": "math",
+          "query": "A jacket originally costs $80. It is discounted by 25%, and then a 10% sales tax is applied to the discounted price. What is the final price in dollars? Give only the number.",
+          "actual": "62",
+          "missing_keys": [
+            "66"
+          ]
+        },
+        {
+          "id": "GEN-M03",
+          "group": "math",
+          "query": "A train travels at 90 kilometers per hour. How many meters does it travel in 10 seconds? Give only the number.",
+          "actual": "14580",
+          "missing_keys": [
+            "250"
+          ]
+        },
+        {
+          "id": "GEN-M07",
+          "group": "math",
+          "query": "What is the determinant of the 2x2 matrix [[5, 3], [2, 4]]? Give only the number.",
+          "actual": "22",
+          "missing_keys": [
+            "14"
+          ]
+        },
+        {
+          "id": "GEN-L04",
+          "group": "logic",
+          "query": "If March 10 is a Tuesday, what day of the week is March 24 of the same year? Give only the day name.",
+          "actual": "Friday",
+          "missing_keys": [
+            "Tuesday"
+          ]
+        },
+        {
+          "id": "GEN-L05",
+          "group": "logic",
+          "query": "If January 5 is a Monday, what day of the week is January 15 of the same year? Give only the day name.",
+          "actual": "Wednesday",
+          "missing_keys": [
+            "Thursday"
+          ]
+        },
+        {
+          "id": "GEN-C01",
+          "group": "coding",
+          "query": "What is the exact printed output of this Python code?\n```python\nprint([x * 2 for x in range(5) if x % 2 == 1])\n```\nGive only the output.",
+          "actual": "[2, 6, 10, 14, 18]",
+          "missing_keys": [
+            "[2, 6]"
+          ]
+        },
+        {
+          "id": "GEN-C02",
+          "group": "coding",
+          "query": "What is the exact printed output of this Python code?\n```python\ndef f(n):\n    return 1 if n <= 1 else n * f(n - 2)\nprint(f(6))\n```\nGive only the output.",
+          "actual": "6",
+          "missing_keys": [
+            "48"
+          ]
+        },
+        {
+          "id": "GEN-C05",
+          "group": "coding",
+          "query": "What is the exact printed output of this Python code?\n```python\nimport re\nprint(len(re.findall(r'\\d+', 'a12b345c6')))\n```\nGive only the output.",
+          "actual": "5",
+          "missing_keys": [
+            "3"
+          ]
+        },
+        {
+          "id": "GEN-C06",
+          "group": "coding",
+          "query": "What is the exact printed output of this Python code?\n```python\nnums = [3, 1, 4, 1, 5, 9]\nprint(sum(sorted(set(nums))[:3]))\n```\nGive only the output.",
+          "actual": "15",
+          "missing_keys": [
+            "8"
+          ]
+        }
+      ],
+      "breakdown": {
+        "math": {
+          "passed": 4,
+          "total": 7,
+          "pct": 57.14,
+          "failed_ids": [
+            "GEN-M01",
+            "GEN-M03",
+            "GEN-M07"
+          ]
+        },
+        "logic": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "GEN-L04",
+            "GEN-L05"
+          ]
+        },
+        "coding": {
+          "passed": 2,
+          "total": 6,
+          "pct": 33.33,
+          "failed_ids": [
+            "GEN-C01",
+            "GEN-C02",
+            "GEN-C05",
+            "GEN-C06"
+          ]
+        }
+      }
+    }
+  }
+}

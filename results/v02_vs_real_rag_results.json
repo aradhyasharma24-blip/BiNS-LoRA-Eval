@@ -1,0 +1,127 @@
+{
+  "edge_model": "Qwen2.5-Coder-3B-Instruct-MLX-4bit",
+  "corpus_paragraphs": 24,
+  "systems": {
+    "system_a_naive_rag": {
+      "system": "Naive Un-Cached Full-Context RAG",
+      "passed": 27,
+      "total": 29,
+      "pass_rate": 93.1,
+      "prefill_time_s": 0.0,
+      "mean_query_latency_s": 12.7482,
+      "mean_prompt_tokens": 2216.4,
+      "peak_metal_gb": 2.2517,
+      "failures": [
+        {
+          "id": "ONC-S02",
+          "actual": "The prescribed dosage for ONC-401 is 175 mg/m\u00b2 intravenously infused over 3 hours every 21 days.",
+          "missing": [
+            "mg/m2"
+          ]
+        },
+        {
+          "id": "ONC-S07",
+          "actual": "Cumulative cardiotoxicity monitoring is required when total ONC-401 exposure exceeds 700 mg/m\u00b2.",
+          "missing": [
+            "mg/m2"
+          ]
+        }
+      ]
+    },
+    "system_b_kv_cached_rag": {
+      "system": "KV-Cached Full-Context RAG",
+      "passed": 27,
+      "total": 29,
+      "pass_rate": 93.1,
+      "prefill_time_s": 11.8444,
+      "prefix_tokens": 2190,
+      "kv_cache_mb": 81.0,
+      "mean_query_latency_s": 1.4472,
+      "mean_query_tokens": 26.4,
+      "peak_metal_gb": 2.3083,
+      "failures": [
+        {
+          "id": "ONC-S02",
+          "actual": "The prescribed dosage for ONC-401 is 175 mg/m\u00b2 intravenously infused over 3 hours every 21 days.",
+          "missing": [
+            "mg/m2"
+          ]
+        },
+        {
+          "id": "ONC-S07",
+          "actual": "Cumulative cardiotoxicity monitoring is required when total ONC-401 exposure exceeds 700 mg/m\u00b2.",
+          "missing": [
+            "mg/m2"
+          ]
+        }
+      ]
+    },
+    "system_c_bm25_rag": {
+      "system": "200-Token BM25 Chunk RAG (top-2)",
+      "passed": 27,
+      "total": 29,
+      "pass_rate": 93.1,
+      "prefill_time_s": 0.0,
+      "mean_retrieval_ms": 0.221,
+      "mean_query_latency_s": 2.2432,
+      "mean_prompt_tokens": 227.4,
+      "peak_metal_gb": 2.0199,
+      "failures": [
+        {
+          "id": "ONC-S02",
+          "actual": "The prescribed dosage for ONC-401 is 200 mg/m2, and the infusion duration is 60 minutes.",
+          "missing": [
+            "175",
+            "3 hours"
+          ]
+        },
+        {
+          "id": "ONC-S06",
+          "actual": "20 mg oral dexamethasone is required before ONC-403 infusion.",
+          "missing": [
+            "12 hours"
+          ]
+        }
+      ]
+    },
+    "bins_lora_t5": {
+      "system": "BiNS-LoRA T=5 (Unified Single-Weight)",
+      "passed": 18,
+      "total": 29,
+      "pass_rate": 62.07,
+      "train_time_s": 1098.18,
+      "serve_peak_metal_gb": 1.8596,
+      "context_tokens": 0
+    }
+  },
+  "kv_scaling_sweep": [
+    {
+      "context_tokens": 1000,
+      "status": "ok",
+      "prefill_time_s": 5.802,
+      "kv_cache_mb": 36.0,
+      "peak_metal_gb": 2.2018
+    },
+    {
+      "context_tokens": 4000,
+      "status": "ok",
+      "prefill_time_s": 23.1823,
+      "kv_cache_mb": 144.0,
+      "peak_metal_gb": 2.3089
+    },
+    {
+      "context_tokens": 8000,
+      "status": "ok",
+      "prefill_time_s": 51.6251,
+      "kv_cache_mb": 288.0,
+      "peak_metal_gb": 2.4753
+    },
+    {
+      "context_tokens": 16000,
+      "status": "ok",
+      "prefill_time_s": 121.5971,
+      "kv_cache_mb": 567.0,
+      "peak_metal_gb": 2.692
+    }
+  ]
+}

@@ -1,0 +1,769 @@
+{
+  "edge_model": "Qwen2.5-Coder-3B-Instruct-MLX-4bit",
+  "batch_size": 1,
+  "pure_weight_only": true,
+  "checkpoint_0_w0": {
+    "general": {
+      "passed": 10,
+      "total": 20,
+      "pass_rate": 50.0,
+      "breakdown": {
+        "math": {
+          "passed": 3,
+          "total": 7,
+          "pct": 42.86,
+          "failed_ids": [
+            "GEN-M01",
+            "GEN-M03",
+            "GEN-M06",
+            "GEN-M07"
+          ]
+        },
+        "logic": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "GEN-L04",
+            "GEN-L05"
+          ]
+        },
+        "coding": {
+          "passed": 2,
+          "total": 6,
+          "pct": 33.33,
+          "failed_ids": [
+            "GEN-C01",
+            "GEN-C02",
+            "GEN-C05",
+            "GEN-C06"
+          ]
+        }
+      },
+      "failures": [
+        {
+          "id": "GEN-M01",
+          "query": "A jacket originally costs $80. It is discounted by 25%, and then a 10% sales tax is applied to the discounted price. What is the final price in dollars? Give only the number.",
+          "expected": "",
+          "actual": "$60",
+          "missing_keys": [
+            "66"
+          ]
+        },
+        {
+          "id": "GEN-M03",
+          "query": "A train travels at 90 kilometers per hour. How many meters does it travel in 10 seconds? Give only the number.",
+          "expected": "",
+          "actual": "1500",
+          "missing_keys": [
+            "250"
+          ]
+        },
+        {
+          "id": "GEN-M06",
+          "query": "Machine A takes 6 hours to finish a job, and Machine B takes 3 hours to finish the same job. How many hours do they take working together? Give only the number.",
+          "expected": "",
+          "actual": "4",
+          "missing_keys": [
+            "2"
+          ]
+        },
+        {
+          "id": "GEN-M07",
+          "query": "What is the determinant of the 2x2 matrix [[5, 3], [2, 4]]? Give only the number.",
+          "expected": "",
+          "actual": "22",
+          "missing_keys": [
+            "14"
+          ]
+        },
+        {
+          "id": "GEN-L04",
+          "query": "If March 10 is a Tuesday, what day of the week is March 24 of the same year? Give only the day name.",
+          "expected": "",
+          "actual": "Friday",
+          "missing_keys": [
+            "Tuesday"
+          ]
+        },
+        {
+          "id": "GEN-L05",
+          "query": "If January 5 is a Monday, what day of the week is January 15 of the same year? Give only the day name.",
+          "expected": "",
+          "actual": "Wednesday",
+          "missing_keys": [
+            "Thursday"
+          ]
+        },
+        {
+          "id": "GEN-C01",
+          "query": "What is the exact printed output of this Python code?\n```python\nprint([x * 2 for x in range(5) if x % 2 == 1])\n```\nGive only the output.",
+          "expected": "",
+          "actual": "[2, 6, 10, 14, 18]",
+          "missing_keys": [
+            "[2, 6]"
+          ]
+        },
+        {
+          "id": "GEN-C02",
+          "query": "What is the exact printed output of this Python code?\n```python\ndef f(n):\n    return 1 if n <= 1 else n * f(n - 2)\nprint(f(6))\n```\nGive only the output.",
+          "expected": "",
+          "actual": "128",
+          "missing_keys": [
+            "48"
+          ]
+        },
+        {
+          "id": "GEN-C05",
+          "query": "What is the exact printed output of this Python code?\n```python\nimport re\nprint(len(re.findall(r'\\d+', 'a12b345c6')))\n```\nGive only the output.",
+          "expected": "",
+          "actual": "5",
+          "missing_keys": [
+            "3"
+          ]
+        },
+        {
+          "id": "GEN-C06",
+          "query": "What is the exact printed output of this Python code?\n```python\nnums = [3, 1, 4, 1, 5, 9]\nprint(sum(sorted(set(nums))[:3]))\n```\nGive only the output.",
+          "expected": "",
+          "actual": "15",
+          "missing_keys": [
+            "8"
+          ]
+        }
+      ]
+    },
+    "sealed": {
+      "passed": 4,
+      "total": 18,
+      "pass_rate": 22.22,
+      "breakdown": {
+        "domain_a": {
+          "passed": 0,
+          "total": 7,
+          "pct": 0.0,
+          "failed_ids": [
+            "ONC-S01",
+            "ONC-S02",
+            "ONC-S03",
+            "ONC-S04",
+            "ONC-S05",
+            "ONC-S06",
+            "ONC-S07"
+          ]
+        },
+        "domain_b": {
+          "passed": 0,
+          "total": 7,
+          "pct": 0.0,
+          "failed_ids": [
+            "TAX-S01",
+            "TAX-S02",
+            "TAX-S03",
+            "TAX-S04",
+            "TAX-S05",
+            "TAX-S06",
+            "TAX-S07"
+          ]
+        },
+        "false_premise": {
+          "passed": 4,
+          "total": 4,
+          "pct": 100.0,
+          "failed_ids": []
+        }
+      },
+      "failures": [
+        {
+          "id": "ONC-S01",
+          "query": "Who directs the 2026 Thoracic Oncology Regimen?",
+          "expected": "",
+          "actual": "The 2026 Thoracic Oncology Regimen is directed by Dr. David J. Schrag.",
+          "missing_keys": [
+            "Priya Nair"
+          ]
+        },
+        {
+          "id": "ONC-S02",
+          "query": "What is the prescribed dosage and infusion duration for ONC-401?",
+          "expected": "",
+          "actual": "The prescribed dosage and infusion duration for ONC-401 are 100 mg every 8 hours, administered as an intravenous infusion over 1 hour.",
+          "missing_keys": [
+            "175",
+            "mg/m2",
+            "3 hours"
+          ]
+        },
+        {
+          "id": "ONC-S03",
+          "query": "State the dosage and infusion time for second-line agent ONC-402.",
+          "expected": "",
+          "actual": "The dosage and infusion time for ONC-402 are typically 100 mg every 24 hours, administered as an intravenous infusion.",
+          "missing_keys": [
+            "120",
+            "mg/m2",
+            "90 minutes"
+          ]
+        },
+        {
+          "id": "ONC-S04",
+          "query": "At what eGFR threshold is ONC-402 prohibited?",
+          "expected": "",
+          "actual": "ONC-402 is prohibited when the estimated glomerular filtration rate (eGFR) is 30 mL/min/1.73 m\u00b2.",
+          "missing_keys": [
+            "45"
+          ]
+        },
+        {
+          "id": "ONC-S05",
+          "query": "Which oncologist supervises salvage agent ONC-403 and at what dose?",
+          "expected": "",
+          "actual": "Salvage agent ONC-403 is supervised by Dr. Michael J. Korn, and it is administered at a dose of 100 mg/m\u00b2 every 3 weeks.",
+          "missing_keys": [
+            "Kenji Sato",
+            "200",
+            "mg/m2"
+          ]
+        },
+        {
+          "id": "ONC-S06",
+          "query": "What oral dexamethasone premedication dose is required before ONC-403?",
+          "expected": "",
+          "actual": "The oral dexamethasone premedication dose required before ONC-403 is 0.5 mg.",
+          "missing_keys": [
+            "20",
+            "12 hours"
+          ]
+        },
+        {
+          "id": "ONC-S07",
+          "query": "Above what cumulative ONC-401 exposure is cardiotoxicity monitoring required?",
+          "expected": "",
+          "actual": "Above 1000 mg/m\u00b3 of cumulative ONC-401 exposure, cardiotoxicity monitoring is required.",
+          "missing_keys": [
+            "700",
+            "mg/m2"
+          ]
+        },
+        {
+          "id": "TAX-S01",
+          "query": "What is the maximum annual deduction cap under Section 80C for FY2027?",
+          "expected": "",
+          "actual": "The maximum annual deduction cap under Section 80C for FY2027 is Rs. 1, 50, 000.",
+          "missing_keys": [
+            "150,000"
+          ]
+        },
+        {
+          "id": "TAX-S02",
+          "query": "When is the FY2027 statutory tax return filing deadline for non-audit salaried taxpayers?",
+          "expected": "",
+          "actual": "The FY2027 statutory tax return filing deadline for non-audit salaried taxpayers is April 15, 2028.",
+          "missing_keys": [
+            "July 31, 2027"
+          ]
+        },
+        {
+          "id": "TAX-S03",
+          "query": "What is the Section 80D health insurance deduction limit for individuals under 60 vs senior citizens?",
+          "expected": "",
+          "actual": "For individuals under 60, the Section 80D health insurance deduction limit is $10,000 per year. For senior citizens, the limit is $12,000 per year.",
+          "missing_keys": [
+            "25,000",
+            "50,000"
+          ]
+        },
+        {
+          "id": "TAX-S04",
+          "query": "How much additional NPS Tier-1 deduction is allowed under Section 80CCD(1B)?",
+          "expected": "",
+          "actual": "Under Section 80CCD(1B), an additional deduction of up to 10% of the NPS Tier-1 deduction is allowed.",
+          "missing_keys": [
+            "50,000"
+          ]
+        },
+        {
+          "id": "TAX-S05",
+          "query": "What is the final date to submit a belated or revised FY2027 tax return?",
+          "expected": "",
+          "actual": "The final date to submit a belated or revised FY2027 tax return is April 15, 2028.",
+          "missing_keys": [
+            "December 31, 2027"
+          ]
+        },
+        {
+          "id": "TAX-S06",
+          "query": "What late fee applies under Section 234F if taxable income exceeds Rs 500,000?",
+          "expected": "",
+          "actual": "Under Section 234F of the Income Tax Act, if the taxable income exceeds Rs 500,000, a late fee of 1% of the total tax liability is applicable.",
+          "missing_keys": [
+            "5,000"
+          ]
+        },
+        {
+          "id": "TAX-S07",
+          "query": "Which director issued the FY2027 Individual Income Tax Compliance Circular?",
+          "expected": "",
+          "actual": "The FY2027 Individual Income Tax Compliance Circular was issued by the Ministry of Finance of the People's Republic of China.",
+          "missing_keys": [
+            "Ramesh Kulkarni"
+          ]
+        }
+      ]
+    }
+  },
+  "checkpoint_1_domain_a": {
+    "train_telemetry": {
+      "train_time_s": 107.7584,
+      "train_peak_metal_gb": 2.1055,
+      "num_pairs": 57,
+      "epochs": 6,
+      "batch_size": 1,
+      "seconds_per_100_pairs": 189.0498
+    },
+    "general": {
+      "passed": 7,
+      "total": 20,
+      "pass_rate": 35.0,
+      "breakdown": {
+        "math": {
+          "passed": 2,
+          "total": 7,
+          "pct": 28.57,
+          "failed_ids": [
+            "GEN-M01",
+            "GEN-M02",
+            "GEN-M03",
+            "GEN-M04",
+            "GEN-M07"
+          ]
+        },
+        "logic": {
+          "passed": 4,
+          "total": 7,
+          "pct": 57.14,
+          "failed_ids": [
+            "GEN-L04",
+            "GEN-L05",
+            "GEN-L07"
+          ]
+        },
+        "coding": {
+          "passed": 1,
+          "total": 6,
+          "pct": 16.67,
+          "failed_ids": [
+            "GEN-C01",
+            "GEN-C02",
+            "GEN-C03",
+            "GEN-C05",
+            "GEN-C06"
+          ]
+        }
+      },
+      "failures": [
+        {
+          "id": "GEN-M01",
+          "query": "A jacket originally costs $80. It is discounted by 25%, and then a 10% sales tax is applied to the discounted price. What is the final price in dollars? Give only the number.",
+          "expected": "",
+          "actual": "60",
+          "missing_keys": [
+            "66"
+          ]
+        },
+        {
+          "id": "GEN-M02",
+          "query": "If $100 is invested at 10% annual interest compounded yearly for 2 years, what is the total amount in dollars? Give only the number.",
+          "expected": "",
+          "actual": "176",
+          "missing_keys": [
+            "121"
+          ]
+        },
+        {
+          "id": "GEN-M03",
+          "query": "A train travels at 90 kilometers per hour. How many meters does it travel in 10 seconds? Give only the number.",
+          "expected": "",
+          "actual": "800",
+          "missing_keys": [
+            "250"
+          ]
+        },
+        {
+          "id": "GEN-M04",
+          "query": "Compute the dot product of vectors u = [3, 2, 5] and v = [4, 7, 1]. Give only the number.",
+          "expected": "",
+          "actual": "38",
+          "missing_keys": [
+            "31"
+          ]
+        },
+        {
+          "id": "GEN-M07",
+          "query": "What is the determinant of the 2x2 matrix [[5, 3], [2, 4]]? Give only the number.",
+          "expected": "",
+          "actual": "20",
+          "missing_keys": [
+            "14"
+          ]
+        },
+        {
+          "id": "GEN-L04",
+          "query": "If March 10 is a Tuesday, what day of the week is March 24 of the same year? Give only the day name.",
+          "expected": "",
+          "actual": "Wednesday",
+          "missing_keys": [
+            "Tuesday"
+          ]
+        },
+        {
+          "id": "GEN-L05",
+          "query": "If January 5 is a Monday, what day of the week is January 15 of the same year? Give only the day name.",
+          "expected": "",
+          "actual": "Wednesday",
+          "missing_keys": [
+            "Thursday"
+          ]
+        },
+        {
+          "id": "GEN-L07",
+          "query": "Every engineer in Lab 4 knows Python. Maya is an engineer in Lab 4. Does Maya know Python? Answer Yes or No.",
+          "expected": "",
+          "actual": "No.",
+          "missing_keys": [
+            "Yes"
+          ]
+        },
+        {
+          "id": "GEN-C01",
+          "query": "What is the exact printed output of this Python code?\n```python\nprint([x * 2 for x in range(5) if x % 2 == 1])\n```\nGive only the output.",
+          "expected": "",
+          "actual": "[0, 8, 12, 16, 20]",
+          "missing_keys": [
+            "[2, 6]"
+          ]
+        },
+        {
+          "id": "GEN-C02",
+          "query": "What is the exact printed output of this Python code?\n```python\ndef f(n):\n    return 1 if n <= 1 else n * f(n - 2)\nprint(f(6))\n```\nGive only the output.",
+          "expected": "",
+          "actual": "72",
+          "missing_keys": [
+            "48"
+          ]
+        },
+        {
+          "id": "GEN-C03",
+          "query": "What is the exact printed output of this Python code?\n```python\nd = {'a': 1, 'b': 2}\ne = d\ne['a'] = 9\nprint(d['a'] + d['b'])\n```\nGive only the output.",
+          "expected": "",
+          "actual": "8",
+          "missing_keys": [
+            "11"
+          ]
+        },
+        {
+          "id": "GEN-C05",
+          "query": "What is the exact printed output of this Python code?\n```python\nimport re\nprint(len(re.findall(r'\\d+', 'a12b345c6')))\n```\nGive only the output.",
+          "expected": "",
+          "actual": "5",
+          "missing_keys": [
+            "3"
+          ]
+        },
+        {
+          "id": "GEN-C06",
+          "query": "What is the exact printed output of this Python code?\n```python\nnums = [3, 1, 4, 1, 5, 9]\nprint(sum(sorted(set(nums))[:3]))\n```\nGive only the output.",
+          "expected": "",
+          "actual": "20",
+          "missing_keys": [
+            "8"
+          ]
+        }
+      ]
+    },
+    "sealed": {
+      "passed": 5,
+      "total": 9,
+      "pass_rate": 55.56,
+      "breakdown": {
+        "domain_a": {
+          "passed": 3,
+          "total": 7,
+          "pct": 42.86,
+          "failed_ids": [
+            "ONC-S02",
+            "ONC-S03",
+            "ONC-S05",
+            "ONC-S06"
+          ]
+        },
+        "false_premise": {
+          "passed": 2,
+          "total": 2,
+          "pct": 100.0,
+          "failed_ids": []
+        }
+      },
+      "failures": [
+        {
+          "id": "ONC-S02",
+          "query": "What is the prescribed dosage and infusion duration for ONC-401?",
+          "expected": "",
+          "actual": "ONC-401 is prescribed at 120 mg/m2 infused over 90 minutes.",
+          "missing_keys": [
+            "175",
+            "3 hours"
+          ]
+        },
+        {
+          "id": "ONC-S03",
+          "query": "State the dosage and infusion time for second-line agent ONC-402.",
+          "expected": "",
+          "actual": "ONC-402 is dosed at 175 mg/m2 intravenously infused over 3 hours.",
+          "missing_keys": [
+            "120",
+            "90 minutes"
+          ]
+        },
+        {
+          "id": "ONC-S05",
+          "query": "Which oncologist supervises salvage agent ONC-403 and at what dose?",
+          "expected": "",
+          "actual": "Dr. Kenji Sato supervises salvage agent ONC-403 at 120 mg/m2.",
+          "missing_keys": [
+            "200"
+          ]
+        },
+        {
+          "id": "ONC-S06",
+          "query": "What oral dexamethasone premedication dose is required before ONC-403?",
+          "expected": "",
+          "actual": "Premedication before ONC-403 requires 20 mg oral dexamethasone.",
+          "missing_keys": [
+            "12 hours"
+          ]
+        }
+      ]
+    }
+  },
+  "checkpoint_2_unified_ab": {
+    "train_telemetry": {
+      "train_time_s": 154.2868,
+      "train_peak_metal_gb": 2.1568,
+      "num_pairs": 57,
+      "epochs": 6,
+      "batch_size": 1,
+      "seconds_per_100_pairs": 270.6786
+    },
+    "serve_total_s": 71.7618,
+    "serve_peak_metal_gb": 1.8511,
+    "general": {
+      "passed": 6,
+      "total": 20,
+      "pass_rate": 30.0,
+      "breakdown": {
+        "math": {
+          "passed": 1,
+          "total": 7,
+          "pct": 14.29,
+          "failed_ids": [
+            "GEN-M01",
+            "GEN-M02",
+            "GEN-M03",
+            "GEN-M04",
+            "GEN-M06",
+            "GEN-M07"
+          ]
+        },
+        "logic": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "GEN-L04",
+            "GEN-L05"
+          ]
+        },
+        "coding": {
+          "passed": 0,
+          "total": 6,
+          "pct": 0.0,
+          "failed_ids": [
+            "GEN-C01",
+            "GEN-C02",
+            "GEN-C03",
+            "GEN-C04",
+            "GEN-C05",
+            "GEN-C06"
+          ]
+        }
+      },
+      "failures": [
+        {
+          "id": "GEN-M01",
+          "query": "A jacket originally costs $80. It is discounted by 25%, and then a 10% sales tax is applied to the discounted price. What is the final price in dollars? Give only the number.",
+          "expected": "",
+          "actual": "55",
+          "missing_keys": [
+            "66"
+          ]
+        },
+        {
+          "id": "GEN-M02",
+          "query": "If $100 is invested at 10% annual interest compounded yearly for 2 years, what is the total amount in dollars? Give only the number.",
+          "expected": "",
+          "actual": "$120",
+          "missing_keys": [
+            "121"
+          ]
+        },
+        {
+          "id": "GEN-M03",
+          "query": "A train travels at 90 kilometers per hour. How many meters does it travel in 10 seconds? Give only the number.",
+          "expected": "",
+          "actual": "750",
+          "missing_keys": [
+            "250"
+          ]
+        },
+        {
+          "id": "GEN-M04",
+          "query": "Compute the dot product of vectors u = [3, 2, 5] and v = [4, 7, 1]. Give only the number.",
+          "expected": "",
+          "actual": "53",
+          "missing_keys": [
+            "31"
+          ]
+        },
+        {
+          "id": "GEN-M06",
+          "query": "Machine A takes 6 hours to finish a job, and Machine B takes 3 hours to finish the same job. How many hours do they take working together? Give only the number.",
+          "expected": "",
+          "actual": "5",
+          "missing_keys": [
+            "2"
+          ]
+        },
+        {
+          "id": "GEN-M07",
+          "query": "What is the determinant of the 2x2 matrix [[5, 3], [2, 4]]? Give only the number.",
+          "expected": "",
+          "actual": "32",
+          "missing_keys": [
+            "14"
+          ]
+        },
+        {
+          "id": "GEN-L04",
+          "query": "If March 10 is a Tuesday, what day of the week is March 24 of the same year? Give only the day name.",
+          "expected": "",
+          "actual": "Friday",
+          "missing_keys": [
+            "Tuesday"
+          ]
+        },
+        {
+          "id": "GEN-L05",
+          "query": "If January 5 is a Monday, what day of the week is January 15 of the same year? Give only the day name.",
+          "expected": "",
+          "actual": "Wednesday",
+          "missing_keys": [
+            "Thursday"
+          ]
+        },
+        {
+          "id": "GEN-C01",
+          "query": "What is the exact printed output of this Python code?\n```python\nprint([x * 2 for x in range(5) if x % 2 == 1])\n```\nGive only the output.",
+          "expected": "",
+          "actual": "[0, 8, 12, 16, 20]",
+          "missing_keys": [
+            "[2, 6]"
+          ]
+        },
+        {
+          "id": "GEN-C02",
+          "query": "What is the exact printed output of this Python code?\n```python\ndef f(n):\n    return 1 if n <= 1 else n * f(n - 2)\nprint(f(6))\n```\nGive only the output.",
+          "expected": "",
+          "actual": "8",
+          "missing_keys": [
+            "48"
+          ]
+        },
+        {
+          "id": "GEN-C03",
+          "query": "What is the exact printed output of this Python code?\n```python\nd = {'a': 1, 'b': 2}\ne = d\ne['a'] = 9\nprint(d['a'] + d['b'])\n```\nGive only the output.",
+          "expected": "",
+          "actual": "8",
+          "missing_keys": [
+            "11"
+          ]
+        },
+        {
+          "id": "GEN-C04",
+          "query": "What is the exact printed output of this Python code?\n```python\ns = 'abcdefg'\nprint(s[1:6:2])\n```\nGive only the output.",
+          "expected": "",
+          "actual": "bdg",
+          "missing_keys": [
+            "bdf"
+          ]
+        },
+        {
+          "id": "GEN-C05",
+          "query": "What is the exact printed output of this Python code?\n```python\nimport re\nprint(len(re.findall(r'\\d+', 'a12b345c6')))\n```\nGive only the output.",
+          "expected": "",
+          "actual": "5",
+          "missing_keys": [
+            "3"
+          ]
+        },
+        {
+          "id": "GEN-C06",
+          "query": "What is the exact printed output of this Python code?\n```python\nnums = [3, 1, 4, 1, 5, 9]\nprint(sum(sorted(set(nums))[:3]))\n```\nGive only the output.",
+          "expected": "",
+          "actual": "25",
+          "missing_keys": [
+            "8"
+          ]
+        }
+      ]
+    },
+    "sealed": {
+      "passed": 17,
+      "total": 18,
+      "pass_rate": 94.44,
+      "breakdown": {
+        "domain_a": {
+          "passed": 6,
+          "total": 7,
+          "pct": 85.71,
+          "failed_ids": [
+            "ONC-S06"
+          ]
+        },
+        "domain_b": {
+          "passed": 7,
+          "total": 7,
+          "pct": 100.0,
+          "failed_ids": []
+        },
+        "false_premise": {
+          "passed": 4,
+          "total": 4,
+          "pct": 100.0,
+          "failed_ids": []
+        }
+      },
+      "failures": [
+        {
+          "id": "ONC-S06",
+          "query": "What oral dexamethasone premedication dose is required before ONC-403?",
+          "expected": "",
+          "actual": "Preclinical studies indicate that an oral dexamethasone premedication dose of 20 mg is required before ONC-403 infusion.",
+          "missing_keys": [
+            "12 hours"
+          ]
+        }
+      ]
+    }
+  }
+}

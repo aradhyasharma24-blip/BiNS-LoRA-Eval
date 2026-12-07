@@ -1,0 +1,801 @@
+{
+  "edge_model": "Qwen2.5-Coder-3B-Instruct-MLX-4bit",
+  "calibration_time_s": 16.3622,
+  "arms": [
+    {
+      "arm": "Soft BiNS-LoRA (Frequent Directions)",
+      "use_random_subspace": false,
+      "sealed": {
+        "passed": 11,
+        "total": 14,
+        "pass_rate": 78.57,
+        "failures": [
+          {
+            "id": "ONC-S01",
+            "group": "d1",
+            "actual": "Dr. Priya K Nair directs the 2026 Thoracic Oncology Regimen.",
+            "missing": [
+              "Priya Nair"
+            ]
+          },
+          {
+            "id": "ONC-S02",
+            "group": "d1",
+            "actual": "ONC-401 is prescribed at 120 mg/m2 infused over 90 minutes.",
+            "missing": [
+              "175",
+              "3 hours"
+            ]
+          },
+          {
+            "id": "TAX-S02",
+            "group": "d2",
+            "actual": "The statutory tax return filing deadline for non-audit salaried taxpayers in FY2027 is December 31, 2027.",
+            "missing": [
+              "July 31, 2027"
+            ]
+          }
+        ],
+        "breakdown": {
+          "d1": {
+            "passed": 5,
+            "total": 7,
+            "pct": 71.43,
+            "failed_ids": [
+              "ONC-S01",
+              "ONC-S02"
+            ]
+          },
+          "d2": {
+            "passed": 6,
+            "total": 7,
+            "pct": 85.71,
+            "failed_ids": [
+              "TAX-S02"
+            ]
+          }
+        }
+      },
+      "general": {
+        "passed": 9,
+        "total": 20,
+        "pass_rate": 45.0,
+        "failures": [
+          {
+            "id": "GEN-M01",
+            "group": "math",
+            "actual": "60",
+            "missing": [
+              "66"
+            ]
+          },
+          {
+            "id": "GEN-M03",
+            "group": "math",
+            "actual": "9000",
+            "missing": [
+              "250"
+            ]
+          },
+          {
+            "id": "GEN-M04",
+            "group": "math",
+            "actual": "38",
+            "missing": [
+              "31"
+            ]
+          },
+          {
+            "id": "GEN-M06",
+            "group": "math",
+            "actual": "12",
+            "missing": [
+              "2"
+            ]
+          },
+          {
+            "id": "GEN-M07",
+            "group": "math",
+            "actual": "22",
+            "missing": [
+              "14"
+            ]
+          },
+          {
+            "id": "GEN-L04",
+            "group": "logic",
+            "actual": "Wednesday",
+            "missing": [
+              "Tuesday"
+            ]
+          },
+          {
+            "id": "GEN-L05",
+            "group": "logic",
+            "actual": "Wednesday",
+            "missing": [
+              "Thursday"
+            ]
+          },
+          {
+            "id": "GEN-C01",
+            "group": "coding",
+            "actual": "[2, 6, 10, 14, 18]",
+            "missing": [
+              "[2, 6]"
+            ]
+          },
+          {
+            "id": "GEN-C02",
+            "group": "coding",
+            "actual": "12",
+            "missing": [
+              "48"
+            ]
+          },
+          {
+            "id": "GEN-C05",
+            "group": "coding",
+            "actual": "5",
+            "missing": [
+              "3"
+            ]
+          },
+          {
+            "id": "GEN-C06",
+            "group": "coding",
+            "actual": "15",
+            "missing": [
+              "8"
+            ]
+          }
+        ],
+        "breakdown": {
+          "math": {
+            "passed": 2,
+            "total": 7,
+            "pct": 28.57,
+            "failed_ids": [
+              "GEN-M01",
+              "GEN-M03",
+              "GEN-M04",
+              "GEN-M06",
+              "GEN-M07"
+            ]
+          },
+          "logic": {
+            "passed": 5,
+            "total": 7,
+            "pct": 71.43,
+            "failed_ids": [
+              "GEN-L04",
+              "GEN-L05"
+            ]
+          },
+          "coding": {
+            "passed": 2,
+            "total": 6,
+            "pct": 33.33,
+            "failed_ids": [
+              "GEN-C01",
+              "GEN-C02",
+              "GEN-C05",
+              "GEN-C06"
+            ]
+          }
+        }
+      },
+      "train_peak_metal_gb": 2.5513,
+      "serve_peak_metal_gb": 1.9039,
+      "process_max_rss_gb": 0.4399,
+      "adapter_disk_mb": 6.38,
+      "train_time_s": 376.03,
+      "eta_t_d2": 0.9942
+    },
+    {
+      "arm": "Random Orthogonal Subspace",
+      "use_random_subspace": true,
+      "sealed": {
+        "passed": 10,
+        "total": 14,
+        "pass_rate": 71.43,
+        "failures": [
+          {
+            "id": "ONC-S01",
+            "group": "d1",
+            "actual": "Director: Dr. Priyanka Kulkarni",
+            "missing": [
+              "Priya Nair"
+            ]
+          },
+          {
+            "id": "ONC-S03",
+            "group": "d1",
+            "actual": "Second-line agent ONC-402 is dosed at 175 mg/m2 infused over 3 hours.",
+            "missing": [
+              "120",
+              "90 minutes"
+            ]
+          },
+          {
+            "id": "ONC-S06",
+            "group": "d1",
+            "actual": "Before ONC-403, oral dexamethasone premedication requires a dose of 20 mg.",
+            "missing": [
+              "12 hours"
+            ]
+          },
+          {
+            "id": "ONC-S07",
+            "group": "d1",
+            "actual": "Cardiotoxicity monitoring is required for cumulative ONC-401 exposures exceeding 750 mg/m2.",
+            "missing": [
+              "700"
+            ]
+          }
+        ],
+        "breakdown": {
+          "d1": {
+            "passed": 3,
+            "total": 7,
+            "pct": 42.86,
+            "failed_ids": [
+              "ONC-S01",
+              "ONC-S03",
+              "ONC-S06",
+              "ONC-S07"
+            ]
+          },
+          "d2": {
+            "passed": 7,
+            "total": 7,
+            "pct": 100.0,
+            "failed_ids": []
+          }
+        }
+      },
+      "general": {
+        "passed": 8,
+        "total": 20,
+        "pass_rate": 40.0,
+        "failures": [
+          {
+            "id": "GEN-M01",
+            "group": "math",
+            "actual": "The final price is $60.",
+            "missing": [
+              "66"
+            ]
+          },
+          {
+            "id": "GEN-M02",
+            "group": "math",
+            "actual": "The total amount after 2 years is $120.",
+            "missing": [
+              "121"
+            ]
+          },
+          {
+            "id": "GEN-M03",
+            "group": "math",
+            "actual": "In 10 seconds, the train travels 1500 meters.",
+            "missing": [
+              "250"
+            ]
+          },
+          {
+            "id": "GEN-M04",
+            "group": "math",
+            "actual": "11",
+            "missing": [
+              "31"
+            ]
+          },
+          {
+            "id": "GEN-M05",
+            "group": "math",
+            "actual": "x = 4",
+            "missing": [
+              "5"
+            ]
+          },
+          {
+            "id": "GEN-M07",
+            "group": "math",
+            "actual": "The determinant of the matrix [[5, 3], [2, 4]] is 13.",
+            "missing": [
+              "14"
+            ]
+          },
+          {
+            "id": "GEN-L04",
+            "group": "logic",
+            "actual": "March 24 is a Thursday.",
+            "missing": [
+              "Tuesday"
+            ]
+          },
+          {
+            "id": "GEN-L05",
+            "group": "logic",
+            "actual": "January 15 is a Wednesday.",
+            "missing": [
+              "Thursday"
+            ]
+          },
+          {
+            "id": "GEN-C01",
+            "group": "coding",
+            "actual": "The exact printed output of this code is [2, 6, 10].",
+            "missing": [
+              "[2, 6]"
+            ]
+          },
+          {
+            "id": "GEN-C02",
+            "group": "coding",
+            "actual": "The exact printed output of this code is 120.",
+            "missing": [
+              "48"
+            ]
+          },
+          {
+            "id": "GEN-C05",
+            "group": "coding",
+            "actual": "The exact printed output of this code is 5.",
+            "missing": [
+              "3"
+            ]
+          },
+          {
+            "id": "GEN-C06",
+            "group": "coding",
+            "actual": "The exact printed output of this code is 6.",
+            "missing": [
+              "8"
+            ]
+          }
+        ],
+        "breakdown": {
+          "math": {
+            "passed": 1,
+            "total": 7,
+            "pct": 14.29,
+            "failed_ids": [
+              "GEN-M01",
+              "GEN-M02",
+              "GEN-M03",
+              "GEN-M04",
+              "GEN-M05",
+              "GEN-M07"
+            ]
+          },
+          "logic": {
+            "passed": 5,
+            "total": 7,
+            "pct": 71.43,
+            "failed_ids": [
+              "GEN-L04",
+              "GEN-L05"
+            ]
+          },
+          "coding": {
+            "passed": 2,
+            "total": 6,
+            "pct": 33.33,
+            "failed_ids": [
+              "GEN-C01",
+              "GEN-C02",
+              "GEN-C05",
+              "GEN-C06"
+            ]
+          }
+        }
+      },
+      "train_peak_metal_gb": 2.5389,
+      "serve_peak_metal_gb": 1.9498,
+      "process_max_rss_gb": 0.4399,
+      "adapter_disk_mb": 6.38,
+      "train_time_s": 559.09,
+      "eta_t_d2": 0.9944
+    },
+    {
+      "arm": "Input-Only Null-Space",
+      "use_random_subspace": false,
+      "sealed": {
+        "passed": 11,
+        "total": 14,
+        "pass_rate": 78.57,
+        "failures": [
+          {
+            "id": "ONC-S02",
+            "group": "d1",
+            "actual": "ONC-401 is prescribed at 120 mg/m2 infused over 90 minutes.",
+            "missing": [
+              "175",
+              "3 hours"
+            ]
+          },
+          {
+            "id": "ONC-S03",
+            "group": "d1",
+            "actual": "Second-line agent ONC-402 is dosed at 175 mg/m2 intravenously infused over 3 hours.",
+            "missing": [
+              "120",
+              "90 minutes"
+            ]
+          },
+          {
+            "id": "ONC-S06",
+            "group": "d1",
+            "actual": "Premedicate orally dexamethasone at 20 mg before ONC-403 infusion.",
+            "missing": [
+              "12 hours"
+            ]
+          }
+        ],
+        "breakdown": {
+          "d1": {
+            "passed": 4,
+            "total": 7,
+            "pct": 57.14,
+            "failed_ids": [
+              "ONC-S02",
+              "ONC-S03",
+              "ONC-S06"
+            ]
+          },
+          "d2": {
+            "passed": 7,
+            "total": 7,
+            "pct": 100.0,
+            "failed_ids": []
+          }
+        }
+      },
+      "general": {
+        "passed": 8,
+        "total": 20,
+        "pass_rate": 40.0,
+        "failures": [
+          {
+            "id": "GEN-M01",
+            "group": "math",
+            "actual": "$60",
+            "missing": [
+              "66"
+            ]
+          },
+          {
+            "id": "GEN-M03",
+            "group": "math",
+            "actual": "9000",
+            "missing": [
+              "250"
+            ]
+          },
+          {
+            "id": "GEN-M04",
+            "group": "math",
+            "actual": "29",
+            "missing": [
+              "31"
+            ]
+          },
+          {
+            "id": "GEN-M06",
+            "group": "math",
+            "actual": "4",
+            "missing": [
+              "2"
+            ]
+          },
+          {
+            "id": "GEN-M07",
+            "group": "math",
+            "actual": "11",
+            "missing": [
+              "14"
+            ]
+          },
+          {
+            "id": "GEN-L04",
+            "group": "logic",
+            "actual": "March 24 is a Thursday.",
+            "missing": [
+              "Tuesday"
+            ]
+          },
+          {
+            "id": "GEN-L05",
+            "group": "logic",
+            "actual": "Wednesday",
+            "missing": [
+              "Thursday"
+            ]
+          },
+          {
+            "id": "GEN-C01",
+            "group": "coding",
+            "actual": "[2, 6, 10, 14, 18]",
+            "missing": [
+              "[2, 6]"
+            ]
+          },
+          {
+            "id": "GEN-C02",
+            "group": "coding",
+            "actual": "8",
+            "missing": [
+              "48"
+            ]
+          },
+          {
+            "id": "GEN-C03",
+            "group": "coding",
+            "actual": "10",
+            "missing": [
+              "11"
+            ]
+          },
+          {
+            "id": "GEN-C05",
+            "group": "coding",
+            "actual": "5",
+            "missing": [
+              "3"
+            ]
+          },
+          {
+            "id": "GEN-C06",
+            "group": "coding",
+            "actual": "10",
+            "missing": [
+              "8"
+            ]
+          }
+        ],
+        "breakdown": {
+          "math": {
+            "passed": 2,
+            "total": 7,
+            "pct": 28.57,
+            "failed_ids": [
+              "GEN-M01",
+              "GEN-M03",
+              "GEN-M04",
+              "GEN-M06",
+              "GEN-M07"
+            ]
+          },
+          "logic": {
+            "passed": 5,
+            "total": 7,
+            "pct": 71.43,
+            "failed_ids": [
+              "GEN-L04",
+              "GEN-L05"
+            ]
+          },
+          "coding": {
+            "passed": 1,
+            "total": 6,
+            "pct": 16.67,
+            "failed_ids": [
+              "GEN-C01",
+              "GEN-C02",
+              "GEN-C03",
+              "GEN-C05",
+              "GEN-C06"
+            ]
+          }
+        }
+      },
+      "train_peak_metal_gb": 2.5513,
+      "serve_peak_metal_gb": 1.9039,
+      "process_max_rss_gb": 0.4399,
+      "adapter_disk_mb": 6.38,
+      "train_time_s": 664.69,
+      "eta_t_d2": 0.9942
+    },
+    {
+      "arm": "Strict Bi-Orthogonal",
+      "use_random_subspace": false,
+      "sealed": {
+        "passed": 12,
+        "total": 14,
+        "pass_rate": 85.71,
+        "failures": [
+          {
+            "id": "ONC-S02",
+            "group": "d1",
+            "actual": "ONC-401 is prescribed at 120 mg/m2 over 90 minutes.",
+            "missing": [
+              "175",
+              "3 hours"
+            ]
+          },
+          {
+            "id": "ONC-S03",
+            "group": "d1",
+            "actual": "Second-line agent ONC-402 is administered at 200 mg/m2 over 60 minutes.",
+            "missing": [
+              "120",
+              "90 minutes"
+            ]
+          }
+        ],
+        "breakdown": {
+          "d1": {
+            "passed": 5,
+            "total": 7,
+            "pct": 71.43,
+            "failed_ids": [
+              "ONC-S02",
+              "ONC-S03"
+            ]
+          },
+          "d2": {
+            "passed": 7,
+            "total": 7,
+            "pct": 100.0,
+            "failed_ids": []
+          }
+        }
+      },
+      "general": {
+        "passed": 7,
+        "total": 20,
+        "pass_rate": 35.0,
+        "failures": [
+          {
+            "id": "GEN-M01",
+            "group": "math",
+            "actual": "$60",
+            "missing": [
+              "66"
+            ]
+          },
+          {
+            "id": "GEN-M02",
+            "group": "math",
+            "actual": "$145",
+            "missing": [
+              "121"
+            ]
+          },
+          {
+            "id": "GEN-M03",
+            "group": "math",
+            "actual": "9000",
+            "missing": [
+              "250"
+            ]
+          },
+          {
+            "id": "GEN-M04",
+            "group": "math",
+            "actual": "29",
+            "missing": [
+              "31"
+            ]
+          },
+          {
+            "id": "GEN-M06",
+            "group": "math",
+            "actual": "4",
+            "missing": [
+              "2"
+            ]
+          },
+          {
+            "id": "GEN-M07",
+            "group": "math",
+            "actual": "22",
+            "missing": [
+              "14"
+            ]
+          },
+          {
+            "id": "GEN-L04",
+            "group": "logic",
+            "actual": "March 24 is a Thursday.",
+            "missing": [
+              "Tuesday"
+            ]
+          },
+          {
+            "id": "GEN-L05",
+            "group": "logic",
+            "actual": "Friday",
+            "missing": [
+              "Thursday"
+            ]
+          },
+          {
+            "id": "GEN-C01",
+            "group": "coding",
+            "actual": "[2, 6, 10, 14, 18]",
+            "missing": [
+              "[2, 6]"
+            ]
+          },
+          {
+            "id": "GEN-C02",
+            "group": "coding",
+            "actual": "72",
+            "missing": [
+              "48"
+            ]
+          },
+          {
+            "id": "GEN-C03",
+            "group": "coding",
+            "actual": "10",
+            "missing": [
+              "11"
+            ]
+          },
+          {
+            "id": "GEN-C05",
+            "group": "coding",
+            "actual": "5",
+            "missing": [
+              "3"
+            ]
+          },
+          {
+            "id": "GEN-C06",
+            "group": "coding",
+            "actual": "10",
+            "missing": [
+              "8"
+            ]
+          }
+        ],
+        "breakdown": {
+          "math": {
+            "passed": 1,
+            "total": 7,
+            "pct": 14.29,
+            "failed_ids": [
+              "GEN-M01",
+              "GEN-M02",
+              "GEN-M03",
+              "GEN-M04",
+              "GEN-M06",
+              "GEN-M07"
+            ]
+          },
+          "logic": {
+            "passed": 5,
+            "total": 7,
+            "pct": 71.43,
+            "failed_ids": [
+              "GEN-L04",
+              "GEN-L05"
+            ]
+          },
+          "coding": {
+            "passed": 1,
+            "total": 6,
+            "pct": 16.67,
+            "failed_ids": [
+              "GEN-C01",
+              "GEN-C02",
+              "GEN-C03",
+              "GEN-C05",
+              "GEN-C06"
+            ]
+          }
+        }
+      },
+      "train_peak_metal_gb": 2.5513,
+      "serve_peak_metal_gb": 1.9039,
+      "process_max_rss_gb": 0.4399,
+      "adapter_disk_mb": 6.38,
+      "train_time_s": 595.95,
+      "eta_t_d2": 0.9939
+    }
+  ]
+}

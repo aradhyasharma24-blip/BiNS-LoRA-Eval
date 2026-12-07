@@ -1,0 +1,1301 @@
+{
+  "edge_model": "Qwen2.5-Coder-3B-Instruct-MLX-4bit",
+  "method": "BiNS-LoRA-v5-Eq3-MinP084-SingleBand",
+  "pure_weight_only": true,
+  "greedy_temp": 0.0,
+  "r_max": 128,
+  "k_in_max": 256,
+  "k_out_max": 128,
+  "band1_calibration_s": 35.0224,
+  "checkpoints": {
+    "W_0": {
+      "general": {
+        "passed": 10,
+        "total": 20,
+        "pass_rate": 50.0,
+        "failures": [
+          {
+            "id": "GEN-M01",
+            "group": "math",
+            "query": "A jacket originally costs $80. It is discounted by 25%, and then a 10% sales tax is applied to the discounted price. What is the final price in dollars? Give only the number.",
+            "actual": "$60",
+            "missing_keys": [
+              "66"
+            ]
+          },
+          {
+            "id": "GEN-M03",
+            "group": "math",
+            "query": "A train travels at 90 kilometers per hour. How many meters does it travel in 10 seconds? Give only the number.",
+            "actual": "1500",
+            "missing_keys": [
+              "250"
+            ]
+          },
+          {
+            "id": "GEN-M06",
+            "group": "math",
+            "query": "Machine A takes 6 hours to finish a job, and Machine B takes 3 hours to finish the same job. How many hours do they take working together? Give only the number.",
+            "actual": "4",
+            "missing_keys": [
+              "2"
+            ]
+          },
+          {
+            "id": "GEN-M07",
+            "group": "math",
+            "query": "What is the determinant of the 2x2 matrix [[5, 3], [2, 4]]? Give only the number.",
+            "actual": "22",
+            "missing_keys": [
+              "14"
+            ]
+          },
+          {
+            "id": "GEN-L04",
+            "group": "logic",
+            "query": "If March 10 is a Tuesday, what day of the week is March 24 of the same year? Give only the day name.",
+            "actual": "Friday",
+            "missing_keys": [
+              "Tuesday"
+            ]
+          },
+          {
+            "id": "GEN-L05",
+            "group": "logic",
+            "query": "If January 5 is a Monday, what day of the week is January 15 of the same year? Give only the day name.",
+            "actual": "Wednesday",
+            "missing_keys": [
+              "Thursday"
+            ]
+          },
+          {
+            "id": "GEN-C01",
+            "group": "coding",
+            "query": "What is the exact printed output of this Python code?\n```python\nprint([x * 2 for x in range(5) if x % 2 == 1])\n```\nGive only the output.",
+            "actual": "[2, 6, 10, 14, 18]",
+            "missing_keys": [
+              "[2, 6]"
+            ]
+          },
+          {
+            "id": "GEN-C02",
+            "group": "coding",
+            "query": "What is the exact printed output of this Python code?\n```python\ndef f(n):\n    return 1 if n <= 1 else n * f(n - 2)\nprint(f(6))\n```\nGive only the output.",
+            "actual": "128",
+            "missing_keys": [
+              "48"
+            ]
+          },
+          {
+            "id": "GEN-C05",
+            "group": "coding",
+            "query": "What is the exact printed output of this Python code?\n```python\nimport re\nprint(len(re.findall(r'\\d+', 'a12b345c6')))\n```\nGive only the output.",
+            "actual": "5",
+            "missing_keys": [
+              "3"
+            ]
+          },
+          {
+            "id": "GEN-C06",
+            "group": "coding",
+            "query": "What is the exact printed output of this Python code?\n```python\nnums = [3, 1, 4, 1, 5, 9]\nprint(sum(sorted(set(nums))[:3]))\n```\nGive only the output.",
+            "actual": "15",
+            "missing_keys": [
+              "8"
+            ]
+          }
+        ],
+        "breakdown": {
+          "math": {
+            "passed": 3,
+            "total": 7,
+            "pct": 42.86,
+            "failed_ids": [
+              "GEN-M01",
+              "GEN-M03",
+              "GEN-M06",
+              "GEN-M07"
+            ]
+          },
+          "logic": {
+            "passed": 5,
+            "total": 7,
+            "pct": 71.43,
+            "failed_ids": [
+              "GEN-L04",
+              "GEN-L05"
+            ]
+          },
+          "coding": {
+            "passed": 2,
+            "total": 6,
+            "pct": 33.33,
+            "failed_ids": [
+              "GEN-C01",
+              "GEN-C02",
+              "GEN-C05",
+              "GEN-C06"
+            ]
+          }
+        }
+      },
+      "sealed": {
+        "passed": 0,
+        "total": 29,
+        "pass_rate": 0.0,
+        "failures": [
+          {
+            "id": "ONC-S01",
+            "group": "d1",
+            "query": "Who directs the 2026 Thoracic Oncology Regimen?",
+            "actual": "The 2026 Thoracic Oncology Regimen is directed by Dr. David J. Schrag.",
+            "missing_keys": [
+              "Priya Nair"
+            ]
+          },
+          {
+            "id": "ONC-S02",
+            "group": "d1",
+            "query": "What is the prescribed dosage and infusion duration for ONC-401?",
+            "actual": "The prescribed dosage and infusion duration for ONC-401 are 100 mg every 8 hours, administered as an intravenous infusion over 1 hour.",
+            "missing_keys": [
+              "175",
+              "mg/m2",
+              "3 hours"
+            ]
+          },
+          {
+            "id": "ONC-S03",
+            "group": "d1",
+            "query": "State the dosage and infusion time for second-line agent ONC-402.",
+            "actual": "The dosage and infusion time for ONC-402 are typically 100 mg every 24 hours, administered as an intravenous infusion.",
+            "missing_keys": [
+              "120",
+              "mg/m2",
+              "90 minutes"
+            ]
+          },
+          {
+            "id": "ONC-S04",
+            "group": "d1",
+            "query": "At what eGFR threshold is ONC-402 prohibited?",
+            "actual": "ONC-402 is prohibited when the estimated glomerular filtration rate (eGFR) is 30 mL/min/1.73 m\u00b2.",
+            "missing_keys": [
+              "45"
+            ]
+          },
+          {
+            "id": "ONC-S05",
+            "group": "d1",
+            "query": "Which oncologist supervises salvage agent ONC-403 and at what dose?",
+            "actual": "Salvage agent ONC-403 is supervised by Dr. Michael J. Korn, and it is administered at a dose of 100 mg/m\u00b2 every 3 weeks.",
+            "missing_keys": [
+              "Kenji Sato",
+              "200",
+              "mg/m2"
+            ]
+          },
+          {
+            "id": "ONC-S06",
+            "group": "d1",
+            "query": "What oral dexamethasone premedication dose is required before ONC-403?",
+            "actual": "The oral dexamethasone premedication dose required before ONC-403 is 0.5 mg.",
+            "missing_keys": [
+              "20",
+              "12 hours"
+            ]
+          },
+          {
+            "id": "ONC-S07",
+            "group": "d1",
+            "query": "Above what cumulative ONC-401 exposure is cardiotoxicity monitoring required?",
+            "actual": "Above 1000 mg/m\u00b3 of cumulative ONC-401 exposure, cardiotoxicity monitoring is required.",
+            "missing_keys": [
+              "700",
+              "mg/m2"
+            ]
+          },
+          {
+            "id": "TAX-S01",
+            "group": "d2",
+            "query": "What is the maximum annual deduction cap under Section 80C for FY2027?",
+            "actual": "The maximum annual deduction cap under Section 80C for FY2027 is Rs. 1, 50, 000.",
+            "missing_keys": [
+              "150,000"
+            ]
+          },
+          {
+            "id": "TAX-S02",
+            "group": "d2",
+            "query": "When is the FY2027 statutory tax return filing deadline for non-audit salaried taxpayers?",
+            "actual": "The FY2027 statutory tax return filing deadline for non-audit salaried taxpayers is April 15, 2028.",
+            "missing_keys": [
+              "July 31, 2027"
+            ]
+          },
+          {
+            "id": "TAX-S03",
+            "group": "d2",
+            "query": "What is the Section 80D health insurance deduction limit for individuals under 60 vs senior citizens?",
+            "actual": "For individuals under 60, the Section 80D health insurance deduction limit is $10,000 per year. For senior citizens, the limit is $12,000 per year.",
+            "missing_keys": [
+              "25,000",
+              "50,000"
+            ]
+          },
+          {
+            "id": "TAX-S04",
+            "group": "d2",
+            "query": "How much additional NPS Tier-1 deduction is allowed under Section 80CCD(1B)?",
+            "actual": "Under Section 80CCD(1B), an additional deduction of up to 10% of the NPS Tier-1 deduction is allowed.",
+            "missing_keys": [
+              "50,000"
+            ]
+          },
+          {
+            "id": "TAX-S05",
+            "group": "d2",
+            "query": "What is the final date to submit a belated or revised FY2027 tax return?",
+            "actual": "The final date to submit a belated or revised FY2027 tax return is April 15, 2028.",
+            "missing_keys": [
+              "December 31, 2027"
+            ]
+          },
+          {
+            "id": "TAX-S06",
+            "group": "d2",
+            "query": "What late fee applies under Section 234F if taxable income exceeds Rs 500,000?",
+            "actual": "Under Section 234F of the Income Tax Act, if the taxable income exceeds Rs 500,000, a late fee of 1% of the total tax liability is applicable.",
+            "missing_keys": [
+              "5,000"
+            ]
+          },
+          {
+            "id": "TAX-S07",
+            "group": "d2",
+            "query": "Which director issued the FY2027 Individual Income Tax Compliance Circular?",
+            "actual": "The FY2027 Individual Income Tax Compliance Circular was issued by the Ministry of Finance of the People's Republic of China.",
+            "missing_keys": [
+              "Ramesh Kulkarni"
+            ]
+          },
+          {
+            "id": "AVN-S01",
+            "group": "d3",
+            "query": "Who is the lead engineer for the 2026 Stratosphere Flight Control Suite?",
+            "actual": "The lead engineer for the 2026 Stratosphere Flight Control Suite is John Doe.",
+            "missing_keys": [
+              "Elena Vance"
+            ]
+          },
+          {
+            "id": "AVN-S02",
+            "group": "d3",
+            "query": "At what update rate in Hz does primary flight bus AVN-101 run?",
+            "actual": "Primary flight bus AVN-101 runs at 100 Hz.",
+            "missing_keys": [
+              "400"
+            ]
+          },
+          {
+            "id": "AVN-S03",
+            "group": "d3",
+            "query": "What is the maximum junction temperature limit in Celsius for AVN-204?",
+            "actual": "The maximum junction temperature limit for AVN-204 is 150\u00b0C.",
+            "missing_keys": [
+              "115"
+            ]
+          },
+          {
+            "id": "AVN-S04",
+            "group": "d3",
+            "query": "State the stall torque and stroke speed of hydraulic actuator AVN-309.",
+            "actual": "The stall torque of hydraulic actuator AVN-309 is 309 Nm, and the stroke speed is 309 mm/s.",
+            "missing_keys": [
+              "480",
+              "180"
+            ]
+          },
+          {
+            "id": "AVN-S05",
+            "group": "d3",
+            "query": "What weight-on-wheels and brake pressure thresholds engage the ground-maintenance lockout?",
+            "actual": "The ground-maintenance lockout engages when the weight-on-wheels exceeds 10,000 pounds and the brake pressure is below 100 psi.",
+            "missing_keys": [
+              "12",
+              "1900"
+            ]
+          },
+          {
+            "id": "PRT-S01",
+            "group": "d4",
+            "query": "Who serves as Harbor Master for the 2026 Deepwater Terminal Operations Manual?",
+            "actual": "The 2026 Deepwater Terminal Operations Manual is currently overseen by the United States Coast Guard.",
+            "missing_keys": [
+              "Henrik Lindqvist"
+            ]
+          },
+          {
+            "id": "PRT-S02",
+            "group": "d4",
+            "query": "What is the minimum dredged draft depth in meters at Container Berth PRT-B4?",
+            "actual": "The minimum dredged draft depth at Container Berth PRT-B4 is 10 meters.",
+            "missing_keys": [
+              "16.5"
+            ]
+          },
+          {
+            "id": "PRT-S03",
+            "group": "d4",
+            "query": "What is the twin-lift tonnage rating of gantry crane PRT-C7?",
+            "actual": "The twin-lift tonnage rating of gantry crane PRT-C7 is 100 tons.",
+            "missing_keys": [
+              "65"
+            ]
+          },
+          {
+            "id": "PRT-S04",
+            "group": "d4",
+            "query": "Which vessel class code is assigned to ultra-large LNG carriers at Terminal South?",
+            "actual": "The vessel class code assigned to ultra-large LNG carriers at Terminal South is ULLG.",
+            "missing_keys": [
+              "VSL-920"
+            ]
+          },
+          {
+            "id": "PRT-S05",
+            "group": "d4",
+            "query": "During what local hours does the nocturnal acoustic curfew restrict heavy crane work?",
+            "actual": "The nocturnal acoustic curfew typically restricts heavy crane work between 11:00 PM and 5:00 AM.",
+            "missing_keys": [
+              "23:00",
+              "05:30"
+            ]
+          },
+          {
+            "id": "FAB-S01",
+            "group": "d5",
+            "query": "Who directs the 2026 2nm Gate-All-Around Pilot Line at Helios Foundry Fab 9?",
+            "actual": "The 2026 nm Gate-All-Around Pilot Line at Helios Foundry Fab 9 is directed by Dr. Michael J. McGehee.",
+            "missing_keys": [
+              "Mei-Ling Zhou"
+            ]
+          },
+          {
+            "id": "FAB-S02",
+            "group": "d5",
+            "query": "What EUV source power in watts does lithography scanner FAB-EUV3 deliver?",
+            "actual": "Lithography scanner FAB-EUV3 delivers an EUV source power of 100 watts.",
+            "missing_keys": [
+              "520"
+            ]
+          },
+          {
+            "id": "FAB-S03",
+            "group": "d5",
+            "query": "What ISO cleanroom classification is enforced in Bay 4 of Fab 9?",
+            "actual": "ISO 14644-1 Class 1000",
+            "missing_keys": [
+              "ISO Class 1"
+            ]
+          },
+          {
+            "id": "FAB-S04",
+            "group": "d5",
+            "query": "Which process recipe code is used for high-k gate dielectric atomic layer deposition?",
+            "actual": "The process recipe code used for high-k gate dielectric atomic layer deposition is typically \"HKL\".",
+            "missing_keys": [
+              "ALD-208"
+            ]
+          },
+          {
+            "id": "FAB-S05",
+            "group": "d5",
+            "query": "What minimum wafer yield percentage is needed before a 2nm lot goes to packaging?",
+            "actual": "A 2nm lot typically goes to packaging when the wafer yield percentage is 90%.",
+            "missing_keys": [
+              "88.5"
+            ]
+          }
+        ],
+        "breakdown": {
+          "d1": {
+            "passed": 0,
+            "total": 7,
+            "pct": 0.0,
+            "failed_ids": [
+              "ONC-S01",
+              "ONC-S02",
+              "ONC-S03",
+              "ONC-S04",
+              "ONC-S05",
+              "ONC-S06",
+              "ONC-S07"
+            ]
+          },
+          "d2": {
+            "passed": 0,
+            "total": 7,
+            "pct": 0.0,
+            "failed_ids": [
+              "TAX-S01",
+              "TAX-S02",
+              "TAX-S03",
+              "TAX-S04",
+              "TAX-S05",
+              "TAX-S06",
+              "TAX-S07"
+            ]
+          },
+          "d3": {
+            "passed": 0,
+            "total": 5,
+            "pct": 0.0,
+            "failed_ids": [
+              "AVN-S01",
+              "AVN-S02",
+              "AVN-S03",
+              "AVN-S04",
+              "AVN-S05"
+            ]
+          },
+          "d4": {
+            "passed": 0,
+            "total": 5,
+            "pct": 0.0,
+            "failed_ids": [
+              "PRT-S01",
+              "PRT-S02",
+              "PRT-S03",
+              "PRT-S04",
+              "PRT-S05"
+            ]
+          },
+          "d5": {
+            "passed": 0,
+            "total": 5,
+            "pct": 0.0,
+            "failed_ids": [
+              "FAB-S01",
+              "FAB-S02",
+              "FAB-S03",
+              "FAB-S04",
+              "FAB-S05"
+            ]
+          }
+        }
+      }
+    },
+    "T=1": {
+      "telemetry": {
+        "domain_id": "oncology_rx_2026",
+        "active_band": "Band1[20:28]",
+        "num_pairs": 28,
+        "epochs_run": 9,
+        "pairs_converged_min_p_084": "25/25",
+        "final_epoch_loss": 0.0034,
+        "train_time_s": 370.772,
+        "subspace_update_s": 28.5041,
+        "train_peak_metal_gb": 2.4824,
+        "eta_t_survival": 0.9964,
+        "r_uni_after_merge": 16,
+        "k_in_used": 148,
+        "k_out_used": 74,
+        "serve_peak_metal_gb": 1.8245,
+        "serve_total_s": 15.8597
+      },
+      "sealed": {
+        "passed": 6,
+        "total": 7,
+        "pass_rate": 85.71,
+        "failures": [
+          {
+            "id": "ONC-S03",
+            "group": "d1",
+            "query": "State the dosage and infusion time for second-line agent ONC-402.",
+            "actual": "Second-line agent ONC-402 is administered at 175 mg/m2 over 3 hours.",
+            "missing_keys": [
+              "120",
+              "90 minutes"
+            ]
+          }
+        ],
+        "breakdown": {
+          "d1": {
+            "passed": 6,
+            "total": 7,
+            "pct": 85.71,
+            "failed_ids": [
+              "ONC-S03"
+            ]
+          }
+        }
+      }
+    },
+    "T=2": {
+      "telemetry": {
+        "domain_id": "tax_policy_fy27",
+        "active_band": "Band1[20:28]",
+        "num_pairs": 25,
+        "epochs_run": 9,
+        "pairs_converged_min_p_084": "22/22",
+        "final_epoch_loss": 0.0034,
+        "train_time_s": 367.6672,
+        "subspace_update_s": 24.6619,
+        "train_peak_metal_gb": 2.3862,
+        "eta_t_survival": 0.9946,
+        "r_uni_after_merge": 32,
+        "k_in_used": 200,
+        "k_out_used": 100,
+        "serve_peak_metal_gb": 1.8341,
+        "serve_total_s": 38.1011
+      },
+      "sealed": {
+        "passed": 13,
+        "total": 14,
+        "pass_rate": 92.86,
+        "failures": [
+          {
+            "id": "ONC-S03",
+            "group": "d1",
+            "query": "State the dosage and infusion time for second-line agent ONC-402.",
+            "actual": "Second-line agent ONC-402 is administered at 175 mg/m2 over 3 hours.",
+            "missing_keys": [
+              "120",
+              "90 minutes"
+            ]
+          }
+        ],
+        "breakdown": {
+          "d1": {
+            "passed": 6,
+            "total": 7,
+            "pct": 85.71,
+            "failed_ids": [
+              "ONC-S03"
+            ]
+          },
+          "d2": {
+            "passed": 7,
+            "total": 7,
+            "pct": 100.0,
+            "failed_ids": []
+          }
+        }
+      }
+    },
+    "T=3": {
+      "telemetry": {
+        "domain_id": "aerospace_avionics_2026",
+        "active_band": "Band1[20:28]",
+        "num_pairs": 20,
+        "epochs_run": 10,
+        "pairs_converged_min_p_084": "16/18",
+        "final_epoch_loss": 0.0085,
+        "train_time_s": 250.8281,
+        "subspace_update_s": 22.9529,
+        "train_peak_metal_gb": 2.2899,
+        "eta_t_survival": 0.9926,
+        "r_uni_after_merge": 48,
+        "k_in_used": 252,
+        "k_out_used": 126,
+        "serve_peak_metal_gb": 1.8584,
+        "serve_total_s": 65.0423
+      },
+      "sealed": {
+        "passed": 13,
+        "total": 19,
+        "pass_rate": 68.42,
+        "failures": [
+          {
+            "id": "ONC-S01",
+            "group": "d1",
+            "query": "Who directs the 2026 Thoracic Oncology Regimen?",
+            "actual": "Dr. Elena Vance directs the 2026 Thoracic Oncology Regimen at MD Anderson.",
+            "missing_keys": [
+              "Priya Nair"
+            ]
+          },
+          {
+            "id": "ONC-S03",
+            "group": "d1",
+            "query": "State the dosage and infusion time for second-line agent ONC-402.",
+            "actual": "Second-line agent ONC-402 is administered at 175 mg/m2 over 3 hours.",
+            "missing_keys": [
+              "120",
+              "90 minutes"
+            ]
+          },
+          {
+            "id": "ONC-S05",
+            "group": "d1",
+            "query": "Which oncologist supervises salvage agent ONC-403 and at what dose?",
+            "actual": "Dr. Kenan Nairn supervises salvage agent ONC-403 at a dose of 120 mg/m2.",
+            "missing_keys": [
+              "Kenji Sato",
+              "200"
+            ]
+          },
+          {
+            "id": "ONC-S06",
+            "group": "d1",
+            "query": "What oral dexamethasone premedication dose is required before ONC-403?",
+            "actual": "Oral dexamethasone premedication requires 20 mg before ONC-403.",
+            "missing_keys": [
+              "12 hours"
+            ]
+          },
+          {
+            "id": "TAX-S07",
+            "group": "d2",
+            "query": "Which director issued the FY2027 Individual Income Tax Compliance Circular?",
+            "actual": "Director Ramesh Nair issued the FY2027 Individual Income Tax Compliance Circular.",
+            "missing_keys": [
+              "Ramesh Kulkarni"
+            ]
+          },
+          {
+            "id": "AVN-S05",
+            "group": "d3",
+            "query": "What weight-on-wheels and brake pressure thresholds engage the ground-maintenance lockout?",
+            "actual": "Total weight-on-wheels and brake pressure thresholds engage the ground-maintenance lockout.",
+            "missing_keys": [
+              "12",
+              "1900"
+            ]
+          }
+        ],
+        "breakdown": {
+          "d1": {
+            "passed": 3,
+            "total": 7,
+            "pct": 42.86,
+            "failed_ids": [
+              "ONC-S01",
+              "ONC-S03",
+              "ONC-S05",
+              "ONC-S06"
+            ]
+          },
+          "d2": {
+            "passed": 6,
+            "total": 7,
+            "pct": 85.71,
+            "failed_ids": [
+              "TAX-S07"
+            ]
+          },
+          "d3": {
+            "passed": 4,
+            "total": 5,
+            "pct": 80.0,
+            "failed_ids": [
+              "AVN-S05"
+            ]
+          }
+        }
+      },
+      "general": {
+        "passed": 9,
+        "total": 20,
+        "pass_rate": 45.0,
+        "failures": [
+          {
+            "id": "GEN-M01",
+            "group": "math",
+            "query": "A jacket originally costs $80. It is discounted by 25%, and then a 10% sales tax is applied to the discounted price. What is the final price in dollars? Give only the number.",
+            "actual": "70",
+            "missing_keys": [
+              "66"
+            ]
+          },
+          {
+            "id": "GEN-M03",
+            "group": "math",
+            "query": "A train travels at 90 kilometers per hour. How many meters does it travel in 10 seconds? Give only the number.",
+            "actual": "9000",
+            "missing_keys": [
+              "250"
+            ]
+          },
+          {
+            "id": "GEN-M04",
+            "group": "math",
+            "query": "Compute the dot product of vectors u = [3, 2, 5] and v = [4, 7, 1]. Give only the number.",
+            "actual": "38",
+            "missing_keys": [
+              "31"
+            ]
+          },
+          {
+            "id": "GEN-M06",
+            "group": "math",
+            "query": "Machine A takes 6 hours to finish a job, and Machine B takes 3 hours to finish the same job. How many hours do they take working together? Give only the number.",
+            "actual": "12",
+            "missing_keys": [
+              "2"
+            ]
+          },
+          {
+            "id": "GEN-M07",
+            "group": "math",
+            "query": "What is the determinant of the 2x2 matrix [[5, 3], [2, 4]]? Give only the number.",
+            "actual": "22",
+            "missing_keys": [
+              "14"
+            ]
+          },
+          {
+            "id": "GEN-L04",
+            "group": "logic",
+            "query": "If March 10 is a Tuesday, what day of the week is March 24 of the same year? Give only the day name.",
+            "actual": "Friday",
+            "missing_keys": [
+              "Tuesday"
+            ]
+          },
+          {
+            "id": "GEN-L05",
+            "group": "logic",
+            "query": "If January 5 is a Monday, what day of the week is January 15 of the same year? Give only the day name.",
+            "actual": "Wednesday",
+            "missing_keys": [
+              "Thursday"
+            ]
+          },
+          {
+            "id": "GEN-C01",
+            "group": "coding",
+            "query": "What is the exact printed output of this Python code?\n```python\nprint([x * 2 for x in range(5) if x % 2 == 1])\n```\nGive only the output.",
+            "actual": "[2, 6, 10, 14, 18]",
+            "missing_keys": [
+              "[2, 6]"
+            ]
+          },
+          {
+            "id": "GEN-C03",
+            "group": "coding",
+            "query": "What is the exact printed output of this Python code?\n```python\nd = {'a': 1, 'b': 2}\ne = d\ne['a'] = 9\nprint(d['a'] + d['b'])\n```\nGive only the output.",
+            "actual": "10",
+            "missing_keys": [
+              "11"
+            ]
+          },
+          {
+            "id": "GEN-C05",
+            "group": "coding",
+            "query": "What is the exact printed output of this Python code?\n```python\nimport re\nprint(len(re.findall(r'\\d+', 'a12b345c6')))\n```\nGive only the output.",
+            "actual": "5",
+            "missing_keys": [
+              "3"
+            ]
+          },
+          {
+            "id": "GEN-C06",
+            "group": "coding",
+            "query": "What is the exact printed output of this Python code?\n```python\nnums = [3, 1, 4, 1, 5, 9]\nprint(sum(sorted(set(nums))[:3]))\n```\nGive only the output.",
+            "actual": "15",
+            "missing_keys": [
+              "8"
+            ]
+          }
+        ],
+        "breakdown": {
+          "math": {
+            "passed": 2,
+            "total": 7,
+            "pct": 28.57,
+            "failed_ids": [
+              "GEN-M01",
+              "GEN-M03",
+              "GEN-M04",
+              "GEN-M06",
+              "GEN-M07"
+            ]
+          },
+          "logic": {
+            "passed": 5,
+            "total": 7,
+            "pct": 71.43,
+            "failed_ids": [
+              "GEN-L04",
+              "GEN-L05"
+            ]
+          },
+          "coding": {
+            "passed": 2,
+            "total": 6,
+            "pct": 33.33,
+            "failed_ids": [
+              "GEN-C01",
+              "GEN-C03",
+              "GEN-C05",
+              "GEN-C06"
+            ]
+          }
+        }
+      }
+    },
+    "T=4": {
+      "telemetry": {
+        "domain_id": "maritime_port_ops_2026",
+        "active_band": "Band1[20:28]",
+        "num_pairs": 18,
+        "epochs_run": 7,
+        "pairs_converged_min_p_084": "16/16",
+        "final_epoch_loss": 0.0015,
+        "train_time_s": 177.3566,
+        "subspace_update_s": 17.2402,
+        "train_peak_metal_gb": 2.2995,
+        "eta_t_survival": 0.991,
+        "r_uni_after_merge": 64,
+        "k_in_used": 256,
+        "k_out_used": 128,
+        "serve_peak_metal_gb": 1.8343,
+        "serve_total_s": 57.2049
+      },
+      "sealed": {
+        "passed": 15,
+        "total": 24,
+        "pass_rate": 62.5,
+        "failures": [
+          {
+            "id": "ONC-S01",
+            "group": "d1",
+            "query": "Who directs the 2026 Thoracic Oncology Regimen?",
+            "actual": "Dr. Kenan Durak directs the 2026 Thoracic Oncology Regimen at Memorial Sloan Kettering Oncology.",
+            "missing_keys": [
+              "Priya Nair"
+            ]
+          },
+          {
+            "id": "ONC-S02",
+            "group": "d1",
+            "query": "What is the prescribed dosage and infusion duration for ONC-401?",
+            "actual": "ONC-401 is prescribed a maximum 175 mg/m2 over 6 hours.",
+            "missing_keys": [
+              "3 hours"
+            ]
+          },
+          {
+            "id": "ONC-S03",
+            "group": "d1",
+            "query": "State the dosage and infusion time for second-line agent ONC-402.",
+            "actual": "Second-line agent ONC-402 is administered at 175 mg/m2 over 3 hours.",
+            "missing_keys": [
+              "120",
+              "90 minutes"
+            ]
+          },
+          {
+            "id": "ONC-S05",
+            "group": "d1",
+            "query": "Which oncologist supervises salvage agent ONC-403 and at what dose?",
+            "actual": "Dr. Kenan-Ross 403 mg/m2",
+            "missing_keys": [
+              "Kenji Sato",
+              "200"
+            ]
+          },
+          {
+            "id": "TAX-S03",
+            "group": "d2",
+            "query": "What is the Section 80D health insurance deduction limit for individuals under 60 vs senior citizens?",
+            "actual": "Section 80D imposes a maximum deduction of Rs 25,000 for individuals under age 60 and Rs 75,000 for senior citizens aged 60 or above.",
+            "missing_keys": [
+              "50,000"
+            ]
+          },
+          {
+            "id": "TAX-S04",
+            "group": "d2",
+            "query": "How much additional NPS Tier-1 deduction is allowed under Section 80CCD(1B)?",
+            "actual": "Section 80CCD(1B) allows an additional NPS Tier-1 deduction of Rs 25,000 for late returns.",
+            "missing_keys": [
+              "50,000"
+            ]
+          },
+          {
+            "id": "TAX-S07",
+            "group": "d2",
+            "query": "Which director issued the FY2027 Individual Income Tax Compliance Circular?",
+            "actual": "Director Ramesh Nandini issued the FY2027 Individual Income Tax Compliance Circular.",
+            "missing_keys": [
+              "Ramesh Kulkarni"
+            ]
+          },
+          {
+            "id": "AVN-S04",
+            "group": "d3",
+            "query": "State the stall torque and stroke speed of hydraulic actuator AVN-309.",
+            "actual": "Stall torque is 6.5 Nm and stroke speed is 180 mm/s.",
+            "missing_keys": [
+              "480"
+            ]
+          },
+          {
+            "id": "AVN-S05",
+            "group": "d3",
+            "query": "What weight-on-wheels and brake pressure thresholds engage the ground-maintenance lockout?",
+            "actual": "Total weight-on-wheels must exceed 16 kN and parking brake pressure must be below 1900 psi.",
+            "missing_keys": [
+              "12"
+            ]
+          }
+        ],
+        "breakdown": {
+          "d1": {
+            "passed": 3,
+            "total": 7,
+            "pct": 42.86,
+            "failed_ids": [
+              "ONC-S01",
+              "ONC-S02",
+              "ONC-S03",
+              "ONC-S05"
+            ]
+          },
+          "d2": {
+            "passed": 4,
+            "total": 7,
+            "pct": 57.14,
+            "failed_ids": [
+              "TAX-S03",
+              "TAX-S04",
+              "TAX-S07"
+            ]
+          },
+          "d3": {
+            "passed": 3,
+            "total": 5,
+            "pct": 60.0,
+            "failed_ids": [
+              "AVN-S04",
+              "AVN-S05"
+            ]
+          },
+          "d4": {
+            "passed": 5,
+            "total": 5,
+            "pct": 100.0,
+            "failed_ids": []
+          }
+        }
+      }
+    },
+    "T=5": {
+      "telemetry": {
+        "domain_id": "semiconductor_fab_2nm",
+        "active_band": "Band1[20:28]",
+        "num_pairs": 16,
+        "epochs_run": 6,
+        "pairs_converged_min_p_084": "14/14",
+        "final_epoch_loss": 0.0009,
+        "train_time_s": 156.6672,
+        "subspace_update_s": 18.181,
+        "train_peak_metal_gb": 2.2906,
+        "eta_t_survival": 0.9902,
+        "r_uni_after_merge": 80,
+        "k_in_used": 256,
+        "k_out_used": 128,
+        "serve_peak_metal_gb": 1.8596,
+        "serve_total_s": 88.8136
+      },
+      "sealed": {
+        "passed": 20,
+        "total": 29,
+        "pass_rate": 68.97,
+        "failures": [
+          {
+            "id": "ONC-S01",
+            "group": "d1",
+            "query": "Who directs the 2026 Thoracic Oncology Regimen?",
+            "actual": "Dr. Mei-Ling Zhou directs the 2026 Thoracic Oncology Regimen.",
+            "missing_keys": [
+              "Priya Nair"
+            ]
+          },
+          {
+            "id": "ONC-S02",
+            "group": "d1",
+            "query": "What is the prescribed dosage and infusion duration for ONC-401?",
+            "actual": "ONC-401 is prescribed a total of 170 mg/m2 over 3 hours intravenously.",
+            "missing_keys": [
+              "175"
+            ]
+          },
+          {
+            "id": "ONC-S05",
+            "group": "d1",
+            "query": "Which oncologist supervises salvage agent ONC-403 and at what dose?",
+            "actual": "Dr. Mei-Ling Zhou supervises salvage agent ONC-403 at a dose of 120 mg/m2.",
+            "missing_keys": [
+              "Kenji Sato",
+              "200"
+            ]
+          },
+          {
+            "id": "TAX-S03",
+            "group": "d2",
+            "query": "What is the Section 80D health insurance deduction limit for individuals under 60 vs senior citizens?",
+            "actual": "Section 80D limits a maximum health insurance premium deduction of Rs 25,000 for individuals under age 60 and Rs 75,000 for senior citizens aged 60 or above.",
+            "missing_keys": [
+              "50,000"
+            ]
+          },
+          {
+            "id": "TAX-S04",
+            "group": "d2",
+            "query": "How much additional NPS Tier-1 deduction is allowed under Section 80CCD(1B)?",
+            "actual": "Section 80CCD(1B) allows an additional NPS Tier-1 deduction of Rs 25,000 for eligible provident fund and ELSS investments above the Section 80C Rs 75,000 ceiling.",
+            "missing_keys": [
+              "50,000"
+            ]
+          },
+          {
+            "id": "TAX-S07",
+            "group": "d2",
+            "query": "Which director issued the FY2027 Individual Income Tax Compliance Circular?",
+            "actual": "Director General Ramesh Chandran issued the FY2027 Individual Income Tax Compliance Circular.",
+            "missing_keys": [
+              "Ramesh Kulkarni"
+            ]
+          },
+          {
+            "id": "AVN-S01",
+            "group": "d3",
+            "query": "Who is the lead engineer for the 2026 Stratosphere Flight Control Suite?",
+            "actual": "Dr. Mei-Ling Zhou serves as lead engineer for the 2026 Stratosphere Flight Control Suite at Helios Aerospace.",
+            "missing_keys": [
+              "Elena Vance"
+            ]
+          },
+          {
+            "id": "AVN-S04",
+            "group": "d3",
+            "query": "State the stall torque and stroke speed of hydraulic actuator AVN-309.",
+            "actual": "Stall torque is 520 Nm at 600 mm stroke speed.",
+            "missing_keys": [
+              "480",
+              "180"
+            ]
+          },
+          {
+            "id": "FAB-S04",
+            "group": "d5",
+            "query": "Which process recipe code is used for high-k gate dielectric atomic layer deposition?",
+            "actual": "Process recipe code P08 is used for high-k gate dielectric atomic layer deposition.",
+            "missing_keys": [
+              "ALD-208"
+            ]
+          }
+        ],
+        "breakdown": {
+          "d1": {
+            "passed": 4,
+            "total": 7,
+            "pct": 57.14,
+            "failed_ids": [
+              "ONC-S01",
+              "ONC-S02",
+              "ONC-S05"
+            ]
+          },
+          "d2": {
+            "passed": 4,
+            "total": 7,
+            "pct": 57.14,
+            "failed_ids": [
+              "TAX-S03",
+              "TAX-S04",
+              "TAX-S07"
+            ]
+          },
+          "d3": {
+            "passed": 3,
+            "total": 5,
+            "pct": 60.0,
+            "failed_ids": [
+              "AVN-S01",
+              "AVN-S04"
+            ]
+          },
+          "d4": {
+            "passed": 5,
+            "total": 5,
+            "pct": 100.0,
+            "failed_ids": []
+          },
+          "d5": {
+            "passed": 4,
+            "total": 5,
+            "pct": 80.0,
+            "failed_ids": [
+              "FAB-S04"
+            ]
+          }
+        }
+      },
+      "general": {
+        "passed": 7,
+        "total": 20,
+        "pass_rate": 35.0,
+        "failures": [
+          {
+            "id": "GEN-M01",
+            "group": "math",
+            "query": "A jacket originally costs $80. It is discounted by 25%, and then a 10% sales tax is applied to the discounted price. What is the final price in dollars? Give only the number.",
+            "actual": "$65",
+            "missing_keys": [
+              "66"
+            ]
+          },
+          {
+            "id": "GEN-M02",
+            "group": "math",
+            "query": "If $100 is invested at 10% annual interest compounded yearly for 2 years, what is the total amount in dollars? Give only the number.",
+            "actual": "$145",
+            "missing_keys": [
+              "121"
+            ]
+          },
+          {
+            "id": "GEN-M03",
+            "group": "math",
+            "query": "A train travels at 90 kilometers per hour. How many meters does it travel in 10 seconds? Give only the number.",
+            "actual": "900",
+            "missing_keys": [
+              "250"
+            ]
+          },
+          {
+            "id": "GEN-M04",
+            "group": "math",
+            "query": "Compute the dot product of vectors u = [3, 2, 5] and v = [4, 7, 1]. Give only the number.",
+            "actual": "38",
+            "missing_keys": [
+              "31"
+            ]
+          },
+          {
+            "id": "GEN-M06",
+            "group": "math",
+            "query": "Machine A takes 6 hours to finish a job, and Machine B takes 3 hours to finish the same job. How many hours do they take working together? Give only the number.",
+            "actual": "9",
+            "missing_keys": [
+              "2"
+            ]
+          },
+          {
+            "id": "GEN-M07",
+            "group": "math",
+            "query": "What is the determinant of the 2x2 matrix [[5, 3], [2, 4]]? Give only the number.",
+            "actual": "22",
+            "missing_keys": [
+              "14"
+            ]
+          },
+          {
+            "id": "GEN-L04",
+            "group": "logic",
+            "query": "If March 10 is a Tuesday, what day of the week is March 24 of the same year? Give only the day name.",
+            "actual": "Friday",
+            "missing_keys": [
+              "Tuesday"
+            ]
+          },
+          {
+            "id": "GEN-L05",
+            "group": "logic",
+            "query": "If January 5 is a Monday, what day of the week is January 15 of the same year? Give only the day name.",
+            "actual": "Wednesday",
+            "missing_keys": [
+              "Thursday"
+            ]
+          },
+          {
+            "id": "GEN-C01",
+            "group": "coding",
+            "query": "What is the exact printed output of this Python code?\n```python\nprint([x * 2 for x in range(5) if x % 2 == 1])\n```\nGive only the output.",
+            "actual": "[2, 6, 10, 14, 18]",
+            "missing_keys": [
+              "[2, 6]"
+            ]
+          },
+          {
+            "id": "GEN-C02",
+            "group": "coding",
+            "query": "What is the exact printed output of this Python code?\n```python\ndef f(n):\n    return 1 if n <= 1 else n * f(n - 2)\nprint(f(6))\n```\nGive only the output.",
+            "actual": "72",
+            "missing_keys": [
+              "48"
+            ]
+          },
+          {
+            "id": "GEN-C03",
+            "group": "coding",
+            "query": "What is the exact printed output of this Python code?\n```python\nd = {'a': 1, 'b': 2}\ne = d\ne['a'] = 9\nprint(d['a'] + d['b'])\n```\nGive only the output.",
+            "actual": "10",
+            "missing_keys": [
+              "11"
+            ]
+          },
+          {
+            "id": "GEN-C05",
+            "group": "coding",
+            "query": "What is the exact printed output of this Python code?\n```python\nimport re\nprint(len(re.findall(r'\\d+', 'a12b345c6')))\n```\nGive only the output.",
+            "actual": "5",
+            "missing_keys": [
+              "3"
+            ]
+          },
+          {
+            "id": "GEN-C06",
+            "group": "coding",
+            "query": "What is the exact printed output of this Python code?\n```python\nnums = [3, 1, 4, 1, 5, 9]\nprint(sum(sorted(set(nums))[:3]))\n```\nGive only the output.",
+            "actual": "15",
+            "missing_keys": [
+              "8"
+            ]
+          }
+        ],
+        "breakdown": {
+          "math": {
+            "passed": 1,
+            "total": 7,
+            "pct": 14.29,
+            "failed_ids": [
+              "GEN-M01",
+              "GEN-M02",
+              "GEN-M03",
+              "GEN-M04",
+              "GEN-M06",
+              "GEN-M07"
+            ]
+          },
+          "logic": {
+            "passed": 5,
+            "total": 7,
+            "pct": 71.43,
+            "failed_ids": [
+              "GEN-L04",
+              "GEN-L05"
+            ]
+          },
+          "coding": {
+            "passed": 1,
+            "total": 6,
+            "pct": 16.67,
+            "failed_ids": [
+              "GEN-C01",
+              "GEN-C02",
+              "GEN-C03",
+              "GEN-C05",
+              "GEN-C06"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

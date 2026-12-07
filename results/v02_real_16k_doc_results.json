@@ -1,0 +1,668 @@
+{
+  "edge_model": "Qwen2.5-Coder-3B-Instruct-MLX-4bit",
+  "compiler_model": "Ternary-Bonsai-8B-mlx-2bit",
+  "corpus_files": [
+    "starlette/middleware/cors.py",
+    "starlette/middleware/gzip.py",
+    "starlette/middleware/sessions.py",
+    "starlette/middleware/trustedhost.py",
+    "starlette/responses.py",
+    "fastapi/security/oauth2.py",
+    "fastapi/security/http.py"
+  ],
+  "corpus_tokens_qwen3b": 17910,
+  "bm25_chunks_count": 100,
+  "w0_base": {
+    "sealed": {
+      "passed": 6,
+      "total": 15,
+      "pass_rate": 40.0,
+      "mean_query_latency_s": 1.3925,
+      "mean_prompt_tokens": 52.9,
+      "failures": [
+        {
+          "id": "DOC-01",
+          "section": "cors",
+          "actual": "The default max_age in seconds for CORSMiddleware in Starlette is 86400 seconds (1 day).",
+          "missing": [
+            "600"
+          ]
+        },
+        {
+          "id": "DOC-03",
+          "section": "gzip",
+          "actual": "The default minimum_size for GZipMiddleware is 1024 bytes, and the default compresslevel is 6.",
+          "missing": [
+            "500",
+            "9"
+          ]
+        },
+        {
+          "id": "DOC-04",
+          "section": "gzip",
+          "actual": "The default thread_minimum_size in GZipMiddleware is 1024 bytes.",
+          "missing": [
+            "128"
+          ]
+        },
+        {
+          "id": "DOC-07",
+          "section": "responses",
+          "actual": "The default status_code for `RedirectResponse` in Starlette is 302.",
+          "missing": [
+            "307"
+          ]
+        },
+        {
+          "id": "DOC-08",
+          "section": "responses",
+          "actual": "The class-level `chunk_size` attribute of `FileResponse` in Starlette is set to 8192 bytes.",
+          "missing": [
+            "64"
+          ]
+        },
+        {
+          "id": "DOC-12",
+          "section": "http",
+          "actual": "When `auto_error` is set to `False` in `HTTPBearer` from the FastAPI library, it means that FastAPI will not automatically handle errors related to authentication. Instead, it will pass the error to the exception handler defined in the application. This allows developers to handle errors more flexibly and customize the error responses according to their needs.",
+          "missing": [
+            "None"
+          ]
+        },
+        {
+          "id": "DOC-TRAP-01",
+          "section": "responses",
+          "actual": "Yes, RedirectResponse in starlette/responses.py defaults to status_code=302.",
+          "missing": [
+            "No"
+          ]
+        },
+        {
+          "id": "DOC-TRAP-02",
+          "section": "gzip",
+          "actual": "Yes, GZipMiddleware in Starlette defaults to `minimum_size=1024` and `compresslevel=6`.",
+          "missing": [
+            "No"
+          ]
+        },
+        {
+          "id": "DOC-TRAP-03",
+          "section": "http",
+          "actual": "Yes, HTTPDigest in fastapi/security/http.py implements the full HTTP Digest authentication scheme out of the box.",
+          "missing": [
+            "No"
+          ]
+        }
+      ]
+    },
+    "general": {
+      "passed": 10,
+      "total": 20,
+      "failures": [
+        {
+          "id": "GEN-M01",
+          "actual": "$60",
+          "missing": [
+            "66"
+          ]
+        },
+        {
+          "id": "GEN-M03",
+          "actual": "1500",
+          "missing": [
+            "250"
+          ]
+        },
+        {
+          "id": "GEN-M06",
+          "actual": "4",
+          "missing": [
+            "2"
+          ]
+        },
+        {
+          "id": "GEN-M07",
+          "actual": "22",
+          "missing": [
+            "14"
+          ]
+        },
+        {
+          "id": "GEN-L04",
+          "actual": "Friday",
+          "missing": [
+            "Tuesday"
+          ]
+        },
+        {
+          "id": "GEN-L05",
+          "actual": "Wednesday",
+          "missing": [
+            "Thursday"
+          ]
+        },
+        {
+          "id": "GEN-C01",
+          "actual": "[2, 6, 10, 14, 18]",
+          "missing": [
+            "[2, 6]"
+          ]
+        },
+        {
+          "id": "GEN-C02",
+          "actual": "128",
+          "missing": [
+            "48"
+          ]
+        },
+        {
+          "id": "GEN-C05",
+          "actual": "5",
+          "missing": [
+            "3"
+          ]
+        },
+        {
+          "id": "GEN-C06",
+          "actual": "15",
+          "missing": [
+            "8"
+          ]
+        }
+      ],
+      "pass_rate": 50.0,
+      "breakdown": {
+        "math": {
+          "passed": 3,
+          "total": 7,
+          "pct": 42.86,
+          "failed_ids": [
+            "GEN-M01",
+            "GEN-M03",
+            "GEN-M06",
+            "GEN-M07"
+          ]
+        },
+        "logic": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "GEN-L04",
+            "GEN-L05"
+          ]
+        },
+        "coding": {
+          "passed": 2,
+          "total": 6,
+          "pct": 33.33,
+          "failed_ids": [
+            "GEN-C01",
+            "GEN-C02",
+            "GEN-C05",
+            "GEN-C06"
+          ]
+        }
+      }
+    },
+    "peak_metal_gb": 1.7828
+  },
+  "kv_cached_rag": {
+    "prefill_time_s": 124.0204,
+    "kv_cache_mb": 639.0,
+    "peak_metal_gb": 2.7263,
+    "sealed": {
+      "passed": 13,
+      "total": 15,
+      "pass_rate": 86.67,
+      "mean_query_latency_s": 4.6833,
+      "mean_prompt_tokens": 17957.9,
+      "failures": [
+        {
+          "id": "DOC-TRAP-01",
+          "section": "responses",
+          "actual": "Yes, the `RedirectResponse` class in `starlette/responses.py` defaults to a status code of 302. This is specified in the `RedirectResponse` class definition:\n\n```python\nclass RedirectResponse(Response):\n    status_code = 302\n```\n\nThis means that when you create an instance of `RedirectResponse`, it will automatically use a status code of 302 unless you explicitly specify a different status code in the constructor.",
+          "missing": [
+            "No"
+          ]
+        },
+        {
+          "id": "DOC-TRAP-02",
+          "section": "gzip",
+          "actual": "Yes, the `GZipMiddleware` in `starlette/middleware/gzip.py` defaults to `minimum_size=1024` and `compresslevel=6`.",
+          "missing": [
+            "No"
+          ]
+        }
+      ]
+    }
+  },
+  "bm25_chunk_rag": {
+    "retrieval_mean_ms": 1.162,
+    "peak_metal_gb": 2.1352,
+    "sealed": {
+      "passed": 11,
+      "total": 15,
+      "pass_rate": 73.33,
+      "mean_query_latency_s": 2.9768,
+      "mean_prompt_tokens": 436.5,
+      "failures": [
+        {
+          "id": "DOC-01",
+          "section": "cors",
+          "actual": "1800",
+          "missing": [
+            "600"
+          ]
+        },
+        {
+          "id": "DOC-02",
+          "section": "cors",
+          "actual": "403",
+          "missing": [
+            "400"
+          ]
+        },
+        {
+          "id": "DOC-06",
+          "section": "trustedhost",
+          "actual": "400",
+          "missing": [
+            "Invalid host header"
+          ]
+        },
+        {
+          "id": "DOC-TRAP-01",
+          "section": "responses",
+          "actual": "Yes",
+          "missing": [
+            "No"
+          ]
+        }
+      ]
+    }
+  },
+  "live_clustered_bins_lora": {
+    "compiler_time_s": 327.03,
+    "calibration_time_s": 21.0374,
+    "train_time_s": 233.97,
+    "train_peak_metal_gb": 2.2783,
+    "serve_peak_metal_gb": 1.8893,
+    "cluster_sizes_mb": {
+      "cluster_1": 6.38,
+      "cluster_2": 6.38
+    },
+    "step_telemetry": [
+      {
+        "domain_id": "starlette_cors_gzip",
+        "active_band": "Cluster1[20:28]",
+        "num_pairs": 20,
+        "epochs_run": 7,
+        "pairs_converged_min_p_078": "18/18",
+        "final_epoch_loss": 0.0061,
+        "train_time_s": 81.5097,
+        "subspace_update_s": 14.1731,
+        "train_peak_metal_gb": 2.2033,
+        "eta_t_survival": 0.9959,
+        "r_uni_after_merge": 16,
+        "k_in_used": 160,
+        "k_out_used": 80,
+        "cluster_id": 1
+      },
+      {
+        "domain_id": "starlette_sessions_trustedhost",
+        "active_band": "Cluster1[20:28]",
+        "num_pairs": 9,
+        "epochs_run": 6,
+        "pairs_converged_min_p_078": "8/8",
+        "final_epoch_loss": 0.0,
+        "train_time_s": 23.7373,
+        "subspace_update_s": 6.9305,
+        "train_peak_metal_gb": 2.2783,
+        "eta_t_survival": 0.9929,
+        "r_uni_after_merge": 32,
+        "k_in_used": 224,
+        "k_out_used": 112,
+        "cluster_id": 1
+      },
+      {
+        "domain_id": "starlette_responses",
+        "active_band": "Cluster2[20:28]",
+        "num_pairs": 16,
+        "epochs_run": 6,
+        "pairs_converged_min_p_078": "14/14",
+        "final_epoch_loss": 0.0073,
+        "train_time_s": 66.1827,
+        "subspace_update_s": 10.4549,
+        "train_peak_metal_gb": 2.1535,
+        "eta_t_survival": 0.9958,
+        "r_uni_after_merge": 16,
+        "k_in_used": 160,
+        "k_out_used": 80,
+        "cluster_id": 2
+      },
+      {
+        "domain_id": "fastapi_security",
+        "active_band": "Cluster2[20:28]",
+        "num_pairs": 16,
+        "epochs_run": 6,
+        "pairs_converged_min_p_078": "14/14",
+        "final_epoch_loss": 0.0036,
+        "train_time_s": 62.5372,
+        "subspace_update_s": 12.4832,
+        "train_peak_metal_gb": 2.1649,
+        "eta_t_survival": 0.9936,
+        "r_uni_after_merge": 32,
+        "k_in_used": 224,
+        "k_out_used": 112,
+        "cluster_id": 2
+      }
+    ],
+    "sealed": {
+      "passed": 11,
+      "total": 15,
+      "pass_rate": 73.33,
+      "mean_query_latency_s": 1.9591,
+      "failures": [
+        {
+          "id": "DOC-06",
+          "section": "trustedhost",
+          "routed": "starlette_sessions_trustedhost",
+          "actual": "In starlette/middleware/trustedhost.py, TrustedHostMiddleware returns an HTTP status code of 400 and a text response of 'Bad Request'.",
+          "missing": [
+            "Invalid host header"
+          ]
+        },
+        {
+          "id": "DOC-07",
+          "section": "responses",
+          "routed": "starlette_responses",
+          "actual": "The default status_code for RedirectResponse is HTTP_302_FOUND.",
+          "missing": [
+            "307"
+          ]
+        },
+        {
+          "id": "DOC-08",
+          "section": "responses",
+          "routed": "starlette_responses",
+          "actual": "The class-level chunk_size attribute of FileResponse is the size of each chunk of the file.",
+          "missing": [
+            "64"
+          ]
+        },
+        {
+          "id": "DOC-12",
+          "section": "http",
+          "routed": "fastapi_security",
+          "actual": "When auto_error is set to False in HTTPBearer, the error message is not displayed.",
+          "missing": [
+            "None"
+          ]
+        }
+      ]
+    },
+    "cluster_general_logic": {
+      "cluster_1": {
+        "passed": 5,
+        "total": 20,
+        "failures": [
+          {
+            "id": "GEN-M01",
+            "actual": "60",
+            "missing": [
+              "66"
+            ]
+          },
+          {
+            "id": "GEN-M02",
+            "actual": "1000",
+            "missing": [
+              "121"
+            ]
+          },
+          {
+            "id": "GEN-M03",
+            "actual": "9000",
+            "missing": [
+              "250"
+            ]
+          },
+          {
+            "id": "GEN-M04",
+            "actual": "35",
+            "missing": [
+              "31"
+            ]
+          },
+          {
+            "id": "GEN-M06",
+            "actual": "4",
+            "missing": [
+              "2"
+            ]
+          },
+          {
+            "id": "GEN-M07",
+            "actual": "22",
+            "missing": [
+              "14"
+            ]
+          },
+          {
+            "id": "GEN-L04",
+            "actual": "Wednesday",
+            "missing": [
+              "Tuesday"
+            ]
+          },
+          {
+            "id": "GEN-L05",
+            "actual": "Monday",
+            "missing": [
+              "Thursday"
+            ]
+          },
+          {
+            "id": "GEN-L06",
+            "actual": "Box",
+            "missing": [
+              "Box B"
+            ]
+          },
+          {
+            "id": "GEN-C01",
+            "actual": "[0, 4, 8, 12, 16]",
+            "missing": [
+              "[2, 6]"
+            ]
+          },
+          {
+            "id": "GEN-C02",
+            "actual": "12",
+            "missing": [
+              "48"
+            ]
+          },
+          {
+            "id": "GEN-C03",
+            "actual": "10",
+            "missing": [
+              "11"
+            ]
+          },
+          {
+            "id": "GEN-C04",
+            "actual": "b",
+            "missing": [
+              "bdf"
+            ]
+          },
+          {
+            "id": "GEN-C05",
+            "actual": "5",
+            "missing": [
+              "3"
+            ]
+          },
+          {
+            "id": "GEN-C06",
+            "actual": "15",
+            "missing": [
+              "8"
+            ]
+          }
+        ],
+        "pass_rate": 25.0,
+        "breakdown": {
+          "math": {
+            "passed": 1,
+            "total": 7,
+            "pct": 14.29,
+            "failed_ids": [
+              "GEN-M01",
+              "GEN-M02",
+              "GEN-M03",
+              "GEN-M04",
+              "GEN-M06",
+              "GEN-M07"
+            ]
+          },
+          "logic": {
+            "passed": 4,
+            "total": 7,
+            "pct": 57.14,
+            "failed_ids": [
+              "GEN-L04",
+              "GEN-L05",
+              "GEN-L06"
+            ]
+          },
+          "coding": {
+            "passed": 0,
+            "total": 6,
+            "pct": 0.0,
+            "failed_ids": [
+              "GEN-C01",
+              "GEN-C02",
+              "GEN-C03",
+              "GEN-C04",
+              "GEN-C05",
+              "GEN-C06"
+            ]
+          }
+        }
+      },
+      "cluster_2": {
+        "passed": 10,
+        "total": 20,
+        "failures": [
+          {
+            "id": "GEN-M01",
+            "actual": "$60",
+            "missing": [
+              "66"
+            ]
+          },
+          {
+            "id": "GEN-M03",
+            "actual": "1500",
+            "missing": [
+              "250"
+            ]
+          },
+          {
+            "id": "GEN-M06",
+            "actual": "5",
+            "missing": [
+              "2"
+            ]
+          },
+          {
+            "id": "GEN-M07",
+            "actual": "11",
+            "missing": [
+              "14"
+            ]
+          },
+          {
+            "id": "GEN-L04",
+            "actual": "Wednesday",
+            "missing": [
+              "Tuesday"
+            ]
+          },
+          {
+            "id": "GEN-L05",
+            "actual": "Wednesday",
+            "missing": [
+              "Thursday"
+            ]
+          },
+          {
+            "id": "GEN-C01",
+            "actual": "[2, 6, 10, 14, 18]",
+            "missing": [
+              "[2, 6]"
+            ]
+          },
+          {
+            "id": "GEN-C02",
+            "actual": "888",
+            "missing": [
+              "48"
+            ]
+          },
+          {
+            "id": "GEN-C05",
+            "actual": "5",
+            "missing": [
+              "3"
+            ]
+          },
+          {
+            "id": "GEN-C06",
+            "actual": "15",
+            "missing": [
+              "8"
+            ]
+          }
+        ],
+        "pass_rate": 50.0,
+        "breakdown": {
+          "math": {
+            "passed": 3,
+            "total": 7,
+            "pct": 42.86,
+            "failed_ids": [
+              "GEN-M01",
+              "GEN-M03",
+              "GEN-M06",
+              "GEN-M07"
+            ]
+          },
+          "logic": {
+            "passed": 5,
+            "total": 7,
+            "pct": 71.43,
+            "failed_ids": [
+              "GEN-L04",
+              "GEN-L05"
+            ]
+          },
+          "coding": {
+            "passed": 2,
+            "total": 6,
+            "pct": 33.33,
+            "failed_ids": [
+              "GEN-C01",
+              "GEN-C02",
+              "GEN-C05",
+              "GEN-C06"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "work_order": "WO-22 Phase 2A",
+  "edge_model": "Qwen2.5-Coder-3B-Instruct-MLX-4bit",
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "calibration_time_s": 16.2349,
+  "summaries": [
+    {
+      "method": "Soft BiNS-LoRA",
+      "mode": "bins",
+      "seeds": [
+        42,
+        137,
+        2026
+      ],
+      "d1_score": {
+        "mean": 4.33,
+        "std": 0.58
+      },
+      "d2_score": {
+        "mean": 7,
+        "std": 0.0
+      },
+      "total_sealed": {
+        "mean": 11.33,
+        "std": 0.58
+      },
+      "gen_logic": {
+        "mean": 7.67,
+        "std": 0.58
+      },
+      "gen_coding": {
+        "mean": 1,
+        "std": 0.0
+      },
+      "total_optimizer_steps": {
+        "mean": 313,
+        "std": 9.54
+      },
+      "train_time_s": {
+        "mean": 284.88,
+        "std": 31.42
+      },
+      "train_peak_metal_gb": {
+        "mean": 2.55,
+        "std": 0.0
+      },
+      "serve_peak_metal_gb": {
+        "mean": 1.9,
+        "std": 0.0
+      }
+    },
+    {
+      "method": "Random Subspace",
+      "mode": "random",
+      "seeds": [
+        42,
+        137,
+        2026
+      ],
+      "d1_score": {
+        "mean": 2.67,
+        "std": 2.31
+      },
+      "d2_score": {
+        "mean": 7,
+        "std": 0.0
+      },
+      "total_sealed": {
+        "mean": 9.67,
+        "std": 2.31
+      },
+      "gen_logic": {
+        "mean": 9,
+        "std": 1.0
+      },
+      "gen_coding": {
+        "mean": 2,
+        "std": 0.0
+      },
+      "total_optimizer_steps": {
+        "mean": 320,
+        "std": 13.23
+      },
+      "train_time_s": {
+        "mean": 402.39,
+        "std": 60.88
+      },
+      "train_peak_metal_gb": {
+        "mean": 2.56,
+        "std": 0.0
+      },
+      "serve_peak_metal_gb": {
+        "mean": 1.9,
+        "std": 0.0
+      }
+    },
+    {
+      "method": "O-LoRA (lambda=0.5)",
+      "mode": "olora",
+      "seeds": [
+        42,
+        137,
+        2026
+      ],
+      "d1_score": {
+        "mean": 5,
+        "std": 0.0
+      },
+      "d2_score": {
+        "mean": 6.33,
+        "std": 0.58
+      },
+      "total_sealed": {
+        "mean": 11.33,
+        "std": 0.58
+      },
+      "gen_logic": {
+        "mean": 9,
+        "std": 1.0
+      },
+      "gen_coding": {
+        "mean": 2,
+        "std": 0.0
+      },
+      "total_optimizer_steps": {
+        "mean": 315.67,
+        "std": 7.02
+      },
+      "train_time_s": {
+        "mean": 360.46,
+        "std": 45.57
+      },
+      "train_peak_metal_gb": {
+        "mean": 2.48,
+        "std": 0.01
+      },
+      "serve_peak_metal_gb": {
+        "mean": 1.9,
+        "std": 0.0
+      }
+    }
+  ],
+  "runs": [
+    {
+      "method": "Soft BiNS-LoRA",
+      "mode": "bins",
+      "seed": 42,
+      "d1_score": 4,
+      "d2_score": 7,
+      "total_sealed": 11,
+      "gen_logic": 8,
+      "gen_math": 2,
+      "gen_deductive": 5,
+      "gen_coding": 1,
+      "d1_steps": 172,
+      "d2_steps": 152,
+      "total_optimizer_steps": 324,
+      "train_time_s": 256.98,
+      "train_peak_metal_gb": 2.5484,
+      "serve_peak_metal_gb": 1.9039,
+      "d1_telemetry": {
+        "domain_id": "oncology_rx_2026",
+        "epochs_run": 8,
+        "optimizer_steps": 172,
+        "final_epoch_loss": 0.0027,
+        "train_time_s": 153.2035,
+        "train_peak_metal_gb": 2.5484
+      },
+      "d2_telemetry": {
+        "domain_id": "tax_policy_fy27",
+        "epochs_run": 8,
+        "optimizer_steps": 152,
+        "final_epoch_loss": 0.008,
+        "train_time_s": 103.7768,
+        "train_peak_metal_gb": 2.4439
+      }
+    },
+    {
+      "method": "Soft BiNS-LoRA",
+      "mode": "bins",
+      "seed": 137,
+      "d1_score": 5,
+      "d2_score": 7,
+      "total_sealed": 12,
+      "gen_logic": 7,
+      "gen_math": 1,
+      "gen_deductive": 5,
+      "gen_coding": 1,
+      "d1_steps": 163,
+      "d2_steps": 145,
+      "total_optimizer_steps": 308,
+      "train_time_s": 278.75,
+      "train_peak_metal_gb": 2.5487,
+      "serve_peak_metal_gb": 1.9039,
+      "d1_telemetry": {
+        "domain_id": "oncology_rx_2026",
+        "epochs_run": 8,
+        "optimizer_steps": 163,
+        "final_epoch_loss": 0.0023,
+        "train_time_s": 161.6659,
+        "train_peak_metal_gb": 2.5487
+      },
+      "d2_telemetry": {
+        "domain_id": "tax_policy_fy27",
+        "epochs_run": 8,
+        "optimizer_steps": 145,
+        "final_epoch_loss": 0.0136,
+        "train_time_s": 117.0877,
+        "train_peak_metal_gb": 2.4437
+      }
+    },
+    {
+      "method": "Soft BiNS-LoRA",
+      "mode": "bins",
+      "seed": 2026,
+      "d1_score": 4,
+      "d2_score": 7,
+      "total_sealed": 11,
+      "gen_logic": 8,
+      "gen_math": 2,
+      "gen_deductive": 5,
+      "gen_coding": 1,
+      "d1_steps": 168,
+      "d2_steps": 139,
+      "total_optimizer_steps": 307,
+      "train_time_s": 318.92,
+      "train_peak_metal_gb": 2.5415,
+      "serve_peak_metal_gb": 1.9039,
+      "d1_telemetry": {
+        "domain_id": "oncology_rx_2026",
+        "epochs_run": 8,
+        "optimizer_steps": 168,
+        "final_epoch_loss": 0.0017,
+        "train_time_s": 177.9411,
+        "train_peak_metal_gb": 2.5415
+      },
+      "d2_telemetry": {
+        "domain_id": "tax_policy_fy27",
+        "epochs_run": 8,
+        "optimizer_steps": 139,
+        "final_epoch_loss": 0.0063,
+        "train_time_s": 140.9746,
+        "train_peak_metal_gb": 2.4403
+      }
+    },
+    {
+      "method": "Random Subspace",
+      "mode": "random",
+      "seed": 42,
+      "d1_score": 0,
+      "d2_score": 7,
+      "total_sealed": 7,
+      "gen_logic": 10,
+      "gen_math": 3,
+      "gen_deductive": 5,
+      "gen_coding": 2,
+      "d1_steps": 161,
+      "d2_steps": 154,
+      "total_optimizer_steps": 315,
+      "train_time_s": 347.27,
+      "train_peak_metal_gb": 2.5608,
+      "serve_peak_metal_gb": 1.9039,
+      "d1_telemetry": {
+        "domain_id": "oncology_rx_2026",
+        "epochs_run": 8,
+        "optimizer_steps": 161,
+        "final_epoch_loss": 0.0084,
+        "train_time_s": 170.6857,
+        "train_peak_metal_gb": 2.5608
+      },
+      "d2_telemetry": {
+        "domain_id": "tax_policy_fy27",
+        "epochs_run": 8,
+        "optimizer_steps": 154,
+        "final_epoch_loss": 0.0067,
+        "train_time_s": 176.581,
+        "train_peak_metal_gb": 2.4517
+      }
+    },
+    {
+      "method": "Random Subspace",
+      "mode": "random",
+      "seed": 137,
+      "d1_score": 4,
+      "d2_score": 7,
+      "total_sealed": 11,
+      "gen_logic": 8,
+      "gen_math": 1,
+      "gen_deductive": 5,
+      "gen_coding": 2,
+      "d1_steps": 162,
+      "d2_steps": 148,
+      "total_optimizer_steps": 310,
+      "train_time_s": 392.18,
+      "train_peak_metal_gb": 2.5542,
+      "serve_peak_metal_gb": 1.9039,
+      "d1_telemetry": {
+        "domain_id": "oncology_rx_2026",
+        "epochs_run": 8,
+        "optimizer_steps": 162,
+        "final_epoch_loss": 0.007,
+        "train_time_s": 211.3111,
+        "train_peak_metal_gb": 2.5542
+      },
+      "d2_telemetry": {
+        "domain_id": "tax_policy_fy27",
+        "epochs_run": 8,
+        "optimizer_steps": 148,
+        "final_epoch_loss": 0.0317,
+        "train_time_s": 180.8722,
+        "train_peak_metal_gb": 2.4592
+      }
+    },
+    {
+      "method": "Random Subspace",
+      "mode": "random",
+      "seed": 2026,
+      "d1_score": 4,
+      "d2_score": 7,
+      "total_sealed": 11,
+      "gen_logic": 9,
+      "gen_math": 2,
+      "gen_deductive": 5,
+      "gen_coding": 2,
+      "d1_steps": 173,
+      "d2_steps": 162,
+      "total_optimizer_steps": 335,
+      "train_time_s": 467.73,
+      "train_peak_metal_gb": 2.5513,
+      "serve_peak_metal_gb": 1.9039,
+      "d1_telemetry": {
+        "domain_id": "oncology_rx_2026",
+        "epochs_run": 8,
+        "optimizer_steps": 173,
+        "final_epoch_loss": 0.0039,
+        "train_time_s": 249.5981,
+        "train_peak_metal_gb": 2.5513
+      },
+      "d2_telemetry": {
+        "domain_id": "tax_policy_fy27",
+        "epochs_run": 8,
+        "optimizer_steps": 162,
+        "final_epoch_loss": 0.0137,
+        "train_time_s": 218.1272,
+        "train_peak_metal_gb": 2.4488
+      }
+    },
+    {
+      "method": "O-LoRA (lambda=0.5)",
+      "mode": "olora",
+      "seed": 42,
+      "d1_score": 5,
+      "d2_score": 6,
+      "total_sealed": 11,
+      "gen_logic": 10,
+      "gen_math": 3,
+      "gen_deductive": 5,
+      "gen_coding": 2,
+      "d1_steps": 177,
+      "d2_steps": 146,
+      "total_optimizer_steps": 323,
+      "train_time_s": 404.93,
+      "train_peak_metal_gb": 2.4844,
+      "serve_peak_metal_gb": 1.9039,
+      "d1_telemetry": {
+        "domain_id": "oncology_rx_2026",
+        "epochs_run": 8,
+        "optimizer_steps": 177,
+        "final_epoch_loss": 0.0021,
+        "train_time_s": 225.4499,
+        "train_peak_metal_gb": 2.4844
+      },
+      "d2_telemetry": {
+        "domain_id": "tax_policy_fy27",
+        "epochs_run": 8,
+        "optimizer_steps": 146,
+        "final_epoch_loss": 0.0063,
+        "train_time_s": 179.4771,
+        "train_peak_metal_gb": 2.3505
+      }
+    },
+    {
+      "method": "O-LoRA (lambda=0.5)",
+      "mode": "olora",
+      "seed": 137,
+      "d1_score": 5,
+      "d2_score": 7,
+      "total_sealed": 12,
+      "gen_logic": 9,
+      "gen_math": 2,
+      "gen_deductive": 5,
+      "gen_coding": 2,
+      "d1_steps": 160,
+      "d2_steps": 149,
+      "total_optimizer_steps": 309,
+      "train_time_s": 362.58,
+      "train_peak_metal_gb": 2.4887,
+      "serve_peak_metal_gb": 1.9039,
+      "d1_telemetry": {
+        "domain_id": "oncology_rx_2026",
+        "epochs_run": 8,
+        "optimizer_steps": 160,
+        "final_epoch_loss": 0.0007,
+        "train_time_s": 208.868,
+        "train_peak_metal_gb": 2.4887
+      },
+      "d2_telemetry": {
+        "domain_id": "tax_policy_fy27",
+        "epochs_run": 8,
+        "optimizer_steps": 149,
+        "final_epoch_loss": 0.0081,
+        "train_time_s": 153.7138,
+        "train_peak_metal_gb": 2.3487
+      }
+    },
+    {
+      "method": "O-LoRA (lambda=0.5)",
+      "mode": "olora",
+      "seed": 2026,
+      "d1_score": 5,
+      "d2_score": 6,
+      "total_sealed": 11,
+      "gen_logic": 8,
+      "gen_math": 1,
+      "gen_deductive": 5,
+      "gen_coding": 2,
+      "d1_steps": 169,
+      "d2_steps": 146,
+      "total_optimizer_steps": 315,
+      "train_time_s": 313.87,
+      "train_peak_metal_gb": 2.4777,
+      "serve_peak_metal_gb": 1.9039,
+      "d1_telemetry": {
+        "domain_id": "oncology_rx_2026",
+        "epochs_run": 8,
+        "optimizer_steps": 169,
+        "final_epoch_loss": 0.0099,
+        "train_time_s": 180.1501,
+        "train_peak_metal_gb": 2.4777
+      },
+      "d2_telemetry": {
+        "domain_id": "tax_policy_fy27",
+        "epochs_run": 8,
+        "optimizer_steps": 146,
+        "final_epoch_loss": 0.0087,
+        "train_time_s": 133.719,
+        "train_peak_metal_gb": 2.3434
+      }
+    }
+  ]
+}

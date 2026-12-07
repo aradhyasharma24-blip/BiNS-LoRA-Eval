@@ -1,0 +1,81 @@
+# BiNS-LoRA-Eval: Auditable Edge Continual Learning Benchmarks
+
+Public, reproducible verification suite for **BiNS-LoRA** (Bi-Orthogonal Null-Space LoRA) on an 8 GB Apple Silicon laptop (`Qwen2.5-Coder-3B-Instruct-MLX-4bit`, greedy decoding `temp=0.0`, `pure_weight_only=True`, zero serve-time context tokens).
+
+---
+
+## 1. Problem Statement
+
+Deploying specialized 4-bit quantized LLMs on consumer unified-memory edge hardware (8 GB M1 Air: `< 2.50 GB` Metal training ceiling, `< 2.00 GB` serving ceiling) faces two failure modes:
+
+1. **KV-Cache Memory Wall in Long-Context RAG:** Prefilling 16,000–17,910 tokens on a 3B 4-bit model consumes 567–639 MB of KV cache alone, pushing peak Metal RAM to **2.69–2.73 GB** (breaching the 2.50 GB ceiling) with `> 120 s` prefill latency.
+2. **Catastrophic Forgetting in Continual LoRA:** Naive sequential LoRA and unanchored orthogonal LoRA (`O-LoRA`) degrade prior domains and pre-trained reasoning as domains scale (`T = 5`).
+
+---
+
+## 2. High-Level System Architecture
+
+BiNS-LoRA is a memory-bounded continual weight-adaptation framework:
+- **Bi-Orthogonal Null-Space Projection:** Constrains low-rank adapter updates orthogonal to a pinned base-model anchor and prior domain activation subspaces maintained via streaming Frequent Directions sketching, without materializing dense weight matrices.
+- **Memory-Bounded Micro-Batched Adaptation:** Answer-only chunked cross-entropy (`bs=1`) with adaptive convergence gating keeps Metal training RAM below the 2.50 GB edge ceiling.
+- **Capacity-Triggered Cluster Spillover:** When a cluster's protected subspace reaches capacity, the frozen adapter (`3.19–6.38 MB`) is paged to disk and reset cleanly to the base anchor, with sub-millisecond inverted-index routing at serve time.
+
+---
+
+## 3. Verified Headline Results
+
+### Table 1: Peer Baseline Comparison (`T = 2` 3-Seed & `T = 5` Single-Band)
+
+| Method / Regime | $D_1$ (/7) | Sealed Recall | Gen. Logic (/20) | Train / Serve RAM |
+| :--- | :---: | :---: | :---: | :---: |
+| **Soft `BiNS-LoRA` (`T=2`, 3-seed)** | `4.33 ± 0.58` | **`11.33 ± 0.58` (/14)** | `7.67 ± 0.58` | `2.55 / 1.90 GB` |
+| **Random Subspace (`T=2`, 3-seed)** | `2.67 ± 2.31` | `9.67 ± 2.31` (/14) | `9.00 ± 1.00` | `2.56 / 1.90 GB` |
+| **`O-LoRA` ($\lambda=0.5$, `T=2`, 3-seed)** | `5.00 ± 0.00` | `11.33 ± 0.58` (/14) | `9.00 ± 1.00` | `2.48 / 1.90 GB` |
+| **`O-LoRA` ($\lambda=0.5$, `T=5` single-band)** | `1/7` | `13/29` (`44.8%`) | `6/20` (`0/7` Math) | `2.37 / 1.81 GB` |
+| **`BiNS-LoRA` Eviction (`T=5` single-band)** | `3/7` | `18/29` (`62.1%`) | `8/20` | `2.40 / 1.86 GB` |
+| **`BiNS-LoRA` v5 (`T=5` single-band)** | **`4/7`** | **`20/29` (`69.0%`)** | `7/20` | `2.48 / 1.86 GB` |
+
+### Table 2: Standard General-Reasoning Benchmarks (`50` GSM8K + `50` HumanEval `pass@1`, 95% Wilson CI)
+
+Evaluated independently on `openai/gsm8k` (`test[:50]`) and `openai/openai_humaneval` (`test[:50]`) with greedy decoding (`temp=0.0`, `max_tokens=256`, isolated 5 s subprocess execution).
+
+| Model Arm | GSM8K (/50, 95% Wilson CI) | HumanEval `pass@1` (/50, 95% Wilson CI) | Serve Peak RAM |
+| :--- | :---: | :---: | :---: |
+| **`W_0` Base** (`Qwen2.5-Coder-3B-4bit`) | `20/50` (`40.0%` `[27.6, 53.8]`) | `43/50` (`86.0%` `[73.8, 93.1]`) | `2.00 GB` |
+| **Standard Unified LoRA (`T=2`)** | `30/50` (`60.0%` `[46.2, 72.4]`) | `44/50` (`88.0%` `[76.2, 94.4]`) | `2.13 GB` |
+| **`O-LoRA` ($\lambda=0.5$, `T=5` single-band)** | `16/50` (`32.0%` `[20.8, 45.8]`) | `19/50` (`38.0%` `[25.9, 51.9]`) | `2.05 GB` |
+| **`BiNS-LoRA` (`T=5` single-band v5)** | **`24/50` (`48.0%` `[34.8, 61.5]`)** | **`41/50` (`82.0%` `[69.2, 90.2]`)** | `2.10 GB` |
+| **`BiNS-LoRA Clustered` (`Cluster 1: D1+D2`)** | `28/50` (`56.0%` `[42.3, 68.8]`) | `37/50` (`74.0%` `[60.5, 84.1]`) | `2.03 GB` |
+| **`BiNS-LoRA Clustered` (`Cluster 2: D3+D4`)** | `26/50` (`52.0%` `[38.5, 65.2]`) | `46/50` (`92.0%` `[81.2, 96.9]`) | `2.03 GB` |
+
+### Table 3: Live-Compiled 17,910-Token Real Starlette/FastAPI Corpus (`15` Unseen Probes)
+
+| System | Score | Mean Query Latency | Context Tokens | Serve Peak RAM |
+| :--- | :---: | :---: | :---: | :---: |
+| **`W_0` Base** | `6/15` (`40.0%`) | `1.39 s` | `0` | `1.78 GB` |
+| **KV-Cached RAG** | `13/15` (`86.7%`) | `4.68 s` | `17,958` | `2.73 GB` (`> 2.50 GB` breach) |
+| **BM25 Chunk RAG (top-2)** | `11/15` (`73.3%`) | `2.98 s` | `437` | `2.14 GB` |
+| **Live `BiNS-LoRA`** | **`11/15` (`73.3%`)** | **`1.96 s`** | **`0`** | **`1.89 GB`** |
+
+---
+
+## 4. Quick Audit (2 Seconds, Zero Dependencies)
+
+Verify all SHA-256 checksums, recompute every percentage and 95% Wilson CI from raw per-problem records, and inspect the headline tables:
+
+```bash
+python3 verify_results.py
+```
+
+Repository layout:
+- `results/` — Verified raw JSON outputs including per-problem transcripts, timings, and Metal RAM telemetry.
+- `data/` — Cached deterministic 50-problem subsets (`gsm8k_test50.json`, `humaneval_test50.json`).
+- `figures/` — Publication plots (`fig1_kv_cache_cliff.pdf`, `fig2_logic_vs_recall.pdf`).
+- `verify_results.py` — Zero-dependency Python 3 audit script.
+- `SHA256SUMS.txt` — SHA-256 checksums for all files in `results/` and `data/`.
+
+---
+
+## 5. Code & Collaboration Access
+
+Core BiNS-LoRA training kernel and AETHER compiler are held in a private repository during active scaling to 14B–70B models. Full source code, checkpoints, and technical manuscript are available to collaborating faculty, labs, and compute-grant reviewers upon request (`s20aradhya@gmail.com`).
