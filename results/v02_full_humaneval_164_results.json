@@ -1,0 +1,2513 @@
+{
+  "benchmark": "HumanEval-164-pass@1",
+  "edge_model": "Qwen2.5-Coder-3B-Instruct-MLX-4bit",
+  "pure_weight_only": true,
+  "greedy_temp": 0.0,
+  "max_tokens": 256,
+  "timeout_s": 5,
+  "total_problems": 164,
+  "arms": {
+    "W_0_Base": {
+      "passed": 120,
+      "total": 164,
+      "pct": 73.17,
+      "ci_95": [
+        65.92,
+        79.36
+      ],
+      "results": [
+        {
+          "task_id": "HumanEval/0",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/1",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/2",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/3",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/4",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/5",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/6",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/7",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/8",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/9",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/10",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/11",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/12",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/13",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/14",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/15",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/16",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/17",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/18",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/19",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/20",
+          "passed": false,
+          "error": "  File \"<string>\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "task_id": "HumanEval/21",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/22",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/23",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/24",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/25",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/26",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 34, in <module>\n  File \"<string>\", line 31, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/27",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/28",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/29",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/30",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/31",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/32",
+          "passed": false,
+          "error": "  File \"<string>\", line 14\n    \"\"\" xs are coefficients of a polynomial.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 50)\n"
+        },
+        {
+          "task_id": "HumanEval/33",
+          "passed": false,
+          "error": "  File \"<string>\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "task_id": "HumanEval/34",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/35",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/36",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/37",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<string>\", line 25, in check\n  File \"<string>\", line 15, in sort_even\nIndexError: list index out of range\n"
+        },
+        {
+          "task_id": "HumanEval/38",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 33, in <module>\n  File \"<string>\", line 28, in check\nNameError: name 'encode_cyclic' is not defined. Did you mean: 'decode_cyclic'?\n"
+        },
+        {
+          "task_id": "HumanEval/39",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/40",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/41",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/42",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/43",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/44",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/45",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/46",
+          "passed": false,
+          "error": "  File \"<string>\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "task_id": "HumanEval/47",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/48",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/49",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/50",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\n  File \"<string>\", line 22, in check\nNameError: name 'encode_shift' is not defined. Did you mean: 'decode_shift'?\n"
+        },
+        {
+          "task_id": "HumanEval/51",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 40, in <module>\n  File \"<string>\", line 31, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/52",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/53",
+          "passed": false,
+          "error": "  File \"<string>\", line 10\nSyntaxError: import * only allowed at module level\n"
+        },
+        {
+          "task_id": "HumanEval/54",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/55",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/56",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/57",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/58",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/59",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/60",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/61",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/62",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/63",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/64",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 40, in <module>\n  File \"<string>\", line 28, in check\nAssertionError: Test 2\n"
+        },
+        {
+          "task_id": "HumanEval/65",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 34, in <module>\n  File \"<string>\", line 25, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/66",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/67",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/68",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/69",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/70",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/71",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/72",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/73",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/74",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/75",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'sympy'\n"
+        },
+        {
+          "task_id": "HumanEval/76",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/77",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/78",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/79",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/80",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/81",
+          "passed": false,
+          "error": "  File \"<string>\", line 30\n    letter_grades.append('\n                         ^\nSyntaxError: unterminated string literal (detected at line 30)\n"
+        },
+        {
+          "task_id": "HumanEval/82",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/83",
+          "passed": false,
+          "error": "eback (most recent call last):\n  File \"<string>\", line 32, in <module>\n  File \"<string>\", line 22, in check\n  File \"<string>\", line 12, in starts_one_ends\nValueError: k must be a non-negative integer\n"
+        },
+        {
+          "task_id": "HumanEval/84",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/85",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/86",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/87",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/88",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/89",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/90",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/91",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\n  File \"<string>\", line 19, in check\nAssertionError: Test 5\n"
+        },
+        {
+          "task_id": "HumanEval/92",
+          "passed": false,
+          "error": "  File \"<string>\", line 3\n    False\n         ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/93",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\n  File \"<string>\", line 17, in check\nAssertionError: This prints if this assert fails 1 (good for debugging!)\n"
+        },
+        {
+          "task_id": "HumanEval/94",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/95",
+          "passed": false,
+          "error": "line 28, in <module>\n  File \"<string>\", line 17, in check\n  File \"<string>\", line 5, in check_dict_case\n  File \"<string>\", line 5, in <genexpr>\nAttributeError: 'int' object has no attribute 'islower'\n"
+        },
+        {
+          "task_id": "HumanEval/96",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/97",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/98",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/99",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/100",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/101",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 33, in <module>\n  File \"<string>\", line 24, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/102",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 43, in <module>\n  File \"<string>\", line 31, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/103",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 34, in <module>\n  File \"<string>\", line 20, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/104",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/105",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/106",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/107",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 35, in <module>\n  File \"<string>\", line 24, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/108",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 29, in <module>\n  File \"<string>\", line 16, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/109",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/110",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 36, in <module>\n  File \"<string>\", line 25, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/111",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/112",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/113",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/114",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/115",
+          "passed": false,
+          "error": "call last):\n  File \"<string>\", line 27, in <module>\n  File \"<string>\", line 16, in check\n  File \"<string>\", line 6, in max_fill\nNameError: name 'math' is not defined. Did you forget to import 'math'?\n"
+        },
+        {
+          "task_id": "HumanEval/116",
+          "passed": false,
+          "error": "e \"<string>\", line 26, in <module>\n  File \"<string>\", line 12, in check\n  File \"<string>\", line 4, in sort_array\nTypeError: sort_array.<locals>.<lambda>() takes 1 positional argument but 2 were given\n"
+        },
+        {
+          "task_id": "HumanEval/117",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/118",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 39, in <module>\n  File \"<string>\", line 20, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/119",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/120",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\n  File \"<string>\", line 23, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/121",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/122",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 19, in <module>\n  File \"<string>\", line 9, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/123",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/124",
+          "passed": false,
+          "error": "  File \"<string>\", line 5\n    \"\"\"You have to write a function which validates a given date string and\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 60)\n"
+        },
+        {
+          "task_id": "HumanEval/125",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/126",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 35, in <module>\n  File \"<string>\", line 28, in check\nAssertionError: This prints if this assert fails 5 (good for debugging!)\n"
+        },
+        {
+          "task_id": "HumanEval/127",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 45, in <module>\n  File \"<string>\", line 33, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/128",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/129",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/130",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 41, in <module>\n  File \"<string>\", line 27, in check\n  File \"<string>\", line 17, in tri\nIndexError: list index out of range\n"
+        },
+        {
+          "task_id": "HumanEval/131",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/132",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 40, in <module>\n  File \"<string>\", line 28, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/133",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/134",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 35, in <module>\n  File \"<string>\", line 19, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/135",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\n  File \"<string>\", line 12, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/136",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/137",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/138",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/139",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/140",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/141",
+          "passed": false,
+          "error": "  File \"<string>\", line 19\n    pattern = r'^[a-zA-Z][a-zA-Z0-9]{0,}(\\d{0,3})\\.(txt|\n              ^\nSyntaxError: unterminated string literal (detected at line 19)\n"
+        },
+        {
+          "task_id": "HumanEval/142",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/143",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/144",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/145",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 37, in <module>\n  File \"<string>\", line 25, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/146",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/147",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/148",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<string>\", line 27, in check\n  File \"<string>\", line 3, in bf\nValueError: 'Makemake' is not in list\n"
+        },
+        {
+          "task_id": "HumanEval/149",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/150",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/151",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 26, in <module>\n  File \"<string>\", line 13, in check\nAssertionError: This prints if this assert fails 3 (good for debugging!)\n"
+        },
+        {
+          "task_id": "HumanEval/152",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/153",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/154",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\n  File \"<string>\", line 16, in check\nAssertionError: test #3\n"
+        },
+        {
+          "task_id": "HumanEval/155",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/156",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/157",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/158",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/159",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/160",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 36, in <module>\n  File \"<string>\", line 28, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/161",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/162",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/163",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 30, in <module>\n  File \"<string>\", line 20, in check\nAssertionError: Test 1\n"
+        }
+      ],
+      "serve_peak_metal_gb": 2.1125,
+      "eval_time_s": 909.61,
+      "ru_maxrss_gb": 1.8769
+    },
+    "O-LoRA_T5_seed42": {
+      "passed": 43,
+      "total": 164,
+      "pct": 26.22,
+      "ci_95": [
+        20.09,
+        33.44
+      ],
+      "results": [
+        {
+          "task_id": "HumanEval/0",
+          "passed": false,
+          "error": "  File \"<string>\", line 16\n    return False\n                ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/1",
+          "passed": false,
+          "error": "  File \"<string>\", line 13\n    balance = 0\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/2",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/3",
+          "passed": false,
+          "error": "  File \"<string>\", line 14\n    for operation in operations:\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/4",
+          "passed": false,
+          "error": "  File \"<string>\", line 14\n    mad = sum(abs(x - x_mean) for x in numbers) / len(numbers)\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/5",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 28, in <module>\n  File \"<string>\", line 24, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/6",
+          "passed": false,
+          "error": "  File \"<string>\", line 13\n    for group in paren_string.split():\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/7",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/8",
+          "passed": false,
+          "error": "  File \"<string>\", line 13\n    product_of_numbers = 1\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/9",
+          "passed": false,
+          "error": "  File \"<string>\", line 11\n    rolling_maxes = []\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/10",
+          "passed": false,
+          "error": "  File \"<string>\", line 21\n    return string + prefix[::-1]\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/11",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/12",
+          "passed": false,
+          "error": "  File \"<string>\", line 16\n    return max(strings, key=len)\n                                ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/13",
+          "passed": false,
+          "error": "  File \"<string>\", line 12\n    return a\n            ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/14",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/15",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/16",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/17",
+          "passed": false,
+          "error": "  File \"<string>\", line 18\n    beats = []\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/18",
+          "passed": false,
+          "error": "  File \"<string>\", line 13\n    start = 0\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/19",
+          "passed": false,
+          "error": "  File \"<string>\", line 12\n    sorted_numbers = sorted(numbers)\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/20",
+          "passed": false,
+          "error": "                                                                                                                                        ^\nSyntaxError: unterminated string literal (detected at line 1)\n"
+        },
+        {
+          "task_id": "HumanEval/21",
+          "passed": false,
+          "error": "  File \"<string>\", line 11\n    max_val = max(numbers)\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/22",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/23",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/24",
+          "passed": false,
+          "error": "  File \"<string>\", line 11\n    return 1\n            ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/25",
+          "passed": false,
+          "error": "  File \"<string>\", line 16\n    divisor = 2\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/26",
+          "passed": false,
+          "error": "  File \"<string>\", line 11\n    result = []\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/27",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/28",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/29",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/30",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/31",
+          "passed": false,
+          "error": "  File \"<string>\", line 22\n    if n <= 3:\n              ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/32",
+          "passed": false,
+          "error": "  File \"<string>\", line 25\n    assert xs[-1] != 0, \"largest non-zero coefficient must be non-zero\"\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/33",
+          "passed": false,
+          "error": "  File \"<string>\", line 13\n    return l\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/34",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/35",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/36",
+          "passed": false,
+          "error": "  File \"<string>\", line 13\n    for i in range(n):\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/37",
+          "passed": false,
+          "error": "  File \"<string>\", line 13\n    l_even.sort()\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/38",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 30, in <module>\n  File \"<string>\", line 25, in check\nNameError: name 'encode_cyclic' is not defined. Did you mean: 'decode_cyclic'?\n"
+        },
+        {
+          "task_id": "HumanEval/39",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/40",
+          "passed": false,
+          "error": "                                                                                                                                        ^\nSyntaxError: unterminated string literal (detected at line 1)\n"
+        },
+        {
+          "task_id": "HumanEval/41",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/42",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/43",
+          "passed": false,
+          "error": "ck (most recent call last):\n  File \"<string>\", line 41, in <module>\n  File \"<string>\", line 28, in check\n  File \"<string>\", line 19, in pairs_sum_to_zero\nNameError: name 'combinations' is not defined\n"
+        },
+        {
+          "task_id": "HumanEval/44",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 34, in <module>\n  File \"<string>\", line 23, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/45",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/46",
+          "passed": false,
+          "error": "  File \"<string>\", line 1\n    Here's the completed Python function:\n        ^\nSyntaxError: unterminated string literal (detected at line 1)\n"
+        },
+        {
+          "task_id": "HumanEval/47",
+          "passed": false,
+          "error": "  File \"<string>\", line 11\n    n = len(l)\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/48",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/49",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 35, in <module>\n  File \"<string>\", line 25, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/50",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 26, in <module>\n  File \"<string>\", line 21, in check\nNameError: name 'encode_shift' is not defined. Did you mean: 'decode_shift'?\n"
+        },
+        {
+          "task_id": "HumanEval/51",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/52",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/53",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/54",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/55",
+          "passed": false,
+          "error": "  File \"<string>\", line 14\n    a, b = 0, 1\n               ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/56",
+          "passed": false,
+          "error": "  File \"<string>\", line 17\n    for char in brackets:\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/57",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/58",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/59",
+          "passed": false,
+          "error": "  File \"<string>\", line 11\n    while n % largest_prime == 0:\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/60",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/61",
+          "passed": false,
+          "error": "  File \"<string>\", line 17\n    for char in brackets:\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/62",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/63",
+          "passed": false,
+          "error": "  File \"<string>\", line 11\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "task_id": "HumanEval/64",
+          "passed": false,
+          "error": "  File \"<string>\", line 19\n    for char in s:\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/65",
+          "passed": false,
+          "error": "  File \"<string>\", line 13\n    else:\n         ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/66",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/67",
+          "passed": false,
+          "error": "ecent call last):\n  File \"<string>\", line 30, in <module>\n  File \"<string>\", line 21, in check\n  File \"<string>\", line 15, in fruit_distribution\nValueError: invalid literal for int() with base 10: ''\n"
+        },
+        {
+          "task_id": "HumanEval/68",
+          "passed": false,
+          "error": "  File \"<string>\", line 39\n    smallest_even = float('inf')\n                                ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/69",
+          "passed": false,
+          "error": "  File \"<string>\", line 14\n    for num in lst:\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/70",
+          "passed": false,
+          "error": "  File \"<string>\", line 14\n    result = []\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/71",
+          "passed": false,
+          "error": "  File \"<string>\", line 15\n    s = (a + b + c) / 2\n                       ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/72",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/73",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/74",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 39, in <module>\n  File \"<string>\", line 28, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/75",
+          "passed": false,
+          "error": "  File \"<string>\", line 12\n    prime_factors = []\n                      ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/76",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 35, in <module>\n  File \"<string>\", line 20, in check\nAssertionError: This prints if this assert fails 1 (good for debugging!)\n"
+        },
+        {
+          "task_id": "HumanEval/77",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\n  File \"<string>\", line 10, in check\nAssertionError: Third test error: False\n"
+        },
+        {
+          "task_id": "HumanEval/78",
+          "passed": false,
+          "error": "  File \"<string>\", line 4\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "task_id": "HumanEval/79",
+          "passed": false,
+          "error": "  File \"<string>\", line 15\n    while decimal > 0:\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/80",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 30, in <module>\n  File \"<string>\", line 27, in check\nAssertionError: iopaxioi\n"
+        },
+        {
+          "task_id": "HumanEval/81",
+          "passed": false,
+          "error": " if gpa > 1.3 else 'C-' if gpa > 1.0 else 'D+' if gpa > 0.7 else 'D' if gpa > 0.0 else 'D-' if gpa >= 0.0 else 'E']\n                                                   ^^^^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "task_id": "HumanEval/82",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/83",
+          "passed": false,
+          "error": "  File \"<string>\", line 8\n    for i in range(1, 10**n):\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/84",
+          "passed": false,
+          "error": "  File \"<string>\", line 17\n    return bin(total_sum)[2:]\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/85",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/86",
+          "passed": false,
+          "error": "  File \"<string>\", line 16\n    ordered_words = [''.join(sorted(word)) for word in words]\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/87",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/88",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 37, in <module>\n  File \"<string>\", line 24, in check\n  File \"<string>\", line 17, in sort_array\nIndexError: list index out of range\n"
+        },
+        {
+          "task_id": "HumanEval/89",
+          "passed": false,
+          "error": "  File \"<string>\", line 14\n    for char in s:\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/90",
+          "passed": false,
+          "error": "  File \"<string>\", line 15\n    lst.sort()\n              ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/91",
+          "passed": false,
+          "error": "  File \"<string>\", line 15\n    for sentence in S.split('.'):\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/92",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 41, in <module>\n  File \"<string>\", line 37, in check\nAssertionError: This prints if this assert fails 10 (also good for debugging!)\n"
+        },
+        {
+          "task_id": "HumanEval/93",
+          "passed": false,
+          "error": "  File \"<string>\", line 17\n    message = message.replace('a', 'e').replace('e', 'i').replace('i', 'o').replace('o', 'u').replace('u', 'a')\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/94",
+          "passed": false,
+          "error": "  File \"<string>\", line 2\n    \"\"\"You are given a list of integers.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 36)\n"
+        },
+        {
+          "task_id": "HumanEval/95",
+          "passed": false,
+          "error": "g>\", line 17\n    all_lower = all(key.islower() for key in dict.keys())\n                                                         ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/96",
+          "passed": false,
+          "error": "  File \"<string>\", line 15\n    primes = []\n               ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/97",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/98",
+          "passed": false,
+          "error": "  File \"<string>\", line 12\n    for i in range(0, len(s), 2):\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/99",
+          "passed": false,
+          "error": "cent call last):\n  File \"<string>\", line 36, in <module>\n  File \"<string>\", line 27, in check\n  File \"<string>\", line 20, in closest_integer\nValueError: invalid literal for int() with base 10: '14.5'\n"
+        },
+        {
+          "task_id": "HumanEval/100",
+          "passed": false,
+          "error": "  File \"<string>\", line 17\n    current_stones = n\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/101",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 30, in <module>\n  File \"<string>\", line 18, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/102",
+          "passed": false,
+          "error": "  File \"<string>\", line 13\n    elif y % 2 == 0:\n                    ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/103",
+          "passed": false,
+          "error": "  File \"<string>\", line 15\n    avg = (n + m) / 2\n                     ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/104",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/105",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 42, in <module>\n  File \"<string>\", line 31, in check\n  File \"<string>\", line 24, in by_length\nNameError: name 'digit_name' is not defined\n"
+        },
+        {
+          "task_id": "HumanEval/106",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\n  File \"<string>\", line 16, in check\n  File \"<string>\", line 11, in f\nNameError: name 'factorial' is not defined\n"
+        },
+        {
+          "task_id": "HumanEval/107",
+          "passed": false,
+          "error": "  File \"<string>\", line 28\n    even_count, odd_count = 0, 0\n                                ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/108",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 32, in <module>\n  File \"<string>\", line 19, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/109",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/110",
+          "passed": false,
+          "error": "                                                                                                                                        ^\nSyntaxError: unterminated string literal (detected at line 1)\n"
+        },
+        {
+          "task_id": "HumanEval/111",
+          "passed": false,
+          "error": "  File \"<string>\", line 16\n    max_count = 0\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/112",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 29, in <module>\n  File \"<string>\", line 25, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/113",
+          "passed": false,
+          "error": "  File \"<string>\", line 19\n    ] for s in lst]\n    ^\nSyntaxError: closing parenthesis ']' does not match opening parenthesis '(' on line 14\n"
+        },
+        {
+          "task_id": "HumanEval/114",
+          "passed": false,
+          "error": "  File \"<string>\", line 11\n    current_sum = 0\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/115",
+          "passed": false,
+          "error": "  File \"<string>\", line 38\n    for row in grid:\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/116",
+          "passed": false,
+          "error": "  File \"<string>\", line 14\n    return arr\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/117",
+          "passed": false,
+          "error": "  File \"<string>\", line 17\n    words = s.split()\n                     ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/118",
+          "passed": false,
+          "error": "  File \"<string>\", line 18\n    closest_vowel = \"\"\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/119",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/120",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 49, in <module>\n  File \"<string>\", line 45, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/121",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/122",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 32, in <module>\n  File \"<string>\", line 22, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/123",
+          "passed": false,
+          "error": "  File \"<string>\", line 20\n    while n != 1:\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/124",
+          "passed": false,
+          "error": "  File \"<string>\", line 25\n    try:\n        ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/125",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\n  File \"<string>\", line 17, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/126",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 42, in <module>\n  File \"<string>\", line 35, in check\nAssertionError: This prints if this assert fails 5 (good for debugging!)\n"
+        },
+        {
+          "task_id": "HumanEval/127",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 43, in <module>\n  File \"<string>\", line 31, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/128",
+          "passed": false,
+          "error": "  File \"<string>\", line 17\n    sign_product = 1\n                    ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/129",
+          "passed": false,
+          "error": "                                                                                                                                        ^\nSyntaxError: unterminated string literal (detected at line 1)\n"
+        },
+        {
+          "task_id": "HumanEval/130",
+          "passed": false,
+          "error": "eck\n  File \"<string>\", line 19, in tri\n  File \"<string>\", line 19, in tri\n  File \"<string>\", line 19, in tri\n  [Previous line repeated 995 more times]\nRecursionError: maximum recursion depth exceeded\n"
+        },
+        {
+          "task_id": "HumanEval/131",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/132",
+          "passed": false,
+          "error": "  File \"<string>\", line 16\n    return is_nested\n                    ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/133",
+          "passed": false,
+          "error": " last):\n  File \"<string>\", line 41, in <module>\n  File \"<string>\", line 22, in check\n  File \"<string>\", line 16, in sum_squares\nNameError: name 'math' is not defined. Did you forget to import 'math'?\n"
+        },
+        {
+          "task_id": "HumanEval/134",
+          "passed": false,
+          "error": "ost recent call last):\n  File \"<string>\", line 37, in <module>\n  File \"<string>\", line 24, in check\n  File \"<string>\", line 15, in check_if_last_char_is_a_letter\nIndexError: string index out of range\n"
+        },
+        {
+          "task_id": "HumanEval/135",
+          "passed": false,
+          "error": "  File \"<string>\", line 6\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "task_id": "HumanEval/136",
+          "passed": false,
+          "error": "  File \"<string>\", line 15\n    b = min((x for x in lst if x > 0), default=None)\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/137",
+          "passed": false,
+          "error": "nt call last):\n  File \"<string>\", line 28, in <module>\n  File \"<string>\", line 18, in check\n  File \"<string>\", line 8, in compare_one\nTypeError: '>' not supported between instances of 'str' and 'int'\n"
+        },
+        {
+          "task_id": "HumanEval/138",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/139",
+          "passed": false,
+          "error": "  File \"<string>\", line 14\n    special_factorial(n):\n                        ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "task_id": "HumanEval/140",
+          "passed": false,
+          "error": "  File \"<string>\", line 14\n    text = text.replace(\" \", \"_\")\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/141",
+          "passed": false,
+          "error": "  File \"<string>\", line 2\n    file_name_check(\"1example.dll\") # => 'No' (the name should start with a latin alphapet letter)\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/142",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/143",
+          "passed": false,
+          "error": "  File \"<string>\", line 37\n    prime_length_words = [word\n                         ^\nSyntaxError: '[' was never closed\n"
+        },
+        {
+          "task_id": "HumanEval/144",
+          "passed": false,
+          "error": "                                                                                                                                        ^\nSyntaxError: unterminated string literal (detected at line 1)\n"
+        },
+        {
+          "task_id": "HumanEval/145",
+          "passed": false,
+          "error": "  File \"<string>\", line 14\n    return nums\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/146",
+          "passed": false,
+          "error": "  File \"<string>\", line 11\n    for num in nums:\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/147",
+          "passed": false,
+          "error": "  File \"<string>\", line 17\n    for i in range(n):\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/148",
+          "passed": false,
+          "error": "r\", \"Saturn\", \"Uranus\", \"Neptune\"]\n                                                                                             ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/149",
+          "passed": false,
+          "error": "  File \"<string>\", line 18\n    lst.sort(key=lambda x: (len(x), x))\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/150",
+          "passed": false,
+          "error": "  File \"<string>\", line 16\n    return y\n            ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/151",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/152",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/153",
+          "passed": false,
+          "error": "  File \"<string>\", line 20\n    strongest_extension = None\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/154",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<string>\", line 25, in check\nAssertionError: test #3\n"
+        },
+        {
+          "task_id": "HumanEval/155",
+          "passed": false,
+          "error": "  File \"<string>\", line 10\n    count_odd = 0\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/156",
+          "passed": false,
+          "error": "  File \"<string>\", line 18\n    result = ''\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/157",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 34, in <module>\n  File \"<string>\", line 20, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/158",
+          "passed": false,
+          "error": "  File \"<string>\", line 13\n    max_unique_chars = 0\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/159",
+          "passed": false,
+          "error": "  File \"<string>\", line 34\n    else:\n         ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/160",
+          "passed": false,
+          "error": "  File \"<string>\", line 28\n    for i, op in enumerate(operator):\nIndentationError: unexpected indent\n"
+        },
+        {
+          "task_id": "HumanEval/161",
+          "passed": false,
+          "error": " return ''.join(c.swapcase() if c.isalpha() else c for c in s)\n                                                                 ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/162",
+          "passed": false,
+          "error": "  File \"<string>\", line 11\n    return md5(text.encode()).hexdigest()\n                                         ^\nIndentationError: unindent does not match any outer indentation level\n"
+        },
+        {
+          "task_id": "HumanEval/163",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 28, in <module>\n  File \"<string>\", line 18, in check\nAssertionError: Test 1\n"
+        }
+      ],
+      "serve_peak_metal_gb": 2.1421,
+      "eval_time_s": 557.82,
+      "ru_maxrss_gb": 1.8769
+    },
+    "BiNS-LoRA_v5_T5_seed42": {
+      "passed": 104,
+      "total": 164,
+      "pct": 63.41,
+      "ci_95": [
+        55.81,
+        70.4
+      ],
+      "results": [
+        {
+          "task_id": "HumanEval/0",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/1",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/2",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/3",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/4",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/5",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/6",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/7",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/8",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/9",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/10",
+          "passed": false,
+          "error": "e \"<string>\", line 45, in <module>\n  File \"<string>\", line 39, in check\n  File \"<string>\", line 21, in make_palindrome\nNameError: name 'is_palindrome' is not defined. Did you mean: 'make_palindrome'?\n"
+        },
+        {
+          "task_id": "HumanEval/11",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/12",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/13",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/14",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/15",
+          "passed": false,
+          "error": "  File \"<string>\", line 10\nSyntaxError: import * only allowed at module level\n"
+        },
+        {
+          "task_id": "HumanEval/16",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/17",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/18",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/19",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/20",
+          "passed": false,
+          "error": "  File \"<string>\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "task_id": "HumanEval/21",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/22",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/23",
+          "passed": false,
+          "error": "  File \"<string>\", line 10\nSyntaxError: import * only allowed at module level\n"
+        },
+        {
+          "task_id": "HumanEval/24",
+          "passed": false,
+          "error": "  File \"<string>\", line 8\nSyntaxError: import * only allowed at module level\n"
+        },
+        {
+          "task_id": "HumanEval/25",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/26",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/27",
+          "passed": false,
+          "error": "  File \"<string>\", line 8\nSyntaxError: import * only allowed at module level\n"
+        },
+        {
+          "task_id": "HumanEval/28",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/29",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/30",
+          "passed": false,
+          "error": "  File \"<string>\", line 10\nSyntaxError: import * only allowed at module level\n"
+        },
+        {
+          "task_id": "HumanEval/31",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/32",
+          "passed": false,
+          "error": "  File \"<string>\", line 24\nSyntaxError: import * only allowed at module level\n"
+        },
+        {
+          "task_id": "HumanEval/33",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/34",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/35",
+          "passed": false,
+          "error": "  File \"<string>\", line 10\nSyntaxError: import * only allowed at module level\n"
+        },
+        {
+          "task_id": "HumanEval/36",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/37",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<string>\", line 25, in check\n  File \"<string>\", line 15, in sort_even\nIndexError: list index out of range\n"
+        },
+        {
+          "task_id": "HumanEval/38",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 33, in <module>\n  File \"<string>\", line 28, in check\nNameError: name 'encode_cyclic' is not defined. Did you mean: 'decode_cyclic'?\n"
+        },
+        {
+          "task_id": "HumanEval/39",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'sympy'\n"
+        },
+        {
+          "task_id": "HumanEval/40",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/41",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/42",
+          "passed": false,
+          "error": "  File \"<string>\", line 10\nSyntaxError: import * only allowed at module level\n"
+        },
+        {
+          "task_id": "HumanEval/43",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/44",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/45",
+          "passed": false,
+          "error": "  File \"<string>\", line 8\nSyntaxError: import * only allowed at module level\n"
+        },
+        {
+          "task_id": "HumanEval/46",
+          "passed": false,
+          "error": "  File \"<string>\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "task_id": "HumanEval/47",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/48",
+          "passed": false,
+          "error": "  File \"<string>\", line 15\nSyntaxError: import * only allowed at module level\n"
+        },
+        {
+          "task_id": "HumanEval/49",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/50",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\n  File \"<string>\", line 22, in check\nNameError: name 'encode_shift' is not defined. Did you mean: 'decode_shift'?\n"
+        },
+        {
+          "task_id": "HumanEval/51",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/52",
+          "passed": false,
+          "error": "  File \"<string>\", line 10\nSyntaxError: import * only allowed at module level\n"
+        },
+        {
+          "task_id": "HumanEval/53",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/54",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 24, in <module>\n  File \"<string>\", line 14, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/55",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/56",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/57",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/58",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/59",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/60",
+          "passed": false,
+          "error": "  File \"<string>\", line 16\nSyntaxError: import * only allowed at module level\n"
+        },
+        {
+          "task_id": "HumanEval/61",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/62",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/63",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/64",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 26, in <module>\n  File \"<string>\", line 14, in check\nAssertionError: Test 2\n"
+        },
+        {
+          "task_id": "HumanEval/65",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/66",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/67",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/68",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/69",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/70",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/71",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/72",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/73",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/74",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/75",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'sympy'\n"
+        },
+        {
+          "task_id": "HumanEval/76",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/77",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/78",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/79",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/80",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/81",
+          "passed": false,
+          "error": "  File \"<string>\", line 30\n    letter_grades.append('\n                         ^\nSyntaxError: unterminated string literal (detected at line 30)\n"
+        },
+        {
+          "task_id": "HumanEval/82",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'sympy'\n"
+        },
+        {
+          "task_id": "HumanEval/83",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 25, in <module>\n  File \"<string>\", line 15, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/84",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/85",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/86",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/87",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/88",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/89",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<string>\", line 17, in check\nAssertionError: This prints if this assert fails 1 (good for debugging!)\n"
+        },
+        {
+          "task_id": "HumanEval/90",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/91",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\n  File \"<string>\", line 19, in check\nAssertionError: Test 5\n"
+        },
+        {
+          "task_id": "HumanEval/92",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/93",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 29, in <module>\n  File \"<string>\", line 19, in check\nAssertionError: This prints if this assert fails 1 (good for debugging!)\n"
+        },
+        {
+          "task_id": "HumanEval/94",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'sympy'\n"
+        },
+        {
+          "task_id": "HumanEval/95",
+          "passed": false,
+          "error": "line 28, in <module>\n  File \"<string>\", line 17, in check\n  File \"<string>\", line 5, in check_dict_case\n  File \"<string>\", line 5, in <genexpr>\nAttributeError: 'int' object has no attribute 'islower'\n"
+        },
+        {
+          "task_id": "HumanEval/96",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/97",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/98",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/99",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nImportError: cannot import name 'sign' from 'math' (unknown location). Did you mean: 'sin'?\n"
+        },
+        {
+          "task_id": "HumanEval/100",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/101",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\n  File \"<string>\", line 10, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/102",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/103",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 33, in <module>\n  File \"<string>\", line 19, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/104",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/105",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 23, in <module>\n  File \"<string>\", line 12, in check\nAssertionError: Error\n"
+        },
+        {
+          "task_id": "HumanEval/106",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/107",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 38, in <module>\n  File \"<string>\", line 27, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/108",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 28, in <module>\n  File \"<string>\", line 15, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/109",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\n  File \"<string>\", line 19, in check\nAssertionError: This prints if this assert fails 1 (good for debugging!)\n"
+        },
+        {
+          "task_id": "HumanEval/110",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/111",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/112",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/113",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/114",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/115",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/116",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/117",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/118",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/119",
+          "passed": false,
+          "error": "  File \"<string>\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "task_id": "HumanEval/120",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\n  File \"<string>\", line 23, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/121",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/122",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 19, in <module>\n  File \"<string>\", line 9, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/123",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/124",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/125",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/126",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 35, in <module>\n  File \"<string>\", line 28, in check\nAssertionError: This prints if this assert fails 5 (good for debugging!)\n"
+        },
+        {
+          "task_id": "HumanEval/127",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'sympy'\n"
+        },
+        {
+          "task_id": "HumanEval/128",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/129",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 48, in <module>\n  File \"<string>\", line 32, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/130",
+          "passed": false,
+          "error": "  File \"<string>\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "task_id": "HumanEval/131",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 30, in <module>\n  File \"<string>\", line 26, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/132",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 38, in <module>\n  File \"<string>\", line 20, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/133",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/134",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 29, in <module>\n  File \"<string>\", line 14, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/135",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\n  File \"<string>\", line 12, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/136",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/137",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 37, in <module>\n  File \"<string>\", line 27, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/138",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 28, in <module>\n  File \"<string>\", line 21, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/139",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\n  File \"<string>\", line 14, in check\nAssertionError: Test 5\n"
+        },
+        {
+          "task_id": "HumanEval/140",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/141",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/142",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/143",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'sympy'\n"
+        },
+        {
+          "task_id": "HumanEval/144",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 30, in <module>\n  File \"<string>\", line 11, in check\nAssertionError: test1\n"
+        },
+        {
+          "task_id": "HumanEval/145",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 34, in <module>\n  File \"<string>\", line 22, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/146",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/147",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/148",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<string>\", line 27, in check\n  File \"<string>\", line 3, in bf\nValueError: 'Makemake' is not in list\n"
+        },
+        {
+          "task_id": "HumanEval/149",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/150",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'sympy'\n"
+        },
+        {
+          "task_id": "HumanEval/151",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\n  File \"<string>\", line 14, in check\nAssertionError: This prints if this assert fails 3 (good for debugging!)\n"
+        },
+        {
+          "task_id": "HumanEval/152",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/153",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/154",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\n  File \"<string>\", line 16, in check\nAssertionError: test #3\n"
+        },
+        {
+          "task_id": "HumanEval/155",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/156",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/157",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/158",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/159",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/160",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 30, in <module>\n  File \"<string>\", line 22, in check\nAssertionError\n"
+        },
+        {
+          "task_id": "HumanEval/161",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/162",
+          "passed": true,
+          "error": ""
+        },
+        {
+          "task_id": "HumanEval/163",
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 30, in <module>\n  File \"<string>\", line 20, in check\nAssertionError: Test 1\n"
+        }
+      ],
+      "serve_peak_metal_gb": 2.1421,
+      "eval_time_s": 793.61,
+      "ru_maxrss_gb": 1.7381
+    }
+  }
+}

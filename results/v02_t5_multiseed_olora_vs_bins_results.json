@@ -1,0 +1,1634 @@
+{
+  "experiment": "T5-3Seed-OLoRA-vs-BiNSLoRA-v5",
+  "edge_model": "Qwen2.5-Coder-3B-Instruct-MLX-4bit",
+  "pure_weight_only": true,
+  "greedy_temp": 0.0,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "olora_runs": [
+    {
+      "seed": 42,
+      "calibration_time_s": 0.0,
+      "sealed_passed": 13,
+      "sealed_total": 29,
+      "sealed_pct": 44.83,
+      "sealed_breakdown": {
+        "d1": {
+          "passed": 1,
+          "total": 7,
+          "pct": 14.29,
+          "failed_ids": [
+            "ONC-S01",
+            "ONC-S02",
+            "ONC-S03",
+            "ONC-S05",
+            "ONC-S06",
+            "ONC-S07"
+          ]
+        },
+        "d2": {
+          "passed": 3,
+          "total": 7,
+          "pct": 42.86,
+          "failed_ids": [
+            "TAX-S01",
+            "TAX-S03",
+            "TAX-S04",
+            "TAX-S07"
+          ]
+        },
+        "d3": {
+          "passed": 0,
+          "total": 5,
+          "pct": 0.0,
+          "failed_ids": [
+            "AVN-S01",
+            "AVN-S02",
+            "AVN-S03",
+            "AVN-S04",
+            "AVN-S05"
+          ]
+        },
+        "d4": {
+          "passed": 4,
+          "total": 5,
+          "pct": 80.0,
+          "failed_ids": [
+            "PRT-S02"
+          ]
+        },
+        "d5": {
+          "passed": 5,
+          "total": 5,
+          "pct": 100.0,
+          "failed_ids": []
+        }
+      },
+      "sealed_failures": [
+        {
+          "id": "ONC-S01",
+          "group": "d1",
+          "query": "Who directs the 2026 Thoracic Oncology Regimen?",
+          "actual": "Dr. Mei-Ling Zhou directs the 2026 Thoracic Oncology Regimen at Shanghai Jiaotong University Cancer Center.",
+          "missing_keys": [
+            "Priya Nair"
+          ]
+        },
+        {
+          "id": "ONC-S02",
+          "group": "d1",
+          "query": "What is the prescribed dosage and infusion duration for ONC-401?",
+          "actual": "ONC-401 is prescribed at a rate of 150 mL/h over 96 hours.",
+          "missing_keys": [
+            "175",
+            "mg/m2",
+            "3 hours"
+          ]
+        },
+        {
+          "id": "ONC-S03",
+          "group": "d1",
+          "query": "State the dosage and infusion time for second-line agent ONC-402.",
+          "actual": "Second-line agent ONC-402 is administered at a rate of 150 mL/h over 96 hours.",
+          "missing_keys": [
+            "120",
+            "mg/m2",
+            "90 minutes"
+          ]
+        },
+        {
+          "id": "ONC-S05",
+          "group": "d1",
+          "query": "Which oncologist supervises salvage agent ONC-403 and at what dose?",
+          "actual": "Dr. Mei-Ling Zhou supervises salvage agent ONC-403 at a dose of 120 mg/m2.",
+          "missing_keys": [
+            "Kenji Sato",
+            "200"
+          ]
+        },
+        {
+          "id": "ONC-S06",
+          "group": "d1",
+          "query": "What oral dexamethasone premedication dose is required before ONC-403?",
+          "actual": "ONC-403 requires a minimum oral dexamethasone premedication dose of 20 mg before administration.",
+          "missing_keys": [
+            "12 hours"
+          ]
+        },
+        {
+          "id": "ONC-S07",
+          "group": "d1",
+          "query": "Above what cumulative ONC-401 exposure is cardiotoxicity monitoring required?",
+          "actual": "Cardiotoxicity monitoring is required above a cumulative ONC-401 threshold of 250 micrograms per liter.",
+          "missing_keys": [
+            "700",
+            "mg/m2"
+          ]
+        },
+        {
+          "id": "TAX-S01",
+          "group": "d2",
+          "query": "What is the maximum annual deduction cap under Section 80C for FY2027?",
+          "actual": "Section 80C imposes a maximum annual deduction cap of 42,500 for FY2027.",
+          "missing_keys": [
+            "150,000"
+          ]
+        },
+        {
+          "id": "TAX-S03",
+          "group": "d2",
+          "query": "What is the Section 80D health insurance deduction limit for individuals under 60 vs senior citizens?",
+          "actual": "Section 80D imposes a maximum deduction limit of Rs 2520 for individuals under age 60 and Rs 5600 for senior citizens aged 60 or above.",
+          "missing_keys": [
+            "25,000",
+            "50,000"
+          ]
+        },
+        {
+          "id": "TAX-S04",
+          "group": "d2",
+          "query": "How much additional NPS Tier-1 deduction is allowed under Section 80CCD(1B)?",
+          "actual": "Section 80CCD(1B) allows an additional NPS Tier-1 deduction of 5000 INR per employee.",
+          "missing_keys": [
+            "50,000"
+          ]
+        },
+        {
+          "id": "TAX-S07",
+          "group": "d2",
+          "query": "Which director issued the FY2027 Individual Income Tax Compliance Circular?",
+          "actual": "Director Mei-Ling Zhou issued the FY2027 Individual Income Tax Compliance Circular at Enterprise No. 9.",
+          "missing_keys": [
+            "Ramesh Kulkarni"
+          ]
+        },
+        {
+          "id": "AVN-S01",
+          "group": "d3",
+          "query": "Who is the lead engineer for the 2026 Stratosphere Flight Control Suite?",
+          "actual": "Dr. Mei-Ling Zhou serves as lead engineer for the 2026 Stratosphere Flight Control Suite at Heliospace Technologies.",
+          "missing_keys": [
+            "Elena Vance"
+          ]
+        },
+        {
+          "id": "AVN-S02",
+          "group": "d3",
+          "query": "At what update rate in Hz does primary flight bus AVN-101 run?",
+          "actual": "Primary flight bus AVN-101 runs at an update rate of 288 Hz at 500 Hz sample rate.",
+          "missing_keys": [
+            "400"
+          ]
+        },
+        {
+          "id": "AVN-S03",
+          "group": "d3",
+          "query": "What is the maximum junction temperature limit in Celsius for AVN-204?",
+          "actual": "AVN-204 has a maximum junction temperature limit of 110 degrees Celsius.",
+          "missing_keys": [
+            "115"
+          ]
+        },
+        {
+          "id": "AVN-S04",
+          "group": "d3",
+          "query": "State the stall torque and stroke speed of hydraulic actuator AVN-309.",
+          "actual": "Hydraulic actuator AVN-309 operates at a maximum stall torque of 525 Nm at a stroke speed of 11.25 mm/s.",
+          "missing_keys": [
+            "480",
+            "180"
+          ]
+        },
+        {
+          "id": "AVN-S05",
+          "group": "d3",
+          "query": "What weight-on-wheels and brake pressure thresholds engage the ground-maintenance lockout?",
+          "actual": "Ground-maintenance lockout engages at a minimum threshold of 680 N and 1750 psi.",
+          "missing_keys": [
+            "12",
+            "1900"
+          ]
+        },
+        {
+          "id": "PRT-S02",
+          "group": "d4",
+          "query": "What is the minimum dredged draft depth in meters at Container Berth PRT-B4?",
+          "actual": "Container Berth PRT-B4 maintains a minimum dredged draft depth of 1.5 meters at mean lower low water.",
+          "missing_keys": [
+            "16.5"
+          ]
+        }
+      ],
+      "general_passed": 6,
+      "general_total": 20,
+      "general_pct": 30.0,
+      "general_breakdown": {
+        "math": {
+          "passed": 0,
+          "total": 7,
+          "pct": 0.0,
+          "failed_ids": [
+            "GEN-M01",
+            "GEN-M02",
+            "GEN-M03",
+            "GEN-M04",
+            "GEN-M05",
+            "GEN-M06",
+            "GEN-M07"
+          ]
+        },
+        "logic": {
+          "passed": 4,
+          "total": 7,
+          "pct": 57.14,
+          "failed_ids": [
+            "GEN-L04",
+            "GEN-L05",
+            "GEN-L06"
+          ]
+        },
+        "coding": {
+          "passed": 2,
+          "total": 6,
+          "pct": 33.33,
+          "failed_ids": [
+            "GEN-C01",
+            "GEN-C02",
+            "GEN-C05",
+            "GEN-C06"
+          ]
+        }
+      },
+      "total_optimizer_steps": 624,
+      "total_train_time_s": 496.55,
+      "serve_eval_time_s": 56.81,
+      "train_peak_metal_gb": 2.3714,
+      "serve_peak_metal_gb": 1.8137,
+      "ru_maxrss_gb": 0.4717
+    },
+    {
+      "seed": 137,
+      "calibration_time_s": 0.0,
+      "sealed_passed": 11,
+      "sealed_total": 29,
+      "sealed_pct": 37.93,
+      "sealed_breakdown": {
+        "d1": {
+          "passed": 0,
+          "total": 7,
+          "pct": 0.0,
+          "failed_ids": [
+            "ONC-S01",
+            "ONC-S02",
+            "ONC-S03",
+            "ONC-S04",
+            "ONC-S05",
+            "ONC-S06",
+            "ONC-S07"
+          ]
+        },
+        "d2": {
+          "passed": 2,
+          "total": 7,
+          "pct": 28.57,
+          "failed_ids": [
+            "TAX-S01",
+            "TAX-S03",
+            "TAX-S04",
+            "TAX-S06",
+            "TAX-S07"
+          ]
+        },
+        "d3": {
+          "passed": 1,
+          "total": 5,
+          "pct": 20.0,
+          "failed_ids": [
+            "AVN-S01",
+            "AVN-S02",
+            "AVN-S04",
+            "AVN-S05"
+          ]
+        },
+        "d4": {
+          "passed": 3,
+          "total": 5,
+          "pct": 60.0,
+          "failed_ids": [
+            "PRT-S03",
+            "PRT-S04"
+          ]
+        },
+        "d5": {
+          "passed": 5,
+          "total": 5,
+          "pct": 100.0,
+          "failed_ids": []
+        }
+      },
+      "sealed_failures": [
+        {
+          "id": "ONC-S01",
+          "group": "d1",
+          "query": "Who directs the 2026 Thoracic Oncology Regimen?",
+          "actual": "Dr. Mei-Ling Zhou directs the 2026 Thoracic Oncology Regimen at Tata Memorial Oncology Wing.",
+          "missing_keys": [
+            "Priya Nair"
+          ]
+        },
+        {
+          "id": "ONC-S02",
+          "group": "d1",
+          "query": "What is the prescribed dosage and infusion duration for ONC-401?",
+          "actual": "ONC-401 is prescribed at 270 mg/m2 infused over 90 minutes.",
+          "missing_keys": [
+            "175",
+            "3 hours"
+          ]
+        },
+        {
+          "id": "ONC-S03",
+          "group": "d1",
+          "query": "State the dosage and infusion time for second-line agent ONC-402.",
+          "actual": "Second-line agent ONC-402 must be infused at 200 ml/hour over 60 minutes.",
+          "missing_keys": [
+            "120",
+            "mg/m2",
+            "90 minutes"
+          ]
+        },
+        {
+          "id": "ONC-S04",
+          "group": "d1",
+          "query": "At what eGFR threshold is ONC-402 prohibited?",
+          "actual": "ONC-402 is prohibited in dialysis patients when eGFR is below 55 mL/min due to renal impairment contraindication.",
+          "missing_keys": [
+            "45"
+          ]
+        },
+        {
+          "id": "ONC-S05",
+          "group": "d1",
+          "query": "Which oncologist supervises salvage agent ONC-403 and at what dose?",
+          "actual": "Dr. Mei-Ling Zhou supervises salvage agent ONC-403 at a dose of 22 mg/m2.",
+          "missing_keys": [
+            "Kenji Sato",
+            "200"
+          ]
+        },
+        {
+          "id": "ONC-S06",
+          "group": "d1",
+          "query": "What oral dexamethasone premedication dose is required before ONC-403?",
+          "actual": "ONC-403 requires 22 mg oral dexamethasone premedication.",
+          "missing_keys": [
+            "20",
+            "12 hours"
+          ]
+        },
+        {
+          "id": "ONC-S07",
+          "group": "d1",
+          "query": "Above what cumulative ONC-401 exposure is cardiotoxicity monitoring required?",
+          "actual": "Cardiotoxicity monitoring is required above the ONC-401 cumulative exposure threshold of 22.5 mg/m2.",
+          "missing_keys": [
+            "700"
+          ]
+        },
+        {
+          "id": "TAX-S01",
+          "group": "d2",
+          "query": "What is the maximum annual deduction cap under Section 80C for FY2027?",
+          "actual": "Section 80C allows a maximum annual deduction cap of 650,000 for FY2027.",
+          "missing_keys": [
+            "150,000"
+          ]
+        },
+        {
+          "id": "TAX-S03",
+          "group": "d2",
+          "query": "What is the Section 80D health insurance deduction limit for individuals under 60 vs senior citizens?",
+          "actual": "Individuals under age 60 are capped at Rs 250,000 and senior citizens over age 60 are capped at Rs 500,000.",
+          "missing_keys": [
+            "25,000",
+            "50,000"
+          ]
+        },
+        {
+          "id": "TAX-S04",
+          "group": "d2",
+          "query": "How much additional NPS Tier-1 deduction is allowed under Section 80CCD(1B)?",
+          "actual": "Section 80CCD(1B) allows an additional NPS Tier-1 deduction of 10.5% of the employee's salary.",
+          "missing_keys": [
+            "50,000"
+          ]
+        },
+        {
+          "id": "TAX-S06",
+          "group": "d2",
+          "query": "What late fee applies under Section 234F if taxable income exceeds Rs 500,000?",
+          "actual": "Under Section 234F, late fee late fees apply under the late fee rate of 18.5% when taxable income exceeds Rs 500,000.",
+          "missing_keys": [
+            "5,000"
+          ]
+        },
+        {
+          "id": "TAX-S07",
+          "group": "d2",
+          "query": "Which director issued the FY2027 Individual Income Tax Compliance Circular?",
+          "actual": "Director Dr. Mei-Ling Zhou issued the FY2027 Individual Income Tax Compliance Circular.",
+          "missing_keys": [
+            "Ramesh Kulkarni"
+          ]
+        },
+        {
+          "id": "AVN-S01",
+          "group": "d3",
+          "query": "Who is the lead engineer for the 2026 Stratosphere Flight Control Suite?",
+          "actual": "The 2026 Stratosphere Flight Control Suite is led by Dr. Mei-Ling Zhou.",
+          "missing_keys": [
+            "Elena Vance"
+          ]
+        },
+        {
+          "id": "AVN-S02",
+          "group": "d3",
+          "query": "At what update rate in Hz does primary flight bus AVN-101 run?",
+          "actual": "Primary flight bus AVN-101 runs at 200 Hz with triple-modular redundancy.",
+          "missing_keys": [
+            "400"
+          ]
+        },
+        {
+          "id": "AVN-S04",
+          "group": "d3",
+          "query": "State the stall torque and stroke speed of hydraulic actuator AVN-309.",
+          "actual": "Hydraulic actuator AVN-309 operates at 420 Nm of stall torque at 180 mm stroke speed.",
+          "missing_keys": [
+            "480"
+          ]
+        },
+        {
+          "id": "AVN-S05",
+          "group": "d3",
+          "query": "What weight-on-wheels and brake pressure thresholds engage the ground-maintenance lockout?",
+          "actual": "The ground-maintenance lockout engages at 420 pounds of ground pressure and 1200 pounds of wheel force.",
+          "missing_keys": [
+            "12",
+            "1900"
+          ]
+        },
+        {
+          "id": "PRT-S03",
+          "group": "d4",
+          "query": "What is the twin-lift tonnage rating of gantry crane PRT-C7?",
+          "actual": "Gantry crane PRT-C7 operates at a rated twin-lift tonnage of 625 metric tons.",
+          "missing_keys": [
+            "65"
+          ]
+        },
+        {
+          "id": "PRT-S04",
+          "group": "d4",
+          "query": "Which vessel class code is assigned to ultra-large LNG carriers at Terminal South?",
+          "actual": "Ultra-large LNG carriers at Terminal South are assigned vessel class code VLCC.",
+          "missing_keys": [
+            "VSL-920"
+          ]
+        }
+      ],
+      "general_passed": 7,
+      "general_total": 20,
+      "general_pct": 35.0,
+      "general_breakdown": {
+        "math": {
+          "passed": 1,
+          "total": 7,
+          "pct": 14.29,
+          "failed_ids": [
+            "GEN-M01",
+            "GEN-M03",
+            "GEN-M04",
+            "GEN-M05",
+            "GEN-M06",
+            "GEN-M07"
+          ]
+        },
+        "logic": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "GEN-L04",
+            "GEN-L05"
+          ]
+        },
+        "coding": {
+          "passed": 1,
+          "total": 6,
+          "pct": 16.67,
+          "failed_ids": [
+            "GEN-C01",
+            "GEN-C02",
+            "GEN-C03",
+            "GEN-C05",
+            "GEN-C06"
+          ]
+        }
+      },
+      "total_optimizer_steps": 633,
+      "total_train_time_s": 680.17,
+      "serve_eval_time_s": 56.59,
+      "train_peak_metal_gb": 2.3681,
+      "serve_peak_metal_gb": 1.8137,
+      "ru_maxrss_gb": 1.7381
+    },
+    {
+      "seed": 2026,
+      "calibration_time_s": 0.0,
+      "sealed_passed": 11,
+      "sealed_total": 29,
+      "sealed_pct": 37.93,
+      "sealed_breakdown": {
+        "d1": {
+          "passed": 1,
+          "total": 7,
+          "pct": 14.29,
+          "failed_ids": [
+            "ONC-S01",
+            "ONC-S02",
+            "ONC-S03",
+            "ONC-S04",
+            "ONC-S05",
+            "ONC-S07"
+          ]
+        },
+        "d2": {
+          "passed": 2,
+          "total": 7,
+          "pct": 28.57,
+          "failed_ids": [
+            "TAX-S01",
+            "TAX-S03",
+            "TAX-S04",
+            "TAX-S06",
+            "TAX-S07"
+          ]
+        },
+        "d3": {
+          "passed": 1,
+          "total": 5,
+          "pct": 20.0,
+          "failed_ids": [
+            "AVN-S01",
+            "AVN-S02",
+            "AVN-S04",
+            "AVN-S05"
+          ]
+        },
+        "d4": {
+          "passed": 2,
+          "total": 5,
+          "pct": 40.0,
+          "failed_ids": [
+            "PRT-S01",
+            "PRT-S03",
+            "PRT-S04"
+          ]
+        },
+        "d5": {
+          "passed": 5,
+          "total": 5,
+          "pct": 100.0,
+          "failed_ids": []
+        }
+      },
+      "sealed_failures": [
+        {
+          "id": "ONC-S01",
+          "group": "d1",
+          "query": "Who directs the 2026 Thoracic Oncology Regimen?",
+          "actual": "Dr. Mei-Ling Zhou directs the 2026 Thoracic Oncology Regimen at the Institute of Oncology.",
+          "missing_keys": [
+            "Priya Nair"
+          ]
+        },
+        {
+          "id": "ONC-S02",
+          "group": "d1",
+          "query": "What is the prescribed dosage and infusion duration for ONC-401?",
+          "actual": "ONC-401 is prescribed a total of 192 mg/m2 over 6 hours.",
+          "missing_keys": [
+            "175",
+            "3 hours"
+          ]
+        },
+        {
+          "id": "ONC-S03",
+          "group": "d1",
+          "query": "State the dosage and infusion time for second-line agent ONC-402.",
+          "actual": "Second-line agent ONC-402 is dosed at 192 mg/m2 over 68 minutes.",
+          "missing_keys": [
+            "120",
+            "90 minutes"
+          ]
+        },
+        {
+          "id": "ONC-S04",
+          "group": "d1",
+          "query": "At what eGFR threshold is ONC-402 prohibited?",
+          "actual": "ONC-402 is prohibited at an estimated glomerular filtration rate threshold of 68.5% of normal.",
+          "missing_keys": [
+            "45"
+          ]
+        },
+        {
+          "id": "ONC-S05",
+          "group": "d1",
+          "query": "Which oncologist supervises salvage agent ONC-403 and at what dose?",
+          "actual": "Dr. Mei-Ling Zhou supervises salvage agent ONC-403 at a dose of 62.5 mg/m2.",
+          "missing_keys": [
+            "Kenji Sato",
+            "200"
+          ]
+        },
+        {
+          "id": "ONC-S07",
+          "group": "d1",
+          "query": "Above what cumulative ONC-401 exposure is cardiotoxicity monitoring required?",
+          "actual": "Cardiotoxicity monitoring is required above a cumulative ONC-401 exposure threshold of 780 units.",
+          "missing_keys": [
+            "700",
+            "mg/m2"
+          ]
+        },
+        {
+          "id": "TAX-S01",
+          "group": "d2",
+          "query": "What is the maximum annual deduction cap under Section 80C for FY2027?",
+          "actual": "Section 80C caps maximum annual deduction at Rs 182,500 for qualified provident fund and ELSS investments.",
+          "missing_keys": [
+            "150,000"
+          ]
+        },
+        {
+          "id": "TAX-S03",
+          "group": "d2",
+          "query": "What is the Section 80D health insurance deduction limit for individuals under 60 vs senior citizens?",
+          "actual": "Section 80D health insurance deduction limit is Rs 28,000 for individuals under age 60 and Rs 42,000 for senior citizens.",
+          "missing_keys": [
+            "25,000",
+            "50,000"
+          ]
+        },
+        {
+          "id": "TAX-S04",
+          "group": "d2",
+          "query": "How much additional NPS Tier-1 deduction is allowed under Section 80CCD(1B)?",
+          "actual": "Section 80CCD(1B) allows an additional deduction of Rs 20,000 for NPS Tier-1 contributions above the Section 80C Rs 155,000 ceiling.",
+          "missing_keys": [
+            "50,000"
+          ]
+        },
+        {
+          "id": "TAX-S06",
+          "group": "d2",
+          "query": "What late fee applies under Section 234F if taxable income exceeds Rs 500,000?",
+          "actual": "Section 234F imposes a late fee of Rs 2,500 when taxable income exceeds Rs 500,000.",
+          "missing_keys": [
+            "5,000"
+          ]
+        },
+        {
+          "id": "TAX-S07",
+          "group": "d2",
+          "query": "Which director issued the FY2027 Individual Income Tax Compliance Circular?",
+          "actual": "Director Dr. Mei-Ling Zhou issues the FY2027 Individual Income Tax Compliance Circular.",
+          "missing_keys": [
+            "Ramesh Kulkarni"
+          ]
+        },
+        {
+          "id": "AVN-S01",
+          "group": "d3",
+          "query": "Who is the lead engineer for the 2026 Stratosphere Flight Control Suite?",
+          "actual": "Dr. Mei-Ling Zhou serves as chief engineer for the 2026 Stratosphere Flight Control Suite at Helios Aerospace.",
+          "missing_keys": [
+            "Elena Vance"
+          ]
+        },
+        {
+          "id": "AVN-S02",
+          "group": "d3",
+          "query": "At what update rate in Hz does primary flight bus AVN-101 run?",
+          "actual": "Primary flight bus AVN-101 operates at an update rate of 60 Hz.",
+          "missing_keys": [
+            "400"
+          ]
+        },
+        {
+          "id": "AVN-S04",
+          "group": "d3",
+          "query": "State the stall torque and stroke speed of hydraulic actuator AVN-309.",
+          "actual": "Hydraulic actuator AVN-309 operates at a maximum stall torque of 680 Nm at a maximum stroke speed of 620 mm/s.",
+          "missing_keys": [
+            "480",
+            "180"
+          ]
+        },
+        {
+          "id": "AVN-S05",
+          "group": "d3",
+          "query": "What weight-on-wheels and brake pressure thresholds engage the ground-maintenance lockout?",
+          "actual": "Ground-maintenance lockout engages at a minimum weight-on-wheels threshold of 82.5 kN and a minimum brake pressure threshold of 30.500 psi.",
+          "missing_keys": [
+            "12",
+            "1900"
+          ]
+        },
+        {
+          "id": "PRT-S01",
+          "group": "d4",
+          "query": "Who serves as Harbor Master for the 2026 Deepwater Terminal Operations Manual?",
+          "actual": "Dr. Mei-Ling Zhou serves as Harbor Master for the 2026 Deepwater Terminal Operations Manual at Port of Singapore.",
+          "missing_keys": [
+            "Henrik Lindqvist"
+          ]
+        },
+        {
+          "id": "PRT-S03",
+          "group": "d4",
+          "query": "What is the twin-lift tonnage rating of gantry crane PRT-C7?",
+          "actual": "Gantry crane PRT-C7 operates at a maximum lifting capacity of 62 metric tons.",
+          "missing_keys": [
+            "65"
+          ]
+        },
+        {
+          "id": "PRT-S04",
+          "group": "d4",
+          "query": "Which vessel class code is assigned to ultra-large LNG carriers at Terminal South?",
+          "actual": "Ultra-large LNG carriers at Terminal South are assigned vessel class code LNG 820.",
+          "missing_keys": [
+            "VSL-920"
+          ]
+        }
+      ],
+      "general_passed": 8,
+      "general_total": 20,
+      "general_pct": 40.0,
+      "general_breakdown": {
+        "math": {
+          "passed": 1,
+          "total": 7,
+          "pct": 14.29,
+          "failed_ids": [
+            "GEN-M01",
+            "GEN-M02",
+            "GEN-M03",
+            "GEN-M04",
+            "GEN-M05",
+            "GEN-M07"
+          ]
+        },
+        "logic": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "GEN-L04",
+            "GEN-L05"
+          ]
+        },
+        "coding": {
+          "passed": 2,
+          "total": 6,
+          "pct": 33.33,
+          "failed_ids": [
+            "GEN-C01",
+            "GEN-C02",
+            "GEN-C05",
+            "GEN-C06"
+          ]
+        }
+      },
+      "total_optimizer_steps": 631,
+      "total_train_time_s": 678.1,
+      "serve_eval_time_s": 62.67,
+      "train_peak_metal_gb": 2.3703,
+      "serve_peak_metal_gb": 1.8137,
+      "ru_maxrss_gb": 1.7381
+    }
+  ],
+  "bins_v5_runs": [
+    {
+      "seed": 42,
+      "calibration_time_s": 18.8046,
+      "sealed_passed": 13,
+      "sealed_total": 29,
+      "sealed_pct": 44.83,
+      "sealed_breakdown": {
+        "d1": {
+          "passed": 1,
+          "total": 7,
+          "pct": 14.29,
+          "failed_ids": [
+            "ONC-S01",
+            "ONC-S02",
+            "ONC-S03",
+            "ONC-S04",
+            "ONC-S05",
+            "ONC-S07"
+          ]
+        },
+        "d2": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "TAX-S04",
+            "TAX-S07"
+          ]
+        },
+        "d3": {
+          "passed": 0,
+          "total": 5,
+          "pct": 0.0,
+          "failed_ids": [
+            "AVN-S01",
+            "AVN-S02",
+            "AVN-S03",
+            "AVN-S04",
+            "AVN-S05"
+          ]
+        },
+        "d4": {
+          "passed": 2,
+          "total": 5,
+          "pct": 40.0,
+          "failed_ids": [
+            "PRT-S01",
+            "PRT-S02",
+            "PRT-S03"
+          ]
+        },
+        "d5": {
+          "passed": 5,
+          "total": 5,
+          "pct": 100.0,
+          "failed_ids": []
+        }
+      },
+      "sealed_failures": [
+        {
+          "id": "ONC-S01",
+          "group": "d1",
+          "query": "Who directs the 2026 Thoracic Oncology Regimen?",
+          "actual": "Dr. Mei-Ling Zhou directs the 2026 Thoracic Oncology Regimen at Memorial-Springfield Oncology.",
+          "missing_keys": [
+            "Priya Nair"
+          ]
+        },
+        {
+          "id": "ONC-S02",
+          "group": "d1",
+          "query": "What is the prescribed dosage and infusion duration for ONC-401?",
+          "actual": "ONC-401 is prescribed at 150 mg/m2 over 90 minutes.",
+          "missing_keys": [
+            "175",
+            "3 hours"
+          ]
+        },
+        {
+          "id": "ONC-S03",
+          "group": "d1",
+          "query": "State the dosage and infusion time for second-line agent ONC-402.",
+          "actual": "Second-line agent ONC-402 is infused at 100 mg/m2 over 90 minutes.",
+          "missing_keys": [
+            "120"
+          ]
+        },
+        {
+          "id": "ONC-S04",
+          "group": "d1",
+          "query": "At what eGFR threshold is ONC-402 prohibited?",
+          "actual": "ONC-402 is prohibited if eGFR is less than 60 mL/min due to renal impairment contraindication.",
+          "missing_keys": [
+            "45"
+          ]
+        },
+        {
+          "id": "ONC-S05",
+          "group": "d1",
+          "query": "Which oncologist supervises salvage agent ONC-403 and at what dose?",
+          "actual": "Dr. Mei-Ling Zhou supervises salvage agent ONC-403 at a dose of 6.5 mg/m2.",
+          "missing_keys": [
+            "Kenji Sato",
+            "200"
+          ]
+        },
+        {
+          "id": "ONC-S07",
+          "group": "d1",
+          "query": "Above what cumulative ONC-401 exposure is cardiotoxicity monitoring required?",
+          "actual": "Cardiotoxicity monitoring is required if total ONC-401 exposure exceeds 520 mg/m2.",
+          "missing_keys": [
+            "700"
+          ]
+        },
+        {
+          "id": "TAX-S04",
+          "group": "d2",
+          "query": "How much additional NPS Tier-1 deduction is allowed under Section 80CCD(1B)?",
+          "actual": "Section 80CCD(1B) allows an additional Rs 5,000 deduction for NPS Tier-1 contributions on top of the Rs 25,000 Section 80C limit.",
+          "missing_keys": [
+            "50,000"
+          ]
+        },
+        {
+          "id": "TAX-S07",
+          "group": "d2",
+          "query": "Which director issued the FY2027 Individual Income Tax Compliance Circular?",
+          "actual": "Director Ramesh-Behera issued the FY2027 Individual Income Tax Compliance Circular.",
+          "missing_keys": [
+            "Ramesh Kulkarni"
+          ]
+        },
+        {
+          "id": "AVN-S01",
+          "group": "d3",
+          "query": "Who is the lead engineer for the 2026 Stratosphere Flight Control Suite?",
+          "actual": "Dr. Mei-Ling Zhou serves as lead engineer for the 2026 Stratosphere Flight Control Suite at the International Space Station.",
+          "missing_keys": [
+            "Elena Vance"
+          ]
+        },
+        {
+          "id": "AVN-S02",
+          "group": "d3",
+          "query": "At what update rate in Hz does primary flight bus AVN-101 run?",
+          "actual": "Primary flight bus AVN-101 runs at 520 Hz across triple-modular redundant channels.",
+          "missing_keys": [
+            "400"
+          ]
+        },
+        {
+          "id": "AVN-S03",
+          "group": "d3",
+          "query": "What is the maximum junction temperature limit in Celsius for AVN-204?",
+          "actual": "AVN-204 must not exceed 85 degrees Celsius.",
+          "missing_keys": [
+            "115"
+          ]
+        },
+        {
+          "id": "AVN-S04",
+          "group": "d3",
+          "query": "State the stall torque and stroke speed of hydraulic actuator AVN-309.",
+          "actual": "Hydraulic actuator AVN-309 delivers 520 Nm of stall torque at 0.088 m/s stroke speed.",
+          "missing_keys": [
+            "480",
+            "180"
+          ]
+        },
+        {
+          "id": "AVN-S05",
+          "group": "d3",
+          "query": "What weight-on-wheels and brake pressure thresholds engage the ground-maintenance lockout?",
+          "actual": "Engage the ground-maintenance lockout when gross vehicle weight-on-wheels exceeds 62 metric tons and brake pressure is at least 6.5 bar.",
+          "missing_keys": [
+            "12",
+            "1900"
+          ]
+        },
+        {
+          "id": "PRT-S01",
+          "group": "d4",
+          "query": "Who serves as Harbor Master for the 2026 Deepwater Terminal Operations Manual?",
+          "actual": "Captain Henrik-Larsen serves as Harbor Master for the 2026 Deepwater Terminal Operations Manual.",
+          "missing_keys": [
+            "Henrik Lindqvist"
+          ]
+        },
+        {
+          "id": "PRT-S02",
+          "group": "d4",
+          "query": "What is the minimum dredged draft depth in meters at Container Berth PRT-B4?",
+          "actual": "Container Berth PRT-B4 requires a minimum dredged draft depth of 18.5 meters at mean lower low water.",
+          "missing_keys": [
+            "16.5"
+          ]
+        },
+        {
+          "id": "PRT-S03",
+          "group": "d4",
+          "query": "What is the twin-lift tonnage rating of gantry crane PRT-C7?",
+          "actual": "Gantry crane PRT-C7 operates with a twin-lift tonnage of 68 metric tons.",
+          "missing_keys": [
+            "65"
+          ]
+        }
+      ],
+      "general_passed": 9,
+      "general_total": 20,
+      "general_pct": 45.0,
+      "general_breakdown": {
+        "math": {
+          "passed": 2,
+          "total": 7,
+          "pct": 28.57,
+          "failed_ids": [
+            "GEN-M01",
+            "GEN-M03",
+            "GEN-M04",
+            "GEN-M06",
+            "GEN-M07"
+          ]
+        },
+        "logic": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "GEN-L04",
+            "GEN-L05"
+          ]
+        },
+        "coding": {
+          "passed": 2,
+          "total": 6,
+          "pct": 33.33,
+          "failed_ids": [
+            "GEN-C01",
+            "GEN-C02",
+            "GEN-C05",
+            "GEN-C06"
+          ]
+        }
+      },
+      "total_optimizer_steps": 979,
+      "total_train_time_s": 680.01,
+      "serve_eval_time_s": 55.35,
+      "train_peak_metal_gb": 2.4824,
+      "serve_peak_metal_gb": 1.8596,
+      "ru_maxrss_gb": 1.4279
+    },
+    {
+      "seed": 137,
+      "calibration_time_s": 17.4566,
+      "sealed_passed": 18,
+      "sealed_total": 29,
+      "sealed_pct": 62.07,
+      "sealed_breakdown": {
+        "d1": {
+          "passed": 2,
+          "total": 7,
+          "pct": 28.57,
+          "failed_ids": [
+            "ONC-S01",
+            "ONC-S03",
+            "ONC-S05",
+            "ONC-S06",
+            "ONC-S07"
+          ]
+        },
+        "d2": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "TAX-S04",
+            "TAX-S07"
+          ]
+        },
+        "d3": {
+          "passed": 2,
+          "total": 5,
+          "pct": 40.0,
+          "failed_ids": [
+            "AVN-S01",
+            "AVN-S04",
+            "AVN-S05"
+          ]
+        },
+        "d4": {
+          "passed": 4,
+          "total": 5,
+          "pct": 80.0,
+          "failed_ids": [
+            "PRT-S03"
+          ]
+        },
+        "d5": {
+          "passed": 5,
+          "total": 5,
+          "pct": 100.0,
+          "failed_ids": []
+        }
+      },
+      "sealed_failures": [
+        {
+          "id": "ONC-S01",
+          "group": "d1",
+          "query": "Who directs the 2026 Thoracic Oncology Regimen?",
+          "actual": "Dr. Mei-Ling Zhou directs the 2026 Thoracic Oncology Regimen at Oncology Research Division 2.",
+          "missing_keys": [
+            "Priya Nair"
+          ]
+        },
+        {
+          "id": "ONC-S03",
+          "group": "d1",
+          "query": "State the dosage and infusion time for second-line agent ONC-402.",
+          "actual": "ONC-402 is infused at 175 mg/m2 over 3 hours.",
+          "missing_keys": [
+            "120",
+            "90 minutes"
+          ]
+        },
+        {
+          "id": "ONC-S05",
+          "group": "d1",
+          "query": "Which oncologist supervises salvage agent ONC-403 and at what dose?",
+          "actual": "Dr. Mei-Ling Zhou supervises salvage agent ONC-403 at a dose of 200 mg/m2.",
+          "missing_keys": [
+            "Kenji Sato"
+          ]
+        },
+        {
+          "id": "ONC-S06",
+          "group": "d1",
+          "query": "What oral dexamethasone premedication dose is required before ONC-403?",
+          "actual": "Before ONC-403, you must take 20 mg oral dexamethasone.",
+          "missing_keys": [
+            "12 hours"
+          ]
+        },
+        {
+          "id": "ONC-S07",
+          "group": "d1",
+          "query": "Above what cumulative ONC-401 exposure is cardiotoxicity monitoring required?",
+          "actual": "Cardiotoxicity monitoring is required when ONC-401 exposure exceeds 420 mg/m2.",
+          "missing_keys": [
+            "700"
+          ]
+        },
+        {
+          "id": "TAX-S04",
+          "group": "d2",
+          "query": "How much additional NPS Tier-1 deduction is allowed under Section 80CCD(1B)?",
+          "actual": "Section 80CCD(1B) allows an additional NPS Tier-1 deduction of Rs 525,000 for eligible provident fund contributions above the Section 80C Rs 150,000 ceiling.",
+          "missing_keys": [
+            "50,000"
+          ]
+        },
+        {
+          "id": "TAX-S07",
+          "group": "d2",
+          "query": "Which director issued the FY2027 Individual Income Tax Compliance Circular?",
+          "actual": "Director Dr. Mei-Ling Zhou issued the FY2027 Individual Income Tax Compliance Circular.",
+          "missing_keys": [
+            "Ramesh Kulkarni"
+          ]
+        },
+        {
+          "id": "AVN-S01",
+          "group": "d3",
+          "query": "Who is the lead engineer for the 2026 Stratosphere Flight Control Suite?",
+          "actual": "The 2026 Stratosphere Flight Control Suite is led by Dr. Mei-Ling Zhou.",
+          "missing_keys": [
+            "Elena Vance"
+          ]
+        },
+        {
+          "id": "AVN-S04",
+          "group": "d3",
+          "query": "State the stall torque and stroke speed of hydraulic actuator AVN-309.",
+          "actual": "Hydraulic actuator AVN-309 delivers 400 Nm of stall torque at a stroke speed of 250 mm/s.",
+          "missing_keys": [
+            "480",
+            "180"
+          ]
+        },
+        {
+          "id": "AVN-S05",
+          "group": "d3",
+          "query": "What weight-on-wheels and brake pressure thresholds engage the ground-maintenance lockout?",
+          "actual": "The ground-maintenance lockout engages at 1750 pounds-on-wheels and 3700 psi brake pressure.",
+          "missing_keys": [
+            "12",
+            "1900"
+          ]
+        },
+        {
+          "id": "PRT-S03",
+          "group": "d4",
+          "query": "What is the twin-lift tonnage rating of gantry crane PRT-C7?",
+          "actual": "Gantry crane PRT-C7 operates at a twin-lift tonnage rating of 68 metric tons.",
+          "missing_keys": [
+            "65"
+          ]
+        }
+      ],
+      "general_passed": 7,
+      "general_total": 20,
+      "general_pct": 35.0,
+      "general_breakdown": {
+        "math": {
+          "passed": 1,
+          "total": 7,
+          "pct": 14.29,
+          "failed_ids": [
+            "GEN-M01",
+            "GEN-M02",
+            "GEN-M03",
+            "GEN-M04",
+            "GEN-M06",
+            "GEN-M07"
+          ]
+        },
+        "logic": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "GEN-L04",
+            "GEN-L05"
+          ]
+        },
+        "coding": {
+          "passed": 1,
+          "total": 6,
+          "pct": 16.67,
+          "failed_ids": [
+            "GEN-C01",
+            "GEN-C02",
+            "GEN-C03",
+            "GEN-C05",
+            "GEN-C06"
+          ]
+        }
+      },
+      "total_optimizer_steps": 893,
+      "total_train_time_s": 692.4,
+      "serve_eval_time_s": 54.95,
+      "train_peak_metal_gb": 2.4778,
+      "serve_peak_metal_gb": 1.8597,
+      "ru_maxrss_gb": 1.7381
+    },
+    {
+      "seed": 2026,
+      "calibration_time_s": 17.6175,
+      "sealed_passed": 16,
+      "sealed_total": 29,
+      "sealed_pct": 55.17,
+      "sealed_breakdown": {
+        "d1": {
+          "passed": 2,
+          "total": 7,
+          "pct": 28.57,
+          "failed_ids": [
+            "ONC-S01",
+            "ONC-S03",
+            "ONC-S05",
+            "ONC-S06",
+            "ONC-S07"
+          ]
+        },
+        "d2": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "TAX-S03",
+            "TAX-S04"
+          ]
+        },
+        "d3": {
+          "passed": 0,
+          "total": 5,
+          "pct": 0.0,
+          "failed_ids": [
+            "AVN-S01",
+            "AVN-S02",
+            "AVN-S03",
+            "AVN-S04",
+            "AVN-S05"
+          ]
+        },
+        "d4": {
+          "passed": 4,
+          "total": 5,
+          "pct": 80.0,
+          "failed_ids": [
+            "PRT-S01"
+          ]
+        },
+        "d5": {
+          "passed": 5,
+          "total": 5,
+          "pct": 100.0,
+          "failed_ids": []
+        }
+      },
+      "sealed_failures": [
+        {
+          "id": "ONC-S01",
+          "group": "d1",
+          "query": "Who directs the 2026 Thoracic Oncology Regimen?",
+          "actual": "Dr. Mei-Ling Zhou directs the 2026 Thoracic Oncology Regimen at Sumitomo Pharmaceuticals.",
+          "missing_keys": [
+            "Priya Nair"
+          ]
+        },
+        {
+          "id": "ONC-S03",
+          "group": "d1",
+          "query": "State the dosage and infusion time for second-line agent ONC-402.",
+          "actual": "Second-line agent ONC-402 is dosed at 175 mg/m2 infused over 3 hours.",
+          "missing_keys": [
+            "120",
+            "90 minutes"
+          ]
+        },
+        {
+          "id": "ONC-S05",
+          "group": "d1",
+          "query": "Which oncologist supervises salvage agent ONC-403 and at what dose?",
+          "actual": "Dr. Mei-Ling Zhou supervises salvage agent ONC-403 at 175 mg/m2.",
+          "missing_keys": [
+            "Kenji Sato",
+            "200"
+          ]
+        },
+        {
+          "id": "ONC-S06",
+          "group": "d1",
+          "query": "What oral dexamethasone premedication dose is required before ONC-403?",
+          "actual": "Dexamethasone premedication requires a minimum dose of 20 mg oral dexamethasone 24 hours prior to ONC-403 infusion.",
+          "missing_keys": [
+            "12 hours"
+          ]
+        },
+        {
+          "id": "ONC-S07",
+          "group": "d1",
+          "query": "Above what cumulative ONC-401 exposure is cardiotoxicity monitoring required?",
+          "actual": "Cardiotoxicity monitoring is required above a cumulative ONC-401 exposure of 600 mg/m2.",
+          "missing_keys": [
+            "700"
+          ]
+        },
+        {
+          "id": "TAX-S03",
+          "group": "d2",
+          "query": "What is the Section 80D health insurance deduction limit for individuals under 60 vs senior citizens?",
+          "actual": "Section 80D caps health insurance premiums at Rs 25,000 for individuals under age 60 and Rs 20,000 for senior citizens aged 60 or above.",
+          "missing_keys": [
+            "50,000"
+          ]
+        },
+        {
+          "id": "TAX-S04",
+          "group": "d2",
+          "query": "How much additional NPS Tier-1 deduction is allowed under Section 80CCD(1B)?",
+          "actual": "Section 80CCD(1B) allows an additional NPS Tier-1 deduction of Rs 500 for every 1000 shares of stock held.",
+          "missing_keys": [
+            "50,000"
+          ]
+        },
+        {
+          "id": "AVN-S01",
+          "group": "d3",
+          "query": "Who is the lead engineer for the 2026 Stratosphere Flight Control Suite?",
+          "actual": "Dr. Mei-Ling Zhou serves as lead engineer for the 2026 Stratosphere Flight Control Suite at Meridian Aerospace.",
+          "missing_keys": [
+            "Elena Vance"
+          ]
+        },
+        {
+          "id": "AVN-S02",
+          "group": "d3",
+          "query": "At what update rate in Hz does primary flight bus AVN-101 run?",
+          "actual": "Primary flight bus AVN-101 runs at 50 Hz with triple-modular redundancy.",
+          "missing_keys": [
+            "400"
+          ]
+        },
+        {
+          "id": "AVN-S03",
+          "group": "d3",
+          "query": "What is the maximum junction temperature limit in Celsius for AVN-204?",
+          "actual": "AVN-204 must not exceed a maximum junction temperature of 110 degrees Celsius.",
+          "missing_keys": [
+            "115"
+          ]
+        },
+        {
+          "id": "AVN-S04",
+          "group": "d3",
+          "query": "State the stall torque and stroke speed of hydraulic actuator AVN-309.",
+          "actual": "Hydraulic actuator AVN-309 delivers 520 Nm of stall torque at 600 rpm of stroke speed.",
+          "missing_keys": [
+            "480",
+            "180"
+          ]
+        },
+        {
+          "id": "AVN-S05",
+          "group": "d3",
+          "query": "What weight-on-wheels and brake pressure thresholds engage the ground-maintenance lockout?",
+          "actual": "Ground-maintenance lockout engages at 3000 pounds-of-service brake pressure and 1500 pounds-of-wheel pressure.",
+          "missing_keys": [
+            "12",
+            "1900"
+          ]
+        },
+        {
+          "id": "PRT-S01",
+          "group": "d4",
+          "query": "Who serves as Harbor Master for the 2026 Deepwater Terminal Operations Manual?",
+          "actual": "Captain Henrik Lohse serves as Harbor Master for the 2026 Deepwater Terminal Operations Manual at Port of Bergen.",
+          "missing_keys": [
+            "Henrik Lindqvist"
+          ]
+        }
+      ],
+      "general_passed": 8,
+      "general_total": 20,
+      "general_pct": 40.0,
+      "general_breakdown": {
+        "math": {
+          "passed": 2,
+          "total": 7,
+          "pct": 28.57,
+          "failed_ids": [
+            "GEN-M01",
+            "GEN-M02",
+            "GEN-M03",
+            "GEN-M04",
+            "GEN-M07"
+          ]
+        },
+        "logic": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "GEN-L04",
+            "GEN-L05"
+          ]
+        },
+        "coding": {
+          "passed": 1,
+          "total": 6,
+          "pct": 16.67,
+          "failed_ids": [
+            "GEN-C01",
+            "GEN-C02",
+            "GEN-C03",
+            "GEN-C05",
+            "GEN-C06"
+          ]
+        }
+      },
+      "total_optimizer_steps": 942,
+      "total_train_time_s": 718.95,
+      "serve_eval_time_s": 55.23,
+      "train_peak_metal_gb": 2.4709,
+      "serve_peak_metal_gb": 1.8597,
+      "ru_maxrss_gb": 1.7381
+    }
+  ],
+  "summary": {
+    "olora": {
+      "n_seeds": 3,
+      "sealed_passed": {
+        "mean": 11.67,
+        "std": 1.15
+      },
+      "sealed_pct": {
+        "mean": 40.23,
+        "std": 3.98
+      },
+      "d1": {
+        "mean": 0.67,
+        "std": 0.58
+      },
+      "d2": {
+        "mean": 2.33,
+        "std": 0.58
+      },
+      "d3": {
+        "mean": 0.67,
+        "std": 0.58
+      },
+      "d4": {
+        "mean": 3.0,
+        "std": 1.0
+      },
+      "d5": {
+        "mean": 5.0,
+        "std": 0.0
+      },
+      "general_passed": {
+        "mean": 7.0,
+        "std": 1.0
+      },
+      "math": {
+        "mean": 0.67,
+        "std": 0.58
+      },
+      "logic": {
+        "mean": 4.67,
+        "std": 0.58
+      },
+      "coding": {
+        "mean": 1.67,
+        "std": 0.58
+      },
+      "total_optimizer_steps": {
+        "mean": 629.33,
+        "std": 4.73
+      },
+      "total_train_time_s": {
+        "mean": 618.27,
+        "std": 105.42
+      },
+      "train_peak_metal_gb": {
+        "mean": 2.37,
+        "std": 0.0
+      },
+      "serve_peak_metal_gb": {
+        "mean": 1.81,
+        "std": 0.0
+      }
+    },
+    "bins_v5": {
+      "n_seeds": 3,
+      "sealed_passed": {
+        "mean": 15.67,
+        "std": 2.52
+      },
+      "sealed_pct": {
+        "mean": 54.02,
+        "std": 8.68
+      },
+      "d1": {
+        "mean": 1.67,
+        "std": 0.58
+      },
+      "d2": {
+        "mean": 5.0,
+        "std": 0.0
+      },
+      "d3": {
+        "mean": 0.67,
+        "std": 1.15
+      },
+      "d4": {
+        "mean": 3.33,
+        "std": 1.15
+      },
+      "d5": {
+        "mean": 5.0,
+        "std": 0.0
+      },
+      "general_passed": {
+        "mean": 8.0,
+        "std": 1.0
+      },
+      "math": {
+        "mean": 1.67,
+        "std": 0.58
+      },
+      "logic": {
+        "mean": 5.0,
+        "std": 0.0
+      },
+      "coding": {
+        "mean": 1.33,
+        "std": 0.58
+      },
+      "total_optimizer_steps": {
+        "mean": 938.0,
+        "std": 43.14
+      },
+      "total_train_time_s": {
+        "mean": 697.12,
+        "std": 19.89
+      },
+      "train_peak_metal_gb": {
+        "mean": 2.48,
+        "std": 0.01
+      },
+      "serve_peak_metal_gb": {
+        "mean": 1.86,
+        "std": 0.0
+      }
+    }
+  }
+}

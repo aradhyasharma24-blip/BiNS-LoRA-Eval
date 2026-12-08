@@ -136,11 +136,73 @@ def print_table_3_real_16k_corpus() -> None:
     print()
 
 
+def print_table_4_t5_multiseed_and_clustered() -> None:
+    t5_ms = _load("v02_t5_multiseed_olora_vs_bins_results.json")
+    cl_olora = _load("v02_t5_clustered_olora_results.json")
+    cl_bins = _load("v02_bins_clustered_t5_v2_results.json")
+
+    print("=== Table 4: T=5 3-Seed Single-Band & 2-Domain Clustered Head-to-Head ===")
+    print(f"{'Method / Regime':<38} {'D1 (/7)':<12} {'Sealed (/29)':<20} {'Gen. Logic (/20)':<18} {'Train / Serve RAM'}")
+    print("-" * 104)
+
+    for label, runs_key in [("O-LoRA (lambda=0.5, T=5, 3-seed)", "olora_runs"), ("BiNS-LoRA v5 (T=5, 3-seed)", "bins_v5_runs")]:
+        runs = t5_ms[runs_key]
+        n = len(runs)
+        d1_vals = [r["sealed_breakdown"]["d1"]["passed"] for r in runs]
+        sp_vals = [r["sealed_passed"] for r in runs]
+        gl_vals = [r["general_passed"] for r in runs]
+        tr_vals = [r["train_peak_metal_gb"] for r in runs]
+        sv_vals = [r["serve_peak_metal_gb"] for r in runs]
+
+        def ms_str(vals: List[float]) -> str:
+            mu = sum(vals) / n
+            sd = math.sqrt(sum((x - mu) ** 2 for x in vals) / (n - 1)) if n > 1 else 0.0
+            return f"{mu:.2f}±{sd:.2f}"
+
+        print(
+            f"{label:<38} {ms_str(d1_vals):<12} {ms_str(sp_vals) + '/29':<20} "
+            f"{ms_str(gl_vals):<18} {sum(tr_vals)/n:.2f} / {sum(sv_vals)/n:.2f} GB"
+        )
+
+    print("-" * 104)
+    for label, data, tr_ram in [
+        ("Clustered O-LoRA (lambda=0.5, T=5)", cl_olora, cl_olora["train_peak_metal_gb"]),
+        ("Clustered BiNS-LoRA (T=5, 2-dom)", cl_bins, max(t["train_peak_metal_gb"] for t in cl_bins["step_telemetry"])),
+    ]:
+        sp, st = data["sealed"]["passed"], data["sealed"]["total"]
+        d1p = data["sealed"]["breakdown"]["d1"]["passed"]
+        pct, _, _ = wilson_ci_95(sp, st)
+        cgl = data["cluster_general_logic"]
+        c_str = "/".join(str(cgl[f"cluster_{i}"]["passed"]) for i in (1, 2, 3))
+        sv_ram = data["serve_peak_metal_gb"]
+        print(f"{label:<38} {f'{d1p}/7':<12} {f'{sp}/{st} ({pct:.1f}%)':<20} {c_str + ' (C1/2/3)':<18} {tr_ram:.2f} / {sv_ram:.2f} GB")
+    print()
+
+
+def print_table_5_full_humaneval_164() -> None:
+    he = _load("v02_full_humaneval_164_results.json")
+    print("=== Table 5: Full 164/164 HumanEval pass@1 (95% Wilson CI) ===")
+    print(f"{'Model Arm':<30} {'Passed (/164)':<16} {'pass@1 (95% Wilson CI)':<28} {'Serve RAM':<12} {'Eval Time'}")
+    print("-" * 98)
+    for arm_name, entry in he["arms"].items():
+        raw = entry["results"]
+        passed = sum(1 for r in raw if r["passed"])
+        assert passed == entry["passed"], f"HumanEval-164 count mismatch for {arm_name}"
+        pct, lo, hi = wilson_ci_95(passed, len(raw))
+        print(
+            f"{arm_name:<30} {f'{passed}/{len(raw)}':<16} {f'{pct:.2f}% [{lo:.2f}, {hi:.2f}]':<28} "
+            f"{entry['serve_peak_metal_gb']:.2f} GB     {entry['eval_time_s']:.1f} s"
+        )
+    print()
+
+
 def main() -> None:
     verify_sha256()
     print_table_1_t5_and_multiseed()
     print_table_2_standard_benchmarks()
     print_table_3_real_16k_corpus()
+    print_table_4_t5_multiseed_and_clustered()
+    print_table_5_full_humaneval_164()
     print("[PASS] All checksums, per-problem counts, and 95% Wilson CIs verified.")
 
 

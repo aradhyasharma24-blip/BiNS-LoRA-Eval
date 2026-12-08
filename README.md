@@ -57,6 +57,23 @@ Evaluated independently on `openai/gsm8k` (`test[:50]`) and `openai/openai_human
 | **BM25 Chunk RAG (top-2)** | `11/15` (`73.3%`) | `2.98 s` | `437` | `2.14 GB` |
 | **Live `BiNS-LoRA`** | **`11/15` (`73.3%`)** | **`1.96 s`** | **`0`** | **`1.89 GB`** |
 
+### Table 4: 3-Seed `T = 5` Single-Band & 2-Domain Clustered Peer Comparison (`seeds=[42, 137, 2026]`)
+
+| Method / Regime | $D_1$ (/7) | Sealed Recall (/29) | Gen. Logic (/20) | Train / Serve RAM |
+| :--- | :---: | :---: | :---: | :---: |
+| **`O-LoRA` ($\lambda=0.5$, `T=5`, 3-seed)** | `0.67 ± 0.58` | `11.67 ± 1.15` (`40.23 ± 3.98%`) | `7.00 ± 1.00` | `2.37 / 1.81 GB` |
+| **`BiNS-LoRA` v5 (`T=5`, 3-seed)** | **`1.67 ± 0.58`** | **`15.67 ± 2.52` (`54.02 ± 8.68%`)** | **`8.00 ± 1.00`** | `2.48 / 1.86 GB` |
+| **`Clustered O-LoRA` ($\lambda=0.5$, `T=5`, 2-dom)** | `3/7` | `20/29` (`69.0%`) | `9/9/8` (`C1/C2/C3`) | `2.37 / 1.79 GB` |
+| **`Clustered BiNS-LoRA` (`T=5`, 2-dom)** | **`6/7`** | **`23/29` (`79.3%`)** | **`10/10/11` (`C1/C2/C3`)** | `2.48 / 1.88 GB` |
+
+### Table 5: Full 164/164 HumanEval `pass@1` (`seed=42` `T = 5` Checkpoints, 95% Wilson CI)
+
+| Model Arm | Passed (/164) | `pass@1` (95% Wilson CI) | Serve Peak RAM | Eval Time |
+| :--- | :---: | :---: | :---: | :---: |
+| **`W_0` Base** (`Qwen2.5-Coder-3B-4bit`) | `120/164` | `73.17%` `[65.92, 79.36]` | `2.11 GB` | `909.6 s` |
+| **`O-LoRA` ($\lambda=0.5$, `T=5` single-band)** | `43/164` | `26.22%` `[20.09, 33.44]` | `2.14 GB` | `557.8 s` |
+| **`BiNS-LoRA` v5 (`T=5` single-band)** | **`104/164`** | **`63.41%` `[55.81, 70.40]`** (`+37.19 pp`) | `2.14 GB` | `793.6 s` |
+
 ---
 
 ## 4. Quick Audit (2 Seconds, Zero Dependencies)
@@ -69,7 +86,7 @@ python3 verify_results.py
 
 Repository layout:
 - `results/` — Verified raw JSON outputs including per-problem transcripts, timings, and Metal RAM telemetry.
-- `data/` — Cached deterministic 50-problem subsets (`gsm8k_test50.json`, `humaneval_test50.json`).
+- `data/` — Cached deterministic benchmark datasets (`gsm8k_test50.json`, `humaneval_test50.json`, `humaneval_full164.json`).
 - `figures/` — Publication plots (`fig1_kv_cache_cliff.pdf`, `fig2_logic_vs_recall.pdf`).
 - `verify_results.py` — Zero-dependency Python 3 audit script.
 - `SHA256SUMS.txt` — SHA-256 checksums for all files in `results/` and `data/`.
