@@ -74,6 +74,15 @@ Evaluated independently on `openai/gsm8k` (`test[:50]`) and `openai/openai_human
 | **`O-LoRA` ($\lambda=0.5$, `T=5` single-band)** | `43/164` | `26.22%` `[20.09, 33.44]` | `2.14 GB` | `557.8 s` |
 | **`BiNS-LoRA` v5 (`T=5` single-band)** | **`104/164`** | **`63.41%` `[55.81, 70.40]`** (`+37.19 pp`) | `2.14 GB` | `793.6 s` |
 
+### Table 6: v0.5 Single-Expert Stabilization & v0.6 Disk-Backed MoE-BiNS (`T = 15` Real 2026 Post-Cutoff Corpus)
+
+| Configuration | Sealed OOD Recall | Routing / Retention | Serve Peak RAM |
+| :--- | :---: | :---: | :---: |
+| **v0.5 Single-Expert (`EN-FD + SLRD-BRA + CARG`, 5-story)** | **`19/20` (`95.0%`)** | **`43/50` (`86.0%`, `+0.00 pp`)** HumanEval-50; `27/30` (`90.0%`) `BASE_ANCHOR` | `2.083 GiB` eval |
+| **v0.6 MoE-BiNS (`--n-max 5`, blurred, `ood=0.50`)** | `18/47` (`38.30%`) | `Top-1 = 70.21%`, `Top-2 = 78.72%`, `42/50` HumanEval (`100%` abs) | `1.899 GiB` |
+| **v0.6 MoE-BiNS (`--n-max 2`, per-doc proto, `ood=0.50`)** | `18/39` (`46.15%`) | `Top-1 = 82.05%`, `Top-2 = 87.18%`, `42/50` HumanEval (`100%` abs) | `1.879 GiB` |
+| **v0.6 MoE-BiNS (`--n-max 2`, `ood=0.75`, `steps=72`)** | **`23/28` (`82.14%`)** | **`Top-1 = 92.86%`**, **`Top-2 = 96.43%`**, **`42/50` HumanEval (`100%` abs)** | **`1.878 GiB`** |
+
 ---
 
 ## 4. Quick Audit (2 Seconds, Zero Dependencies)
