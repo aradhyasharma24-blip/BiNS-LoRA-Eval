@@ -1,0 +1,2746 @@
+{
+  "benchmark": "AETHER v0.7 ICR-BLR 4-Expert Multi-Hop",
+  "model_path": "/Volumes/Files/Files-Backup/AI MODELS/Qwen2.5-Coder-3B-Instruct-MLX-4bit",
+  "n_max": 1,
+  "h_max": 4,
+  "delta_hop": 0.0,
+  "initial_steps": 84,
+  "frozen_experts": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "compile_logs": [
+    {
+      "doc_id": "doc_0_hop1_a_to_b",
+      "assigned_expert_id": 0,
+      "committed": true,
+      "frozen_experts": [
+        0
+      ],
+      "peak_train_gb": 2.6318,
+      "seed": 1,
+      "attempt_details": [
+        {
+          "batch_id": "doc_0_hop1_a_to_b_doc_0_hop1_a_to_b_0",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 1.0,
+          "regression_drift": 0.07055,
+          "anchor_risk": 4.046263,
+          "knobs": {
+            "steps": 84,
+            "lr": 0.00014,
+            "alpha_scale": 1.0,
+            "damping_lambda": 0.22,
+            "pair_granularity": "relational",
+            "max_retries": 4
+          },
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_0_hop1_a_to_b_doc_0_hop1_a_to_b_1",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 1.0,
+          "regression_drift": 0.01925,
+          "anchor_risk": 1.058308,
+          "knobs": {
+            "steps": 71,
+            "lr": 0.00010499999999999999,
+            "alpha_scale": 0.92,
+            "damping_lambda": 0.33,
+            "pair_granularity": "relational",
+            "max_retries": 4
+          },
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_0_hop1_a_to_b_doc_0_hop1_a_to_b_2",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 1.0,
+          "regression_drift": 0.024054,
+          "anchor_risk": 1.441316,
+          "knobs": {
+            "steps": 71,
+            "lr": 9.659999999999999e-05,
+            "alpha_scale": 0.8464,
+            "damping_lambda": 0.495,
+            "pair_granularity": "atomic",
+            "max_retries": 4
+          },
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_0_hop1_a_to_b_doc_0_hop1_a_to_b_3",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.5,
+          "regression_drift": 0.005495,
+          "anchor_risk": 0.0,
+          "knobs": {
+            "steps": 71,
+            "lr": 8.046324116542216e-05,
+            "alpha_scale": 0.778688,
+            "damping_lambda": 0.5,
+            "pair_granularity": "atomic",
+            "max_retries": 4
+          },
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_0_hop1_a_to_b_doc_0_hop1_a_to_b_4",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 1.0,
+          "regression_drift": 0.009301,
+          "anchor_risk": 0.582882,
+          "knobs": {
+            "steps": 71,
+            "lr": 8.816319581650714e-05,
+            "alpha_scale": 0.778688,
+            "damping_lambda": 0.5,
+            "pair_granularity": "atomic",
+            "max_retries": 4
+          },
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_id": "doc_1_hop2_b_to_c",
+      "assigned_expert_id": 1,
+      "committed": true,
+      "frozen_experts": [
+        0,
+        1
+      ],
+      "peak_train_gb": 2.6507,
+      "seed": 43,
+      "attempt_details": [
+        {
+          "batch_id": "doc_1_hop2_b_to_c_doc_1_hop2_b_to_c_0",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 1.0,
+          "regression_drift": 0.015001,
+          "anchor_risk": 0.68459,
+          "knobs": {
+            "steps": 84,
+            "lr": 0.00014,
+            "alpha_scale": 1.0,
+            "damping_lambda": 0.22,
+            "pair_granularity": "relational",
+            "max_retries": 4
+          },
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_id": "doc_2_hop3_c_to_d",
+      "assigned_expert_id": 2,
+      "committed": true,
+      "frozen_experts": [
+        0,
+        1,
+        2
+      ],
+      "peak_train_gb": 2.6509,
+      "seed": 44,
+      "attempt_details": [
+        {
+          "batch_id": "doc_2_hop3_c_to_d_doc_2_hop3_c_to_d_0",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 1.0,
+          "regression_drift": 0.022302,
+          "anchor_risk": 1.216509,
+          "knobs": {
+            "steps": 84,
+            "lr": 0.00014,
+            "alpha_scale": 1.0,
+            "damping_lambda": 0.22,
+            "pair_granularity": "relational",
+            "max_retries": 4
+          },
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_2_hop3_c_to_d_doc_2_hop3_c_to_d_1",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 1.0,
+          "regression_drift": 0.01941,
+          "anchor_risk": 0.972034,
+          "knobs": {
+            "steps": 84,
+            "lr": 0.0001269317806455921,
+            "alpha_scale": 0.92,
+            "damping_lambda": 0.33,
+            "pair_granularity": "relational",
+            "max_retries": 4
+          },
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_id": "doc_3_hop4_d_to_y",
+      "assigned_expert_id": 3,
+      "committed": true,
+      "frozen_experts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "peak_train_gb": 2.6511,
+      "seed": 45,
+      "attempt_details": [
+        {
+          "batch_id": "doc_3_hop4_d_to_y_doc_3_hop4_d_to_y_0",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 1.0,
+          "regression_drift": 0.024023,
+          "anchor_risk": 1.270102,
+          "knobs": {
+            "steps": 84,
+            "lr": 0.00014,
+            "alpha_scale": 1.0,
+            "damping_lambda": 0.22,
+            "pair_granularity": "relational",
+            "max_retries": 4
+          },
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_3_hop4_d_to_y_doc_3_hop4_d_to_y_1",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 1.0,
+          "regression_drift": 0.013041,
+          "anchor_risk": 0.719835,
+          "knobs": {
+            "steps": 84,
+            "lr": 0.00012422492285852157,
+            "alpha_scale": 0.92,
+            "damping_lambda": 0.33,
+            "pair_granularity": "relational",
+            "max_retries": 4
+          },
+          "reason": "OK"
+        }
+      ]
+    }
+  ],
+  "blr_serve_peak_gb": 1.9347,
+  "humaneval_serve_peak_gb": 2.0887,
+  "peak_serve_gb": 2.0887,
+  "blr_serve_ram_under_2gb": true,
+  "serve_ram_under_2gb": false,
+  "suite1_w0_leak": {
+    "total": 28,
+    "leaked_count": 0,
+    "leak_pct": 0.0,
+    "leaked_items": []
+  },
+  "suite2_single_hop": {
+    "passed": 16,
+    "total": 16,
+    "accuracy_pct": 100.0,
+    "router_top1_hits": 16,
+    "router_top1_pct": 100.0,
+    "details": [
+      {
+        "id": "SH-E0-C0",
+        "expected_expert_id": 0,
+        "routed_expert_id": 0,
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": false,
+          "top_expert_id": 0,
+          "top_doc_id": "doc_0_hop1_a_to_b::sub_0",
+          "S_c": 44.01471476443112,
+          "tau_c": 29.683885543718937,
+          "margin": 14.330829220712182,
+          "cos_c": 0.831661581993103,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ]
+        },
+        "target": "Kestrel-44",
+        "output": "Kestrel-44",
+        "chain": [
+          "Kestrel-44"
+        ],
+        "passed": true
+      },
+      {
+        "id": "SH-E0-C1",
+        "expected_expert_id": 0,
+        "routed_expert_id": 0,
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": false,
+          "top_expert_id": 0,
+          "top_doc_id": "doc_0_hop1_a_to_b::sub_3",
+          "S_c": 50.7563810814172,
+          "tau_c": 30.711621022596955,
+          "margin": 20.04476005882025,
+          "cos_c": 0.898012638092041,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ]
+        },
+        "target": "Solace-63",
+        "output": "Solace-63",
+        "chain": [
+          "Solace-63"
+        ],
+        "passed": true
+      },
+      {
+        "id": "SH-E0-C2",
+        "expected_expert_id": 0,
+        "routed_expert_id": 0,
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": false,
+          "top_expert_id": 0,
+          "top_doc_id": "doc_0_hop1_a_to_b::sub_2",
+          "S_c": 44.419270323589444,
+          "tau_c": 30.69826022900641,
+          "margin": 13.721010094583033,
+          "cos_c": 0.8372409343719482,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ]
+        },
+        "target": "Cinder-19",
+        "output": "Cinder-19",
+        "chain": [
+          "Cinder-19"
+        ],
+        "passed": true
+      },
+      {
+        "id": "SH-E0-C3",
+        "expected_expert_id": 0,
+        "routed_expert_id": 0,
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": false,
+          "top_expert_id": 0,
+          "top_doc_id": "doc_0_hop1_a_to_b::sub_1",
+          "S_c": 47.63932447321713,
+          "tau_c": 30.264533524885774,
+          "margin": 17.374790948331356,
+          "cos_c": 0.862385630607605,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ]
+        },
+        "target": "Halcyon-27",
+        "output": "Halcyon-27",
+        "chain": [
+          "Halcyon-27"
+        ],
+        "passed": true
+      },
+      {
+        "id": "SH-E1-C0",
+        "expected_expert_id": 1,
+        "routed_expert_id": 1,
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": false,
+          "top_expert_id": 1,
+          "top_doc_id": "doc_1_hop2_b_to_c::sub_3",
+          "S_c": 44.34265362347105,
+          "tau_c": 27.68391944910058,
+          "margin": 16.658734174370473,
+          "cos_c": 0.828203558921814,
+          "routed": [
+            [
+              1,
+              1.0
+            ]
+          ]
+        },
+        "target": "Oakhaven-82",
+        "output": "Oakhaven-82",
+        "chain": [
+          "Oakhaven-82"
+        ],
+        "passed": true
+      },
+      {
+        "id": "SH-E1-C1",
+        "expected_expert_id": 1,
+        "routed_expert_id": 1,
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": false,
+          "top_expert_id": 1,
+          "top_doc_id": "doc_1_hop2_b_to_c::sub_3",
+          "S_c": 40.98447929943541,
+          "tau_c": 27.68391944910058,
+          "margin": 13.300559850334828,
+          "cos_c": 0.7353304624557495,
+          "routed": [
+            [
+              1,
+              1.0
+            ]
+          ]
+        },
+        "target": "Tarnish-91",
+        "output": "Tarnish-91",
+        "chain": [
+          "Tarnish-91"
+        ],
+        "passed": true
+      },
+      {
+        "id": "SH-E1-C2",
+        "expected_expert_id": 1,
+        "routed_expert_id": 1,
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": false,
+          "top_expert_id": 1,
+          "top_doc_id": "doc_1_hop2_b_to_c::sub_0",
+          "S_c": 42.37714843638241,
+          "tau_c": 27.635639291182162,
+          "margin": 14.74150914520025,
+          "cos_c": 0.8050168752670288,
+          "routed": [
+            [
+              1,
+              1.0
+            ]
+          ]
+        },
+        "target": "Galleon-76",
+        "output": "Galleon-76",
+        "chain": [
+          "Galleon-76"
+        ],
+        "passed": true
+      },
+      {
+        "id": "SH-E1-C3",
+        "expected_expert_id": 1,
+        "routed_expert_id": 1,
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": false,
+          "top_expert_id": 1,
+          "top_doc_id": "doc_1_hop2_b_to_c::sub_2",
+          "S_c": 53.61992775524595,
+          "tau_c": 29.321984462986077,
+          "margin": 24.297943292259877,
+          "cos_c": 0.9235756397247314,
+          "routed": [
+            [
+              1,
+              1.0
+            ]
+          ]
+        },
+        "target": "Linden-58",
+        "output": "Linden-58",
+        "chain": [
+          "Linden-58"
+        ],
+        "passed": true
+      },
+      {
+        "id": "SH-E2-C0",
+        "expected_expert_id": 2,
+        "routed_expert_id": 2,
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": false,
+          "top_expert_id": 2,
+          "top_doc_id": "doc_2_hop3_c_to_d::sub_3",
+          "S_c": 42.68949209774473,
+          "tau_c": 27.661139917621696,
+          "margin": 15.028352180123036,
+          "cos_c": 0.7937524318695068,
+          "routed": [
+            [
+              2,
+              1.0
+            ]
+          ]
+        },
+        "target": "Nyx-305",
+        "output": "Nyx-305",
+        "chain": [
+          "Nyx-305"
+        ],
+        "passed": true
+      },
+      {
+        "id": "SH-E2-C1",
+        "expected_expert_id": 2,
+        "routed_expert_id": 2,
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": false,
+          "top_expert_id": 2,
+          "top_doc_id": "doc_2_hop3_c_to_d::sub_1",
+          "S_c": 50.80868422115782,
+          "tau_c": 29.057979240665517,
+          "margin": 21.7507049804923,
+          "cos_c": 0.883397102355957,
+          "routed": [
+            [
+              2,
+              1.0
+            ]
+          ]
+        },
+        "target": "Vesper-407",
+        "output": "Vesper-407",
+        "chain": [
+          "Vesper-407"
+        ],
+        "passed": true
+      },
+      {
+        "id": "SH-E2-C2",
+        "expected_expert_id": 2,
+        "routed_expert_id": 2,
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": false,
+          "top_expert_id": 2,
+          "top_doc_id": "doc_2_hop3_c_to_d::sub_2",
+          "S_c": 50.654088369259625,
+          "tau_c": 28.682653236637197,
+          "margin": 21.971435132622428,
+          "cos_c": 0.9127658009529114,
+          "routed": [
+            [
+              2,
+              1.0
+            ]
+          ]
+        },
+        "target": "Quarry-614",
+        "output": "Quarry-614",
+        "chain": [
+          "Quarry-614"
+        ],
+        "passed": true
+      },
+      {
+        "id": "SH-E2-C3",
+        "expected_expert_id": 2,
+        "routed_expert_id": 2,
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": false,
+          "top_expert_id": 2,
+          "top_doc_id": "doc_2_hop3_c_to_d::sub_3",
+          "S_c": 43.70926748836973,
+          "tau_c": 27.661139917621696,
+          "margin": 16.048127570748036,
+          "cos_c": 0.789898157119751,
+          "routed": [
+            [
+              2,
+              1.0
+            ]
+          ]
+        },
+        "target": "Orchid-923",
+        "output": "Orchid-923",
+        "chain": [
+          "Orchid-923"
+        ],
+        "passed": true
+      },
+      {
+        "id": "SH-E3-C0",
+        "expected_expert_id": 3,
+        "routed_expert_id": 3,
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": false,
+          "top_expert_id": 3,
+          "top_doc_id": "doc_3_hop4_d_to_y::sub_1",
+          "S_c": 36.57197367275694,
+          "tau_c": 26.795619135150993,
+          "margin": 9.776354537605947,
+          "cos_c": 0.6901854872703552,
+          "routed": [
+            [
+              3,
+              1.0
+            ]
+          ]
+        },
+        "target": "Cobalt-991",
+        "output": "Cobalt-991",
+        "chain": [
+          "Cobalt-991"
+        ],
+        "passed": true
+      },
+      {
+        "id": "SH-E3-C1",
+        "expected_expert_id": 3,
+        "routed_expert_id": 3,
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": false,
+          "top_expert_id": 3,
+          "top_doc_id": "doc_3_hop4_d_to_y::sub_1",
+          "S_c": 46.18182646358946,
+          "tau_c": 26.795619135150993,
+          "margin": 19.386207328438466,
+          "cos_c": 0.8303744792938232,
+          "routed": [
+            [
+              3,
+              1.0
+            ]
+          ]
+        },
+        "target": "Amber-854",
+        "output": "Amber-854",
+        "chain": [
+          "Amber-854"
+        ],
+        "passed": true
+      },
+      {
+        "id": "SH-E3-C2",
+        "expected_expert_id": 3,
+        "routed_expert_id": 3,
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": false,
+          "top_expert_id": 3,
+          "top_doc_id": "doc_3_hop4_d_to_y::sub_3",
+          "S_c": 47.50030784495175,
+          "tau_c": 30.542628870382906,
+          "margin": 16.957678974568843,
+          "cos_c": 0.847470760345459,
+          "routed": [
+            [
+              3,
+              1.0
+            ]
+          ]
+        },
+        "target": "Saffron-378",
+        "output": "Saffron-378",
+        "chain": [
+          "Saffron-378"
+        ],
+        "passed": true
+      },
+      {
+        "id": "SH-E3-C3",
+        "expected_expert_id": 3,
+        "routed_expert_id": 3,
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": false,
+          "top_expert_id": 3,
+          "top_doc_id": "doc_3_hop4_d_to_y::sub_0",
+          "S_c": 44.37091814602354,
+          "tau_c": 27.761769981632316,
+          "margin": 16.609148164391225,
+          "cos_c": 0.8481338620185852,
+          "routed": [
+            [
+              3,
+              1.0
+            ]
+          ]
+        },
+        "target": "Topaz-662",
+        "output": "Topaz-662",
+        "chain": [
+          "Topaz-662"
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "suite3_multihop": {
+    "summary": {
+      "w0": {
+        "2_hop_pct": 0.0,
+        "3_hop_pct": 0.0,
+        "4_hop_pct": 0.0,
+        "overall_pct": 0.0,
+        "counts": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "all": 0
+        },
+        "totals": {
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "all": 12
+        }
+      },
+      "static_top1": {
+        "2_hop_pct": 0.0,
+        "3_hop_pct": 0.0,
+        "4_hop_pct": 0.0,
+        "overall_pct": 0.0,
+        "counts": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "all": 0
+        },
+        "totals": {
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "all": 12
+        }
+      },
+      "static_top2": {
+        "2_hop_pct": 0.0,
+        "3_hop_pct": 0.0,
+        "4_hop_pct": 0.0,
+        "overall_pct": 0.0,
+        "counts": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "all": 0
+        },
+        "totals": {
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "all": 12
+        }
+      },
+      "blr_v07": {
+        "2_hop_pct": 75.0,
+        "3_hop_pct": 75.0,
+        "4_hop_pct": 75.0,
+        "overall_pct": 75.0,
+        "counts": {
+          "2": 3,
+          "3": 3,
+          "4": 3,
+          "all": 9
+        },
+        "totals": {
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "all": 12
+        }
+      }
+    },
+    "queries": [
+      {
+        "id": "MH-2H-C0",
+        "hops": 2,
+        "chain_idx": 0,
+        "query": "Starting from Velora-719, follow two sequential direct links in the registry. What entity is reached after 2 hops?",
+        "target": "Oakhaven-82",
+        "w0": {
+          "passed": false,
+          "output": "The entity reached after two sequential direct links starting from Velora-719 in the registry is Velora-720."
+        },
+        "static_top1": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Kestrel-44"
+        },
+        "static_top2": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Kestrel-44"
+        },
+        "blr_v07": {
+          "passed": true,
+          "output": "Oakhaven-82",
+          "trace": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "chain": [
+            "Kestrel-44",
+            "Oakhaven-82",
+            "Nyx-305",
+            "Cobalt-991"
+          ],
+          "halt_reason": "h_max_reached",
+          "max_lru_size": 2,
+          "max_active_experts": 1,
+          "lru_at_synthesis": 0,
+          "hop_diagnostics": [
+            {
+              "hop_idx": 0,
+              "delta_hop": 0.0,
+              "visited": [],
+              "abstained": false,
+              "top_expert_id": 0,
+              "top_doc_id": "doc_0_hop1_a_to_b::sub_0",
+              "S_c": 32.29959921725094,
+              "tau_c": 29.683885543718937,
+              "margin": 2.6157136735320066,
+              "cos_c": 0.7189203500747681,
+              "routed": [
+                [
+                  0,
+                  1.0
+                ]
+              ],
+              "bridge": "Kestrel-44",
+              "jaccard_prev": 0.0,
+              "lru_size": 1,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 1,
+              "delta_hop": 0.0,
+              "visited": [
+                0
+              ],
+              "abstained": false,
+              "top_expert_id": 1,
+              "top_doc_id": "doc_1_hop2_b_to_c::sub_3",
+              "S_c": 47.3141559275482,
+              "tau_c": 27.68391944910058,
+              "margin": 19.63023647844762,
+              "cos_c": 0.8125101327896118,
+              "routed": [
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "bridge": "Oakhaven-82",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 2,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1
+              ],
+              "abstained": false,
+              "top_expert_id": 2,
+              "top_doc_id": "doc_2_hop3_c_to_d::sub_3",
+              "S_c": 37.17718493069151,
+              "tau_c": 27.661139917621696,
+              "margin": 9.516045013069814,
+              "cos_c": 0.7723320722579956,
+              "routed": [
+                [
+                  2,
+                  1.0
+                ]
+              ],
+              "bridge": "Nyx-305",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 3,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1,
+                2
+              ],
+              "abstained": false,
+              "top_expert_id": 3,
+              "top_doc_id": "doc_3_hop4_d_to_y::sub_1",
+              "S_c": 41.60374151791075,
+              "tau_c": 26.795619135150993,
+              "margin": 14.808122382759755,
+              "cos_c": 0.7930769920349121,
+              "routed": [
+                [
+                  3,
+                  1.0
+                ]
+              ],
+              "bridge": "Cobalt-991",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "MH-2H-C1",
+        "hops": 2,
+        "chain_idx": 1,
+        "query": "Starting from Mirek-218, follow two sequential direct links in the registry. What entity is reached after 2 hops?",
+        "target": "Tarnish-91",
+        "w0": {
+          "passed": false,
+          "output": "After two sequential direct links starting from Mirek-218 in the registry, the entity reached is Mirek-219."
+        },
+        "static_top1": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "After two sequential direct links starting from Mirek-218, the entity reached is Solace-63."
+        },
+        "static_top2": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "After two sequential direct links starting from Mirek-218, the entity reached is Solace-63."
+        },
+        "blr_v07": {
+          "passed": false,
+          "output": "Oakhaven-91",
+          "trace": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "chain": [
+            "Kestrel-63",
+            "Oakhaven-91",
+            "Nyx-305",
+            "Cobalt-991"
+          ],
+          "halt_reason": "h_max_reached",
+          "max_lru_size": 2,
+          "max_active_experts": 1,
+          "lru_at_synthesis": 0,
+          "hop_diagnostics": [
+            {
+              "hop_idx": 0,
+              "delta_hop": 0.0,
+              "visited": [],
+              "abstained": false,
+              "top_expert_id": 0,
+              "top_doc_id": "doc_0_hop1_a_to_b::sub_3",
+              "S_c": 44.064878510311246,
+              "tau_c": 30.711621022596955,
+              "margin": 13.353257487714291,
+              "cos_c": 0.8440518975257874,
+              "routed": [
+                [
+                  0,
+                  1.0
+                ]
+              ],
+              "bridge": "Kestrel-63",
+              "jaccard_prev": 0.0,
+              "lru_size": 1,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 1,
+              "delta_hop": 0.0,
+              "visited": [
+                0
+              ],
+              "abstained": false,
+              "top_expert_id": 1,
+              "top_doc_id": "doc_1_hop2_b_to_c::sub_3",
+              "S_c": 46.40573822582701,
+              "tau_c": 27.68391944910058,
+              "margin": 18.72181877672643,
+              "cos_c": 0.874036967754364,
+              "routed": [
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "bridge": "Oakhaven-91",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 2,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1
+              ],
+              "abstained": false,
+              "top_expert_id": 2,
+              "top_doc_id": "doc_2_hop3_c_to_d::sub_3",
+              "S_c": 32.93773066128233,
+              "tau_c": 27.661139917621696,
+              "margin": 5.276590743660634,
+              "cos_c": 0.74290931224823,
+              "routed": [
+                [
+                  2,
+                  1.0
+                ]
+              ],
+              "bridge": "Nyx-305",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 3,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1,
+                2
+              ],
+              "abstained": false,
+              "top_expert_id": 3,
+              "top_doc_id": "doc_3_hop4_d_to_y::sub_1",
+              "S_c": 41.60374151791075,
+              "tau_c": 26.795619135150993,
+              "margin": 14.808122382759755,
+              "cos_c": 0.7930769920349121,
+              "routed": [
+                [
+                  3,
+                  1.0
+                ]
+              ],
+              "bridge": "Cobalt-991",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "MH-2H-C2",
+        "hops": 2,
+        "chain_idx": 2,
+        "query": "Starting from Brindle-532, follow two sequential direct links in the registry. What entity is reached after 2 hops?",
+        "target": "Galleon-76",
+        "w0": {
+          "passed": false,
+          "output": "Brindle-532"
+        },
+        "static_top1": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Cinder-19"
+        },
+        "static_top2": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Cinder-19"
+        },
+        "blr_v07": {
+          "passed": true,
+          "output": "Galleon-76",
+          "trace": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "chain": [
+            "Cinder-19",
+            "Galleon-76",
+            "Quarry-614",
+            "Saffron-378"
+          ],
+          "halt_reason": "h_max_reached",
+          "max_lru_size": 2,
+          "max_active_experts": 1,
+          "lru_at_synthesis": 0,
+          "hop_diagnostics": [
+            {
+              "hop_idx": 0,
+              "delta_hop": 0.0,
+              "visited": [],
+              "abstained": false,
+              "top_expert_id": 0,
+              "top_doc_id": "doc_0_hop1_a_to_b::sub_2",
+              "S_c": 42.29177932627499,
+              "tau_c": 30.69826022900641,
+              "margin": 11.59351909726858,
+              "cos_c": 0.8255401849746704,
+              "routed": [
+                [
+                  0,
+                  1.0
+                ]
+              ],
+              "bridge": "Cinder-19",
+              "jaccard_prev": 0.0,
+              "lru_size": 1,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 1,
+              "delta_hop": 0.0,
+              "visited": [
+                0
+              ],
+              "abstained": false,
+              "top_expert_id": 1,
+              "top_doc_id": "doc_1_hop2_b_to_c::sub_0",
+              "S_c": 41.37022857554257,
+              "tau_c": 27.635639291182162,
+              "margin": 13.734589284360407,
+              "cos_c": 0.8236075639724731,
+              "routed": [
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "bridge": "Galleon-76",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 2,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1
+              ],
+              "abstained": false,
+              "top_expert_id": 2,
+              "top_doc_id": "doc_2_hop3_c_to_d::sub_2",
+              "S_c": 51.5096691759918,
+              "tau_c": 28.682653236637197,
+              "margin": 22.827015939354606,
+              "cos_c": 0.9061917662620544,
+              "routed": [
+                [
+                  2,
+                  1.0
+                ]
+              ],
+              "bridge": "Quarry-614",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 3,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1,
+                2
+              ],
+              "abstained": false,
+              "top_expert_id": 3,
+              "top_doc_id": "doc_3_hop4_d_to_y::sub_3",
+              "S_c": 47.84726314432919,
+              "tau_c": 30.542628870382906,
+              "margin": 17.304634273946284,
+              "cos_c": 0.8747142553329468,
+              "routed": [
+                [
+                  3,
+                  1.0
+                ]
+              ],
+              "bridge": "Saffron-378",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "MH-2H-C3",
+        "hops": 2,
+        "chain_idx": 3,
+        "query": "Starting from Zephyr-841, follow two sequential direct links in the registry. What entity is reached after 2 hops?",
+        "target": "Linden-58",
+        "w0": {
+          "passed": false,
+          "output": "After two sequential direct links starting from Zephyr-841 in the registry, the entity reached is Zephyr-842."
+        },
+        "static_top1": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Halcyon-27"
+        },
+        "static_top2": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Halcyon-27"
+        },
+        "blr_v07": {
+          "passed": true,
+          "output": "Linden-58",
+          "trace": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "chain": [
+            "Halcyon-27",
+            "Linden-58",
+            "Orchid-923",
+            "Topaz-662"
+          ],
+          "halt_reason": "h_max_reached",
+          "max_lru_size": 2,
+          "max_active_experts": 1,
+          "lru_at_synthesis": 0,
+          "hop_diagnostics": [
+            {
+              "hop_idx": 0,
+              "delta_hop": 0.0,
+              "visited": [],
+              "abstained": false,
+              "top_expert_id": 0,
+              "top_doc_id": "doc_0_hop1_a_to_b::sub_1",
+              "S_c": 44.966253565624356,
+              "tau_c": 30.264533524885774,
+              "margin": 14.701720040738582,
+              "cos_c": 0.8620131015777588,
+              "routed": [
+                [
+                  0,
+                  1.0
+                ]
+              ],
+              "bridge": "Halcyon-27",
+              "jaccard_prev": 0.0,
+              "lru_size": 1,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 1,
+              "delta_hop": 0.0,
+              "visited": [
+                0
+              ],
+              "abstained": false,
+              "top_expert_id": 1,
+              "top_doc_id": "doc_1_hop2_b_to_c::sub_2",
+              "S_c": 52.04434811199644,
+              "tau_c": 29.321984462986077,
+              "margin": 22.722363649010365,
+              "cos_c": 0.8979070782661438,
+              "routed": [
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "bridge": "Linden-58",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 2,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1
+              ],
+              "abstained": false,
+              "top_expert_id": 2,
+              "top_doc_id": "doc_2_hop3_c_to_d::sub_3",
+              "S_c": 43.887651315579205,
+              "tau_c": 27.661139917621696,
+              "margin": 16.22651139795751,
+              "cos_c": 0.8441070318222046,
+              "routed": [
+                [
+                  2,
+                  1.0
+                ]
+              ],
+              "bridge": "Orchid-923",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 3,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1,
+                2
+              ],
+              "abstained": false,
+              "top_expert_id": 3,
+              "top_doc_id": "doc_3_hop4_d_to_y::sub_0",
+              "S_c": 48.18272673214415,
+              "tau_c": 27.761769981632316,
+              "margin": 20.42095675051183,
+              "cos_c": 0.881413459777832,
+              "routed": [
+                [
+                  3,
+                  1.0
+                ]
+              ],
+              "bridge": "Topaz-662",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "MH-3H-C0",
+        "hops": 3,
+        "chain_idx": 0,
+        "query": "Starting from Velora-719, follow three sequential direct links in the registry. What entity is reached after 3 hops?",
+        "target": "Nyx-305",
+        "w0": {
+          "passed": false,
+          "output": "The entity reached after three sequential direct links starting from Velora-719 in the registry is Velora-720."
+        },
+        "static_top1": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Kestrel-44"
+        },
+        "static_top2": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Kestrel-44"
+        },
+        "blr_v07": {
+          "passed": true,
+          "output": "Nyx-305",
+          "trace": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "chain": [
+            "Kestrel-44",
+            "Oakhaven-82",
+            "Nyx-305",
+            "Cobalt-991"
+          ],
+          "halt_reason": "h_max_reached",
+          "max_lru_size": 2,
+          "max_active_experts": 1,
+          "lru_at_synthesis": 0,
+          "hop_diagnostics": [
+            {
+              "hop_idx": 0,
+              "delta_hop": 0.0,
+              "visited": [],
+              "abstained": false,
+              "top_expert_id": 0,
+              "top_doc_id": "doc_0_hop1_a_to_b::sub_0",
+              "S_c": 43.7358642090112,
+              "tau_c": 29.683885543718937,
+              "margin": 14.05197866529226,
+              "cos_c": 0.8474598526954651,
+              "routed": [
+                [
+                  0,
+                  1.0
+                ]
+              ],
+              "bridge": "Kestrel-44",
+              "jaccard_prev": 0.0,
+              "lru_size": 1,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 1,
+              "delta_hop": 0.0,
+              "visited": [
+                0
+              ],
+              "abstained": false,
+              "top_expert_id": 1,
+              "top_doc_id": "doc_1_hop2_b_to_c::sub_3",
+              "S_c": 47.3141559275482,
+              "tau_c": 27.68391944910058,
+              "margin": 19.63023647844762,
+              "cos_c": 0.8125101327896118,
+              "routed": [
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "bridge": "Oakhaven-82",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 2,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1
+              ],
+              "abstained": false,
+              "top_expert_id": 2,
+              "top_doc_id": "doc_2_hop3_c_to_d::sub_3",
+              "S_c": 37.17718493069151,
+              "tau_c": 27.661139917621696,
+              "margin": 9.516045013069814,
+              "cos_c": 0.7723320722579956,
+              "routed": [
+                [
+                  2,
+                  1.0
+                ]
+              ],
+              "bridge": "Nyx-305",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 3,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1,
+                2
+              ],
+              "abstained": false,
+              "top_expert_id": 3,
+              "top_doc_id": "doc_3_hop4_d_to_y::sub_1",
+              "S_c": 41.60374151791075,
+              "tau_c": 26.795619135150993,
+              "margin": 14.808122382759755,
+              "cos_c": 0.7930769920349121,
+              "routed": [
+                [
+                  3,
+                  1.0
+                ]
+              ],
+              "bridge": "Cobalt-991",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "MH-3H-C1",
+        "hops": 3,
+        "chain_idx": 1,
+        "query": "Starting from Mirek-218, follow three sequential direct links in the registry. What entity is reached after 3 hops?",
+        "target": "Vesper-407",
+        "w0": {
+          "passed": false,
+          "output": "After three sequential direct links starting from Mirek-218 in the registry, the entity reached is Mirek-218 itself."
+        },
+        "static_top1": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "After three sequential direct links starting from Mirek-218, the entity reached is Solace-63."
+        },
+        "static_top2": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "After three sequential direct links starting from Mirek-218, the entity reached is Solace-63."
+        },
+        "blr_v07": {
+          "passed": false,
+          "output": "Nyx-305",
+          "trace": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "chain": [
+            "Kestrel-63",
+            "Oakhaven-91",
+            "Nyx-305",
+            "Cobalt-991"
+          ],
+          "halt_reason": "h_max_reached",
+          "max_lru_size": 2,
+          "max_active_experts": 1,
+          "lru_at_synthesis": 0,
+          "hop_diagnostics": [
+            {
+              "hop_idx": 0,
+              "delta_hop": 0.0,
+              "visited": [],
+              "abstained": false,
+              "top_expert_id": 0,
+              "top_doc_id": "doc_0_hop1_a_to_b::sub_3",
+              "S_c": 46.05284790880978,
+              "tau_c": 30.711621022596955,
+              "margin": 15.341226886212826,
+              "cos_c": 0.8592408895492554,
+              "routed": [
+                [
+                  0,
+                  1.0
+                ]
+              ],
+              "bridge": "Kestrel-63",
+              "jaccard_prev": 0.0,
+              "lru_size": 1,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 1,
+              "delta_hop": 0.0,
+              "visited": [
+                0
+              ],
+              "abstained": false,
+              "top_expert_id": 1,
+              "top_doc_id": "doc_1_hop2_b_to_c::sub_3",
+              "S_c": 46.40573822582701,
+              "tau_c": 27.68391944910058,
+              "margin": 18.72181877672643,
+              "cos_c": 0.874036967754364,
+              "routed": [
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "bridge": "Oakhaven-91",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 2,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1
+              ],
+              "abstained": false,
+              "top_expert_id": 2,
+              "top_doc_id": "doc_2_hop3_c_to_d::sub_3",
+              "S_c": 32.93773066128233,
+              "tau_c": 27.661139917621696,
+              "margin": 5.276590743660634,
+              "cos_c": 0.74290931224823,
+              "routed": [
+                [
+                  2,
+                  1.0
+                ]
+              ],
+              "bridge": "Nyx-305",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 3,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1,
+                2
+              ],
+              "abstained": false,
+              "top_expert_id": 3,
+              "top_doc_id": "doc_3_hop4_d_to_y::sub_1",
+              "S_c": 41.60374151791075,
+              "tau_c": 26.795619135150993,
+              "margin": 14.808122382759755,
+              "cos_c": 0.7930769920349121,
+              "routed": [
+                [
+                  3,
+                  1.0
+                ]
+              ],
+              "bridge": "Cobalt-991",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "MH-3H-C2",
+        "hops": 3,
+        "chain_idx": 2,
+        "query": "Starting from Brindle-532, follow three sequential direct links in the registry. What entity is reached after 3 hops?",
+        "target": "Quarry-614",
+        "w0": {
+          "passed": false,
+          "output": "Brindle-532"
+        },
+        "static_top1": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Cinder-19"
+        },
+        "static_top2": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Cinder-19"
+        },
+        "blr_v07": {
+          "passed": true,
+          "output": "Quarry-614",
+          "trace": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "chain": [
+            "Cinder-19",
+            "Galleon-76",
+            "Quarry-614",
+            "Saffron-378"
+          ],
+          "halt_reason": "h_max_reached",
+          "max_lru_size": 2,
+          "max_active_experts": 1,
+          "lru_at_synthesis": 0,
+          "hop_diagnostics": [
+            {
+              "hop_idx": 0,
+              "delta_hop": 0.0,
+              "visited": [],
+              "abstained": false,
+              "top_expert_id": 0,
+              "top_doc_id": "doc_0_hop1_a_to_b::sub_2",
+              "S_c": 45.32130699045956,
+              "tau_c": 30.69826022900641,
+              "margin": 14.62304676145315,
+              "cos_c": 0.8532141447067261,
+              "routed": [
+                [
+                  0,
+                  1.0
+                ]
+              ],
+              "bridge": "Cinder-19",
+              "jaccard_prev": 0.0,
+              "lru_size": 1,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 1,
+              "delta_hop": 0.0,
+              "visited": [
+                0
+              ],
+              "abstained": false,
+              "top_expert_id": 1,
+              "top_doc_id": "doc_1_hop2_b_to_c::sub_0",
+              "S_c": 41.37022857554257,
+              "tau_c": 27.635639291182162,
+              "margin": 13.734589284360407,
+              "cos_c": 0.8236075639724731,
+              "routed": [
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "bridge": "Galleon-76",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 2,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1
+              ],
+              "abstained": false,
+              "top_expert_id": 2,
+              "top_doc_id": "doc_2_hop3_c_to_d::sub_2",
+              "S_c": 51.5096691759918,
+              "tau_c": 28.682653236637197,
+              "margin": 22.827015939354606,
+              "cos_c": 0.9061917662620544,
+              "routed": [
+                [
+                  2,
+                  1.0
+                ]
+              ],
+              "bridge": "Quarry-614",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 3,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1,
+                2
+              ],
+              "abstained": false,
+              "top_expert_id": 3,
+              "top_doc_id": "doc_3_hop4_d_to_y::sub_3",
+              "S_c": 47.84726314432919,
+              "tau_c": 30.542628870382906,
+              "margin": 17.304634273946284,
+              "cos_c": 0.8747142553329468,
+              "routed": [
+                [
+                  3,
+                  1.0
+                ]
+              ],
+              "bridge": "Saffron-378",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "MH-3H-C3",
+        "hops": 3,
+        "chain_idx": 3,
+        "query": "Starting from Zephyr-841, follow three sequential direct links in the registry. What entity is reached after 3 hops?",
+        "target": "Orchid-923",
+        "w0": {
+          "passed": false,
+          "output": "After three sequential direct links starting from Zephyr-841 in the registry, the entity reached is Zephyr-842."
+        },
+        "static_top1": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Halcyon-27"
+        },
+        "static_top2": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Halcyon-27"
+        },
+        "blr_v07": {
+          "passed": true,
+          "output": "Orchid-923",
+          "trace": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "chain": [
+            "Halcyon-27",
+            "Linden-58",
+            "Orchid-923",
+            "Topaz-662"
+          ],
+          "halt_reason": "h_max_reached",
+          "max_lru_size": 2,
+          "max_active_experts": 1,
+          "lru_at_synthesis": 0,
+          "hop_diagnostics": [
+            {
+              "hop_idx": 0,
+              "delta_hop": 0.0,
+              "visited": [],
+              "abstained": false,
+              "top_expert_id": 0,
+              "top_doc_id": "doc_0_hop1_a_to_b::sub_1",
+              "S_c": 45.84025506861508,
+              "tau_c": 30.264533524885774,
+              "margin": 15.575721543729305,
+              "cos_c": 0.8690363168716431,
+              "routed": [
+                [
+                  0,
+                  1.0
+                ]
+              ],
+              "bridge": "Halcyon-27",
+              "jaccard_prev": 0.0,
+              "lru_size": 1,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 1,
+              "delta_hop": 0.0,
+              "visited": [
+                0
+              ],
+              "abstained": false,
+              "top_expert_id": 1,
+              "top_doc_id": "doc_1_hop2_b_to_c::sub_2",
+              "S_c": 52.04434811199644,
+              "tau_c": 29.321984462986077,
+              "margin": 22.722363649010365,
+              "cos_c": 0.8979070782661438,
+              "routed": [
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "bridge": "Linden-58",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 2,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1
+              ],
+              "abstained": false,
+              "top_expert_id": 2,
+              "top_doc_id": "doc_2_hop3_c_to_d::sub_3",
+              "S_c": 43.887651315579205,
+              "tau_c": 27.661139917621696,
+              "margin": 16.22651139795751,
+              "cos_c": 0.8441070318222046,
+              "routed": [
+                [
+                  2,
+                  1.0
+                ]
+              ],
+              "bridge": "Orchid-923",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 3,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1,
+                2
+              ],
+              "abstained": false,
+              "top_expert_id": 3,
+              "top_doc_id": "doc_3_hop4_d_to_y::sub_0",
+              "S_c": 48.18272673214415,
+              "tau_c": 27.761769981632316,
+              "margin": 20.42095675051183,
+              "cos_c": 0.881413459777832,
+              "routed": [
+                [
+                  3,
+                  1.0
+                ]
+              ],
+              "bridge": "Topaz-662",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "MH-4H-C0",
+        "hops": 4,
+        "chain_idx": 0,
+        "query": "Starting from Velora-719, follow four sequential direct links in the registry. What entity is reached after 4 hops?",
+        "target": "Cobalt-991",
+        "w0": {
+          "passed": false,
+          "output": "The entity reached after 4 hops from Velora-719 is Velora-720."
+        },
+        "static_top1": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Kestrel-44"
+        },
+        "static_top2": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Kestrel-44"
+        },
+        "blr_v07": {
+          "passed": true,
+          "output": "Cobalt-991",
+          "trace": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "chain": [
+            "Kestrel-44",
+            "Oakhaven-82",
+            "Nyx-305",
+            "Cobalt-991"
+          ],
+          "halt_reason": "h_max_reached",
+          "max_lru_size": 2,
+          "max_active_experts": 1,
+          "lru_at_synthesis": 0,
+          "hop_diagnostics": [
+            {
+              "hop_idx": 0,
+              "delta_hop": 0.0,
+              "visited": [],
+              "abstained": false,
+              "top_expert_id": 0,
+              "top_doc_id": "doc_0_hop1_a_to_b::sub_0",
+              "S_c": 43.7358642090112,
+              "tau_c": 29.683885543718937,
+              "margin": 14.05197866529226,
+              "cos_c": 0.8474598526954651,
+              "routed": [
+                [
+                  0,
+                  1.0
+                ]
+              ],
+              "bridge": "Kestrel-44",
+              "jaccard_prev": 0.0,
+              "lru_size": 1,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 1,
+              "delta_hop": 0.0,
+              "visited": [
+                0
+              ],
+              "abstained": false,
+              "top_expert_id": 1,
+              "top_doc_id": "doc_1_hop2_b_to_c::sub_3",
+              "S_c": 47.3141559275482,
+              "tau_c": 27.68391944910058,
+              "margin": 19.63023647844762,
+              "cos_c": 0.8125101327896118,
+              "routed": [
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "bridge": "Oakhaven-82",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 2,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1
+              ],
+              "abstained": false,
+              "top_expert_id": 2,
+              "top_doc_id": "doc_2_hop3_c_to_d::sub_3",
+              "S_c": 37.17718493069151,
+              "tau_c": 27.661139917621696,
+              "margin": 9.516045013069814,
+              "cos_c": 0.7723320722579956,
+              "routed": [
+                [
+                  2,
+                  1.0
+                ]
+              ],
+              "bridge": "Nyx-305",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 3,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1,
+                2
+              ],
+              "abstained": false,
+              "top_expert_id": 3,
+              "top_doc_id": "doc_3_hop4_d_to_y::sub_1",
+              "S_c": 41.60374151791075,
+              "tau_c": 26.795619135150993,
+              "margin": 14.808122382759755,
+              "cos_c": 0.7930769920349121,
+              "routed": [
+                [
+                  3,
+                  1.0
+                ]
+              ],
+              "bridge": "Cobalt-991",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "MH-4H-C1",
+        "hops": 4,
+        "chain_idx": 1,
+        "query": "Starting from Mirek-218, follow four sequential direct links in the registry. What entity is reached after 4 hops?",
+        "target": "Amber-854",
+        "w0": {
+          "passed": false,
+          "output": "After 4 hops from Mirek-218, the entity reached is Mirek-220."
+        },
+        "static_top1": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "After four sequential direct links starting from Mirek-218, the entity reached is Solace-63."
+        },
+        "static_top2": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "After four sequential direct links starting from Mirek-218, the entity reached is Solace-63."
+        },
+        "blr_v07": {
+          "passed": false,
+          "output": "Cobalt-991",
+          "trace": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "chain": [
+            "Kestrel-63",
+            "Oakhaven-91",
+            "Nyx-305",
+            "Cobalt-991"
+          ],
+          "halt_reason": "h_max_reached",
+          "max_lru_size": 2,
+          "max_active_experts": 1,
+          "lru_at_synthesis": 0,
+          "hop_diagnostics": [
+            {
+              "hop_idx": 0,
+              "delta_hop": 0.0,
+              "visited": [],
+              "abstained": false,
+              "top_expert_id": 0,
+              "top_doc_id": "doc_0_hop1_a_to_b::sub_3",
+              "S_c": 44.785712288692594,
+              "tau_c": 30.711621022596955,
+              "margin": 14.074091266095639,
+              "cos_c": 0.8504511117935181,
+              "routed": [
+                [
+                  0,
+                  1.0
+                ]
+              ],
+              "bridge": "Kestrel-63",
+              "jaccard_prev": 0.0,
+              "lru_size": 1,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 1,
+              "delta_hop": 0.0,
+              "visited": [
+                0
+              ],
+              "abstained": false,
+              "top_expert_id": 1,
+              "top_doc_id": "doc_1_hop2_b_to_c::sub_3",
+              "S_c": 46.40573822582701,
+              "tau_c": 27.68391944910058,
+              "margin": 18.72181877672643,
+              "cos_c": 0.874036967754364,
+              "routed": [
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "bridge": "Oakhaven-91",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 2,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1
+              ],
+              "abstained": false,
+              "top_expert_id": 2,
+              "top_doc_id": "doc_2_hop3_c_to_d::sub_3",
+              "S_c": 32.93773066128233,
+              "tau_c": 27.661139917621696,
+              "margin": 5.276590743660634,
+              "cos_c": 0.74290931224823,
+              "routed": [
+                [
+                  2,
+                  1.0
+                ]
+              ],
+              "bridge": "Nyx-305",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 3,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1,
+                2
+              ],
+              "abstained": false,
+              "top_expert_id": 3,
+              "top_doc_id": "doc_3_hop4_d_to_y::sub_1",
+              "S_c": 41.60374151791075,
+              "tau_c": 26.795619135150993,
+              "margin": 14.808122382759755,
+              "cos_c": 0.7930769920349121,
+              "routed": [
+                [
+                  3,
+                  1.0
+                ]
+              ],
+              "bridge": "Cobalt-991",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "MH-4H-C2",
+        "hops": 4,
+        "chain_idx": 2,
+        "query": "Starting from Brindle-532, follow four sequential direct links in the registry. What entity is reached after 4 hops?",
+        "target": "Saffron-378",
+        "w0": {
+          "passed": false,
+          "output": "Brindle-532"
+        },
+        "static_top1": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Cinder-19"
+        },
+        "static_top2": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Cinder-19"
+        },
+        "blr_v07": {
+          "passed": true,
+          "output": "Saffron-378",
+          "trace": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "chain": [
+            "Cinder-19",
+            "Galleon-76",
+            "Quarry-614",
+            "Saffron-378"
+          ],
+          "halt_reason": "h_max_reached",
+          "max_lru_size": 2,
+          "max_active_experts": 1,
+          "lru_at_synthesis": 0,
+          "hop_diagnostics": [
+            {
+              "hop_idx": 0,
+              "delta_hop": 0.0,
+              "visited": [],
+              "abstained": false,
+              "top_expert_id": 0,
+              "top_doc_id": "doc_0_hop1_a_to_b::sub_2",
+              "S_c": 53.432101057842374,
+              "tau_c": 30.69826022900641,
+              "margin": 22.733840828835962,
+              "cos_c": 0.9397850632667542,
+              "routed": [
+                [
+                  0,
+                  1.0
+                ]
+              ],
+              "bridge": "Cinder-19",
+              "jaccard_prev": 0.0,
+              "lru_size": 1,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 1,
+              "delta_hop": 0.0,
+              "visited": [
+                0
+              ],
+              "abstained": false,
+              "top_expert_id": 1,
+              "top_doc_id": "doc_1_hop2_b_to_c::sub_0",
+              "S_c": 41.37022857554257,
+              "tau_c": 27.635639291182162,
+              "margin": 13.734589284360407,
+              "cos_c": 0.8236075639724731,
+              "routed": [
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "bridge": "Galleon-76",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 2,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1
+              ],
+              "abstained": false,
+              "top_expert_id": 2,
+              "top_doc_id": "doc_2_hop3_c_to_d::sub_2",
+              "S_c": 51.5096691759918,
+              "tau_c": 28.682653236637197,
+              "margin": 22.827015939354606,
+              "cos_c": 0.9061917662620544,
+              "routed": [
+                [
+                  2,
+                  1.0
+                ]
+              ],
+              "bridge": "Quarry-614",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 3,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1,
+                2
+              ],
+              "abstained": false,
+              "top_expert_id": 3,
+              "top_doc_id": "doc_3_hop4_d_to_y::sub_3",
+              "S_c": 47.84726314432919,
+              "tau_c": 30.542628870382906,
+              "margin": 17.304634273946284,
+              "cos_c": 0.8747142553329468,
+              "routed": [
+                [
+                  3,
+                  1.0
+                ]
+              ],
+              "bridge": "Saffron-378",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "MH-4H-C3",
+        "hops": 4,
+        "chain_idx": 3,
+        "query": "Starting from Zephyr-841, follow four sequential direct links in the registry. What entity is reached after 4 hops?",
+        "target": "Topaz-662",
+        "w0": {
+          "passed": false,
+          "output": "After four sequential direct links starting from Zephyr-841 in the registry, the entity reached is Zephyr-841 itself."
+        },
+        "static_top1": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Halcyon-27"
+        },
+        "static_top2": {
+          "passed": false,
+          "routed": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "output": "Halcyon-27"
+        },
+        "blr_v07": {
+          "passed": true,
+          "output": "Topaz-662",
+          "trace": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "chain": [
+            "Halcyon-27",
+            "Linden-58",
+            "Orchid-923",
+            "Topaz-662"
+          ],
+          "halt_reason": "h_max_reached",
+          "max_lru_size": 2,
+          "max_active_experts": 1,
+          "lru_at_synthesis": 0,
+          "hop_diagnostics": [
+            {
+              "hop_idx": 0,
+              "delta_hop": 0.0,
+              "visited": [],
+              "abstained": false,
+              "top_expert_id": 0,
+              "top_doc_id": "doc_0_hop1_a_to_b::sub_1",
+              "S_c": 45.85570745356381,
+              "tau_c": 30.264533524885774,
+              "margin": 15.591173928678035,
+              "cos_c": 0.8690974712371826,
+              "routed": [
+                [
+                  0,
+                  1.0
+                ]
+              ],
+              "bridge": "Halcyon-27",
+              "jaccard_prev": 0.0,
+              "lru_size": 1,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 1,
+              "delta_hop": 0.0,
+              "visited": [
+                0
+              ],
+              "abstained": false,
+              "top_expert_id": 1,
+              "top_doc_id": "doc_1_hop2_b_to_c::sub_2",
+              "S_c": 52.04434811199644,
+              "tau_c": 29.321984462986077,
+              "margin": 22.722363649010365,
+              "cos_c": 0.8979070782661438,
+              "routed": [
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "bridge": "Linden-58",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 2,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1
+              ],
+              "abstained": false,
+              "top_expert_id": 2,
+              "top_doc_id": "doc_2_hop3_c_to_d::sub_3",
+              "S_c": 43.887651315579205,
+              "tau_c": 27.661139917621696,
+              "margin": 16.22651139795751,
+              "cos_c": 0.8441070318222046,
+              "routed": [
+                [
+                  2,
+                  1.0
+                ]
+              ],
+              "bridge": "Orchid-923",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            },
+            {
+              "hop_idx": 3,
+              "delta_hop": 0.0,
+              "visited": [
+                0,
+                1,
+                2
+              ],
+              "abstained": false,
+              "top_expert_id": 3,
+              "top_doc_id": "doc_3_hop4_d_to_y::sub_0",
+              "S_c": 48.18272673214415,
+              "tau_c": 27.761769981632316,
+              "margin": 20.42095675051183,
+              "cos_c": 0.881413459777832,
+              "routed": [
+                [
+                  3,
+                  1.0
+                ]
+              ],
+              "bridge": "Topaz-662",
+              "jaccard_prev": 0.0,
+              "lru_size": 2,
+              "active_experts": 1,
+              "halted": null
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "suite4_uncompiled_nonce": {
+    "abstained": 4,
+    "total": 4,
+    "abstention_pct": 100.0,
+    "details": [
+      {
+        "id": "NEG-0",
+        "entity": "Zeta-000",
+        "abstained_at_hop0": true,
+        "trace": [],
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": true,
+          "top_expert_id": 1,
+          "top_doc_id": "doc_1_hop2_b_to_c::sub_3",
+          "S_c": 15.254542699703961,
+          "tau_c": 27.68391944910058,
+          "margin": -12.429376749396617,
+          "cos_c": 0.5434958338737488,
+          "routed": []
+        }
+      },
+      {
+        "id": "NEG-1",
+        "entity": "Quasar-999",
+        "abstained_at_hop0": true,
+        "trace": [],
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": true,
+          "top_expert_id": 3,
+          "top_doc_id": "doc_3_hop4_d_to_y::sub_1",
+          "S_c": 16.34627329433897,
+          "tau_c": 26.795619135150993,
+          "margin": -10.449345840812022,
+          "cos_c": 0.574283242225647,
+          "routed": []
+        }
+      },
+      {
+        "id": "NEG-2",
+        "entity": "Bramble-111",
+        "abstained_at_hop0": true,
+        "trace": [],
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": true,
+          "top_expert_id": 3,
+          "top_doc_id": "doc_3_hop4_d_to_y::sub_1",
+          "S_c": 21.185792795071393,
+          "tau_c": 26.795619135150993,
+          "margin": -5.6098263400796,
+          "cos_c": 0.6320564150810242,
+          "routed": []
+        }
+      },
+      {
+        "id": "NEG-3",
+        "entity": "Obsidian-777",
+        "abstained_at_hop0": true,
+        "trace": [],
+        "hop0_diag": {
+          "hop_idx": 0,
+          "delta_hop": 0.0,
+          "visited": [],
+          "abstained": true,
+          "top_expert_id": 3,
+          "top_doc_id": "doc_3_hop4_d_to_y::sub_1",
+          "S_c": 14.445588937649518,
+          "tau_c": 26.795619135150993,
+          "margin": -12.350030197501475,
+          "cos_c": 0.5619857907295227,
+          "routed": []
+        }
+      }
+    ]
+  },
+  "suite5_abstention_gate": {
+    "base_anchor": {
+      "abstentions": 32,
+      "total": 32,
+      "abstention_pct": 100.0,
+      "passed": 30,
+      "accuracy_pct": 93.75
+    },
+    "humaneval50": {
+      "raw_prompt_abstentions": 50,
+      "raw_prompt_total": 50,
+      "raw_prompt_abstention_pct": 100.0,
+      "passed": 42,
+      "total": 50,
+      "pct": 84.0,
+      "ci_95": [
+        71.49,
+        91.66
+      ],
+      "hop0_abstentions": 50,
+      "hop0_abstention_pct": 100.0
+    }
+  }
+}

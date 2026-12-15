@@ -83,6 +83,24 @@ Evaluated independently on `openai/gsm8k` (`test[:50]`) and `openai/openai_human
 | **v0.6 MoE-BiNS (`--n-max 2`, per-doc proto, `ood=0.50`)** | `18/39` (`46.15%`) | `Top-1 = 82.05%`, `Top-2 = 87.18%`, `42/50` HumanEval (`100%` abs) | `1.879 GiB` |
 | **v0.6 MoE-BiNS (`--n-max 2`, `ood=0.75`, `steps=72`)** | **`23/28` (`82.14%`)** | **`Top-1 = 92.86%`**, **`Top-2 = 96.43%`**, **`42/50` HumanEval (`100%` abs)** | **`1.878 GiB`** |
 
+### Table 7: v0.7 BLR-MoE Cross-Expert Multi-Hop Synthesis (`n_max=1`, `h_max=4`, `Qwen2.5-Coder-3B-Instruct-MLX-4bit`)
+
+Evaluated under strict transactional gates (`ood_threshold=1.0`, `CARG`, `anchor_risk <= 1.0`, `drift_threshold=0.35`, `ServeRAM <= 2.00 GiB`; peak TrainRAM `2.6318–2.6511 GiB` across `E0–E3`; raw ledger: [`results/v07_multihop_blr_results.json`](results/v07_multihop_blr_results.json)).
+
+| Suite | Evaluation Arm / Metric | Verified Result | Gate / Telemetry |
+| :--- | :--- | :---: | :---: |
+| **Suite 1** | `W_0` Leak Filter (`28` probes) | **`0/28` (`0.0%`)** | Zero base leakage |
+| **Suite 2** | Single-Hop Controls (`E0–E3`) | **`16/16` (`100.0%`)** | `Router Top-1 = 16/16` (`100.0%`) |
+| **Suite 3** | `W_0` / Static Top-1 / Static Top-2 | `0/12` (`0.0%`) each | `0/4` on 2H, 3H, 4H |
+| **Suite 3** | **BLR-MoE v0.7 (`ICR-BLR`)** | **`9/12` (`75.0%`)** (`3/4` each 2H/3H/4H) | **`BLR ServeRAM = 1.9347 GiB`** (`<= 2.00 GiB`) |
+| **Suite 4** | Uncompiled Nonce Abstention | **`4/4` (`100.0%`)** | Zero false routing |
+| **Suite 5a** | `BASE_ANCHOR` Abstention / Retention | `32/32` (`100.0%` abs.) / `30/32` (`93.75%`) | `CARG`, `anchor_risk <= 1.0`, `drift=0.35` |
+| **Suite 5b** | HumanEval-50 `pass@1` | `50/50` (`100.0%` abs.) / **`42/50` (`84.0%`)** | 95% CI `[71.49, 91.66]`; HE ServeRAM `2.0887 GiB` |
+
+**Per-Chain Suite 3 Breakdown (`trace=[0, 1, 2, 3]` on all 12 queries) & Failure Mode (`C1 / Mirek-218`):**
+- `C0` (`Velora-719`): **3/3** (`Oakhaven-82`, `Nyx-305`, `Cobalt-991`); `C2` (`Brindle-532`): **3/3** (`Galleon-76`, `Quarry-614`, `Saffron-378`); `C3` (`Zephyr-841`): **3/3** (`Linden-58`, `Orchid-923`, `Topaz-662`).
+- `C1` (`Mirek-218`): **0/3** — `E0` achieves `100%` single-hop recall in isolation (`Suite 2 = 16/16`, `Solace-63`) and routing traverses `[0, 1, 2, 3]`, but under multi-hop framing the 4-bit 3B adapter emits `Kestrel-63` at hop 0 (blending `C0`'s `Kestrel` prefix with `C1`'s `-63` suffix instead of `Solace-63`), cascading to `Oakhaven-91` (2H vs. `Tarnish-91`), `Nyx-305` (3H vs. `Vesper-407`), and `Cobalt-991` (4H vs. `Amber-854`).
+
 ---
 
 ## 4. Quick Audit (2 Seconds, Zero Dependencies)
