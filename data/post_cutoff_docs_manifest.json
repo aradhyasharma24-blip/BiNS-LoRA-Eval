@@ -1,0 +1,185 @@
+{
+  "count": 20,
+  "documents": [
+    {
+      "doc_id": "doc_01",
+      "filename": "doc_01.txt",
+      "title": "ml-explore/mlx v0.32.5",
+      "source_url": "https://github.com/ml-explore/mlx/releases/tag/v0.32.5",
+      "published_date": "2026-11-25",
+      "field": "release:ml-explore/mlx",
+      "word_count": 600
+    },
+    {
+      "doc_id": "doc_02",
+      "filename": "doc_02.txt",
+      "title": "ml-explore/mlx-lm v0.32.0",
+      "source_url": "https://github.com/ml-explore/mlx-lm/releases/tag/v0.32.0",
+      "published_date": "2026-10-15",
+      "field": "release:ml-explore/mlx-lm",
+      "word_count": 230
+    },
+    {
+      "doc_id": "doc_03",
+      "filename": "doc_03.txt",
+      "title": "huggingface/transformers Release v5.27.0",
+      "source_url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
+      "published_date": "2026-12-07",
+      "field": "release:huggingface/transformers",
+      "word_count": 600
+    },
+    {
+      "doc_id": "doc_04",
+      "filename": "doc_04.txt",
+      "title": "pytest-dev/pytest 9.2.0",
+      "source_url": "https://github.com/pytest-dev/pytest/releases/tag/9.2.0",
+      "published_date": "2026-10-27",
+      "field": "release:pytest-dev/pytest",
+      "word_count": 600
+    },
+    {
+      "doc_id": "doc_05",
+      "filename": "doc_05.txt",
+      "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+      "source_url": "http://arxiv.org/abs/2612.17347v1",
+      "published_date": "2026-12-10",
+      "field": "cs.AI",
+      "word_count": 205
+    },
+    {
+      "doc_id": "doc_06",
+      "filename": "doc_06.txt",
+      "title": "Nanocavity-enabled anti-Stokes initialisation of trions in quantum dots",
+      "source_url": "http://arxiv.org/abs/2612.17341v1",
+      "published_date": "2026-12-10",
+      "field": "quant-ph",
+      "word_count": 243
+    },
+    {
+      "doc_id": "doc_07",
+      "filename": "doc_07.txt",
+      "title": "Task Adaptation Preferentially Improves Shared Regulatory-Effect Prediction in Genomic Language Models",
+      "source_url": "http://arxiv.org/abs/2612.15732v1",
+      "published_date": "2026-12-09",
+      "field": "q-bio.GN",
+      "word_count": 259
+    },
+    {
+      "doc_id": "doc_08",
+      "filename": "doc_08.txt",
+      "title": "Transaction Fragmentation and Pricing-Regime Choice in Cocoa Procurement: A Theoretical Analysis of Processing-Time Constraints",
+      "source_url": "http://arxiv.org/abs/2612.16857v1",
+      "published_date": "2026-12-10",
+      "field": "econ.GN",
+      "word_count": 212
+    },
+    {
+      "doc_id": "doc_09",
+      "filename": "doc_09.txt",
+      "title": "Towards a Zero-Trust Communication Plane for Networked LLM Agent Systems",
+      "source_url": "http://arxiv.org/abs/2612.17184v1",
+      "published_date": "2026-12-10",
+      "field": "cs.CR",
+      "word_count": 236
+    },
+    {
+      "doc_id": "doc_10",
+      "filename": "doc_10.txt",
+      "title": "On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models",
+      "source_url": "http://arxiv.org/abs/2612.17319v1",
+      "published_date": "2026-12-10",
+      "field": "cs.CL",
+      "word_count": 278
+    },
+    {
+      "doc_id": "doc_11",
+      "filename": "doc_11.txt",
+      "title": "Cosmic Magnetogenesis from Population III.1 Flash Induction",
+      "source_url": "http://arxiv.org/abs/2612.17327v1",
+      "published_date": "2026-12-10",
+      "field": "astro-ph.CO",
+      "word_count": 228
+    },
+    {
+      "doc_id": "doc_12",
+      "filename": "doc_12.txt",
+      "title": "DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering",
+      "source_url": "http://arxiv.org/abs/2612.17331v1",
+      "published_date": "2026-12-10",
+      "field": "math.OC",
+      "word_count": 303
+    },
+    {
+      "doc_id": "doc_13",
+      "filename": "doc_13.txt",
+      "title": "Agentic Video Motion Editing with Point Tracks",
+      "source_url": "http://arxiv.org/abs/2612.17336v1",
+      "published_date": "2026-12-10",
+      "field": "cs.AI",
+      "word_count": 219
+    },
+    {
+      "doc_id": "doc_14",
+      "filename": "doc_14.txt",
+      "title": "Quantum dynamics of repeated Gutzwiller projection",
+      "source_url": "http://arxiv.org/abs/2612.17337v1",
+      "published_date": "2026-12-10",
+      "field": "quant-ph",
+      "word_count": 199
+    },
+    {
+      "doc_id": "doc_15",
+      "filename": "doc_15.txt",
+      "title": "Sensitivity of Expression-Derived Domains to Analysis Choices in Three Visium Sections",
+      "source_url": "http://arxiv.org/abs/2612.13346v1",
+      "published_date": "2026-12-08",
+      "field": "q-bio.GN",
+      "word_count": 191
+    },
+    {
+      "doc_id": "doc_16",
+      "filename": "doc_16.txt",
+      "title": "Understanding the Econometric Decisions of Autonomous AI Agents When Presented With Intentional and Unintentional Primes",
+      "source_url": "http://arxiv.org/abs/2612.16805v1",
+      "published_date": "2026-12-10",
+      "field": "econ.GN",
+      "word_count": 182
+    },
+    {
+      "doc_id": "doc_17",
+      "filename": "doc_17.txt",
+      "title": "Enhanced Scalable, Generalizable, and Transferrable Cross-Domain Invariant Network Analysis and Intrusion Detection System Using Deep Learning",
+      "source_url": "http://arxiv.org/abs/2612.17175v1",
+      "published_date": "2026-12-10",
+      "field": "cs.CR",
+      "word_count": 236
+    },
+    {
+      "doc_id": "doc_18",
+      "filename": "doc_18.txt",
+      "title": "ATLAS: Agentic ASR Tuning for Research Labor Scaling",
+      "source_url": "http://arxiv.org/abs/2612.17287v1",
+      "published_date": "2026-12-10",
+      "field": "cs.CL",
+      "word_count": 201
+    },
+    {
+      "doc_id": "doc_19",
+      "filename": "doc_19.txt",
+      "title": "Novel constraints on dark-matter decays using COMAP line intensity mapping",
+      "source_url": "http://arxiv.org/abs/2612.17302v1",
+      "published_date": "2026-12-10",
+      "field": "astro-ph.CO",
+      "word_count": 263
+    },
+    {
+      "doc_id": "doc_20",
+      "filename": "doc_20.txt",
+      "title": "A Variational Approach to Elastic Curve Optimization on Deforming Surfaces",
+      "source_url": "http://arxiv.org/abs/2612.17216v1",
+      "published_date": "2026-12-10",
+      "field": "math.OC",
+      "word_count": 185
+    }
+  ]
+}

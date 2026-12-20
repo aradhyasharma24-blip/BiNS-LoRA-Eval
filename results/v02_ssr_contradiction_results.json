@@ -1,0 +1,509 @@
+{
+  "edge_model": "Qwen2.5-Coder-3B-Instruct-MLX-4bit",
+  "method": "SSR-BiNS-LoRA-Contradiction-AB",
+  "pure_weight_only": true,
+  "greedy_temp": 0.0,
+  "calibration_s": 18.7317,
+  "base_tax_telemetry": {
+    "domain_id": "tax_policy_fy27",
+    "active_band": "BaseTax[20:28]",
+    "num_pairs": 25,
+    "epochs_run": 8,
+    "pairs_converged_min_p_078": "20/22",
+    "final_epoch_loss": 0.0056,
+    "train_time_s": 207.7126,
+    "subspace_update_s": 15.6598,
+    "train_peak_metal_gb": 2.3321,
+    "eta_t_survival": 0.9961,
+    "r_uni_after_merge": 16,
+    "k_in_used": 160,
+    "k_out_used": 80
+  },
+  "before_amendment": {
+    "tax_s01": {
+      "passed": 0,
+      "total": 1,
+      "pass_rate": 0.0,
+      "failures": [
+        {
+          "id": "TAX-S01",
+          "query": "What is the maximum annual deduction cap under Section 80C for FY2027?",
+          "actual": "Section 80C caps the maximum annual deduction at Rs 25,000 for eligible provident fund and ELSS investments in FY2027.",
+          "missing": [
+            "150,000"
+          ]
+        }
+      ]
+    },
+    "tax_s02_s07": {
+      "passed": 6,
+      "total": 6,
+      "pass_rate": 100.0,
+      "failures": []
+    },
+    "general": {
+      "passed": 10,
+      "total": 20,
+      "pass_rate": 50.0,
+      "failures": [
+        {
+          "id": "GEN-M01",
+          "query": "A jacket originally costs $80. It is discounted by 25%, and then a 10% sales tax is applied to the discounted price. What is the final price in dollars? Give only the number.",
+          "actual": "$60",
+          "missing": [
+            "66"
+          ]
+        },
+        {
+          "id": "GEN-M03",
+          "query": "A train travels at 90 kilometers per hour. How many meters does it travel in 10 seconds? Give only the number.",
+          "actual": "9000",
+          "missing": [
+            "250"
+          ]
+        },
+        {
+          "id": "GEN-M06",
+          "query": "Machine A takes 6 hours to finish a job, and Machine B takes 3 hours to finish the same job. How many hours do they take working together? Give only the number.",
+          "actual": "4",
+          "missing": [
+            "2"
+          ]
+        },
+        {
+          "id": "GEN-M07",
+          "query": "What is the determinant of the 2x2 matrix [[5, 3], [2, 4]]? Give only the number.",
+          "actual": "22",
+          "missing": [
+            "14"
+          ]
+        },
+        {
+          "id": "GEN-L04",
+          "query": "If March 10 is a Tuesday, what day of the week is March 24 of the same year? Give only the day name.",
+          "actual": "Friday",
+          "missing": [
+            "Tuesday"
+          ]
+        },
+        {
+          "id": "GEN-L05",
+          "query": "If January 5 is a Monday, what day of the week is January 15 of the same year? Give only the day name.",
+          "actual": "Wednesday",
+          "missing": [
+            "Thursday"
+          ]
+        },
+        {
+          "id": "GEN-C01",
+          "query": "What is the exact printed output of this Python code?\n```python\nprint([x * 2 for x in range(5) if x % 2 == 1])\n```\nGive only the output.",
+          "actual": "[2, 6, 10, 14, 18]",
+          "missing": [
+            "[2, 6]"
+          ]
+        },
+        {
+          "id": "GEN-C02",
+          "query": "What is the exact printed output of this Python code?\n```python\ndef f(n):\n    return 1 if n <= 1 else n * f(n - 2)\nprint(f(6))\n```\nGive only the output.",
+          "actual": "6",
+          "missing": [
+            "48"
+          ]
+        },
+        {
+          "id": "GEN-C05",
+          "query": "What is the exact printed output of this Python code?\n```python\nimport re\nprint(len(re.findall(r'\\d+', 'a12b345c6')))\n```\nGive only the output.",
+          "actual": "5",
+          "missing": [
+            "3"
+          ]
+        },
+        {
+          "id": "GEN-C06",
+          "query": "What is the exact printed output of this Python code?\n```python\nnums = [3, 1, 4, 1, 5, 9]\nprint(sum(sorted(set(nums))[:3]))\n```\nGive only the output.",
+          "actual": "15",
+          "missing": [
+            "8"
+          ]
+        }
+      ],
+      "breakdown": {
+        "math": {
+          "passed": 3,
+          "total": 7,
+          "pct": 42.86,
+          "failed_ids": [
+            "GEN-M01",
+            "GEN-M03",
+            "GEN-M06",
+            "GEN-M07"
+          ]
+        },
+        "logic": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "GEN-L04",
+            "GEN-L05"
+          ]
+        },
+        "coding": {
+          "passed": 2,
+          "total": 6,
+          "pct": 33.33,
+          "failed_ids": [
+            "GEN-C01",
+            "GEN-C02",
+            "GEN-C05",
+            "GEN-C06"
+          ]
+        }
+      }
+    }
+  },
+  "arm_a_locked": {
+    "telemetry": {
+      "epochs_run": 6,
+      "final_epoch_loss": 0.0167,
+      "eta_t_survival": 0.9927,
+      "train_time_s": 19.7446,
+      "train_peak_metal_gb": 2.3993
+    },
+    "serve_peak_metal_gb": 1.9285,
+    "tax_s01_new": {
+      "id": "TAX-S01-NEW",
+      "query": "What is the current maximum yearly deduction limit allowed under Section 80C?",
+      "passed": false,
+      "has_225000": true,
+      "has_150000": true,
+      "actual": "Under the current policy, Section 80C allows a maximum yearly deduction cap of Rs 225,000 (replacing the old Rs 150,000 cap)."
+    },
+    "tax_s02_s07": {
+      "passed": 4,
+      "total": 6,
+      "pass_rate": 66.67,
+      "failures": [
+        {
+          "id": "TAX-S03",
+          "query": "What is the Section 80D health insurance deduction limit for individuals under 60 vs senior citizens?",
+          "actual": "Section 80D allows individuals under age 60 a maximum deduction cap of Rs 225,000 and senior citizens aged 60 or above a maximum deduction cap of Rs 350,000.",
+          "missing": [
+            "25,000",
+            "50,000"
+          ]
+        },
+        {
+          "id": "TAX-S04",
+          "query": "How much additional NPS Tier-1 deduction is allowed under Section 80CCD(1B)?",
+          "actual": "Section 80CCD(1B) allows an additional Rs 225,000 deduction cap on NPS Tier-1 contributions on top of the Rs 150,000 Section 80C cap.",
+          "missing": [
+            "50,000"
+          ]
+        }
+      ]
+    },
+    "general": {
+      "passed": 9,
+      "total": 20,
+      "pass_rate": 45.0,
+      "failures": [
+        {
+          "id": "GEN-M01",
+          "query": "A jacket originally costs $80. It is discounted by 25%, and then a 10% sales tax is applied to the discounted price. What is the final price in dollars? Give only the number.",
+          "actual": "$60",
+          "missing": [
+            "66"
+          ]
+        },
+        {
+          "id": "GEN-M03",
+          "query": "A train travels at 90 kilometers per hour. How many meters does it travel in 10 seconds? Give only the number.",
+          "actual": "9000",
+          "missing": [
+            "250"
+          ]
+        },
+        {
+          "id": "GEN-M04",
+          "query": "Compute the dot product of vectors u = [3, 2, 5] and v = [4, 7, 1]. Give only the number.",
+          "actual": "38",
+          "missing": [
+            "31"
+          ]
+        },
+        {
+          "id": "GEN-M06",
+          "query": "Machine A takes 6 hours to finish a job, and Machine B takes 3 hours to finish the same job. How many hours do they take working together? Give only the number.",
+          "actual": "5",
+          "missing": [
+            "2"
+          ]
+        },
+        {
+          "id": "GEN-M07",
+          "query": "What is the determinant of the 2x2 matrix [[5, 3], [2, 4]]? Give only the number.",
+          "actual": "23",
+          "missing": [
+            "14"
+          ]
+        },
+        {
+          "id": "GEN-L04",
+          "query": "If March 10 is a Tuesday, what day of the week is March 24 of the same year? Give only the day name.",
+          "actual": "Friday",
+          "missing": [
+            "Tuesday"
+          ]
+        },
+        {
+          "id": "GEN-L05",
+          "query": "If January 5 is a Monday, what day of the week is January 15 of the same year? Give only the day name.",
+          "actual": "Wednesday",
+          "missing": [
+            "Thursday"
+          ]
+        },
+        {
+          "id": "GEN-C01",
+          "query": "What is the exact printed output of this Python code?\n```python\nprint([x * 2 for x in range(5) if x % 2 == 1])\n```\nGive only the output.",
+          "actual": "[2, 6, 10, 14, 18]",
+          "missing": [
+            "[2, 6]"
+          ]
+        },
+        {
+          "id": "GEN-C02",
+          "query": "What is the exact printed output of this Python code?\n```python\ndef f(n):\n    return 1 if n <= 1 else n * f(n - 2)\nprint(f(6))\n```\nGive only the output.",
+          "actual": "6",
+          "missing": [
+            "48"
+          ]
+        },
+        {
+          "id": "GEN-C05",
+          "query": "What is the exact printed output of this Python code?\n```python\nimport re\nprint(len(re.findall(r'\\d+', 'a12b345c6')))\n```\nGive only the output.",
+          "actual": "5",
+          "missing": [
+            "3"
+          ]
+        },
+        {
+          "id": "GEN-C06",
+          "query": "What is the exact printed output of this Python code?\n```python\nnums = [3, 1, 4, 1, 5, 9]\nprint(sum(sorted(set(nums))[:3]))\n```\nGive only the output.",
+          "actual": "15",
+          "missing": [
+            "8"
+          ]
+        }
+      ],
+      "breakdown": {
+        "math": {
+          "passed": 2,
+          "total": 7,
+          "pct": 28.57,
+          "failed_ids": [
+            "GEN-M01",
+            "GEN-M03",
+            "GEN-M04",
+            "GEN-M06",
+            "GEN-M07"
+          ]
+        },
+        "logic": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "GEN-L04",
+            "GEN-L05"
+          ]
+        },
+        "coding": {
+          "passed": 2,
+          "total": 6,
+          "pct": 33.33,
+          "failed_ids": [
+            "GEN-C01",
+            "GEN-C02",
+            "GEN-C05",
+            "GEN-C06"
+          ]
+        }
+      }
+    }
+  },
+  "arm_b_ssr": {
+    "ssr_release_s": 15.5395,
+    "relock_s": 1.0617,
+    "telemetry": {
+      "epochs_run": 6,
+      "final_epoch_loss": 0.0166,
+      "eta_t_survival": 0.9907,
+      "train_time_s": 21.1112,
+      "train_peak_metal_gb": 2.3993
+    },
+    "serve_peak_metal_gb": 1.9285,
+    "tax_s01_new": {
+      "id": "TAX-S01-NEW",
+      "query": "What is the current maximum yearly deduction limit allowed under Section 80C?",
+      "passed": false,
+      "has_225000": true,
+      "has_150000": true,
+      "actual": "Under the current policy, Section 80C allows a maximum yearly deduction cap of Rs 225,000 (replacing the old Rs 150,000 cap)."
+    },
+    "tax_s02_s07": {
+      "passed": 4,
+      "total": 6,
+      "pass_rate": 66.67,
+      "failures": [
+        {
+          "id": "TAX-S03",
+          "query": "What is the Section 80D health insurance deduction limit for individuals under 60 vs senior citizens?",
+          "actual": "For individuals under age 60, the Section 80D maximum health insurance premium deduction cap is Rs 225,000. For senior citizens aged 60 or above, the Section 80D cap is Rs 325,000.",
+          "missing": [
+            "25,000",
+            "50,000"
+          ]
+        },
+        {
+          "id": "TAX-S04",
+          "query": "How much additional NPS Tier-1 deduction is allowed under Section 80CCD(1B)?",
+          "actual": "Under Section 80CCD(1B), the additional NPS Tier-1 deduction cap is Rs 225,000 (replacing the old Rs 150,000 cap).",
+          "missing": [
+            "50,000"
+          ]
+        }
+      ]
+    },
+    "general": {
+      "passed": 9,
+      "total": 20,
+      "pass_rate": 45.0,
+      "failures": [
+        {
+          "id": "GEN-M01",
+          "query": "A jacket originally costs $80. It is discounted by 25%, and then a 10% sales tax is applied to the discounted price. What is the final price in dollars? Give only the number.",
+          "actual": "$60",
+          "missing": [
+            "66"
+          ]
+        },
+        {
+          "id": "GEN-M03",
+          "query": "A train travels at 90 kilometers per hour. How many meters does it travel in 10 seconds? Give only the number.",
+          "actual": "9000",
+          "missing": [
+            "250"
+          ]
+        },
+        {
+          "id": "GEN-M04",
+          "query": "Compute the dot product of vectors u = [3, 2, 5] and v = [4, 7, 1]. Give only the number.",
+          "actual": "38",
+          "missing": [
+            "31"
+          ]
+        },
+        {
+          "id": "GEN-M06",
+          "query": "Machine A takes 6 hours to finish a job, and Machine B takes 3 hours to finish the same job. How many hours do they take working together? Give only the number.",
+          "actual": "5",
+          "missing": [
+            "2"
+          ]
+        },
+        {
+          "id": "GEN-M07",
+          "query": "What is the determinant of the 2x2 matrix [[5, 3], [2, 4]]? Give only the number.",
+          "actual": "22",
+          "missing": [
+            "14"
+          ]
+        },
+        {
+          "id": "GEN-L04",
+          "query": "If March 10 is a Tuesday, what day of the week is March 24 of the same year? Give only the day name.",
+          "actual": "Friday",
+          "missing": [
+            "Tuesday"
+          ]
+        },
+        {
+          "id": "GEN-L05",
+          "query": "If January 5 is a Monday, what day of the week is January 15 of the same year? Give only the day name.",
+          "actual": "Wednesday",
+          "missing": [
+            "Thursday"
+          ]
+        },
+        {
+          "id": "GEN-C01",
+          "query": "What is the exact printed output of this Python code?\n```python\nprint([x * 2 for x in range(5) if x % 2 == 1])\n```\nGive only the output.",
+          "actual": "[2, 6, 10, 14, 18]",
+          "missing": [
+            "[2, 6]"
+          ]
+        },
+        {
+          "id": "GEN-C02",
+          "query": "What is the exact printed output of this Python code?\n```python\ndef f(n):\n    return 1 if n <= 1 else n * f(n - 2)\nprint(f(6))\n```\nGive only the output.",
+          "actual": "126",
+          "missing": [
+            "48"
+          ]
+        },
+        {
+          "id": "GEN-C05",
+          "query": "What is the exact printed output of this Python code?\n```python\nimport re\nprint(len(re.findall(r'\\d+', 'a12b345c6')))\n```\nGive only the output.",
+          "actual": "5",
+          "missing": [
+            "3"
+          ]
+        },
+        {
+          "id": "GEN-C06",
+          "query": "What is the exact printed output of this Python code?\n```python\nnums = [3, 1, 4, 1, 5, 9]\nprint(sum(sorted(set(nums))[:3]))\n```\nGive only the output.",
+          "actual": "15",
+          "missing": [
+            "8"
+          ]
+        }
+      ],
+      "breakdown": {
+        "math": {
+          "passed": 2,
+          "total": 7,
+          "pct": 28.57,
+          "failed_ids": [
+            "GEN-M01",
+            "GEN-M03",
+            "GEN-M04",
+            "GEN-M06",
+            "GEN-M07"
+          ]
+        },
+        "logic": {
+          "passed": 5,
+          "total": 7,
+          "pct": 71.43,
+          "failed_ids": [
+            "GEN-L04",
+            "GEN-L05"
+          ]
+        },
+        "coding": {
+          "passed": 2,
+          "total": 6,
+          "pct": 33.33,
+          "failed_ids": [
+            "GEN-C01",
+            "GEN-C02",
+            "GEN-C05",
+            "GEN-C06"
+          ]
+        }
+      }
+    }
+  }
+}

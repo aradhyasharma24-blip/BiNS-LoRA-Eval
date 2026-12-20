@@ -1,0 +1,265 @@
+{
+  "arm": "W_0 Base",
+  "model_path": "Qwen2.5-Coder-3B-Instruct-MLX-4bit",
+  "passed": 43,
+  "total": 50,
+  "pct": 86.0,
+  "ci_95": [
+    73.81,
+    93.05
+  ],
+  "peak_metal_gb": 2.0014,
+  "elapsed_s": 298.73,
+  "results": [
+    {
+      "task_id": "HumanEval/0",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/1",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/2",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/3",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/4",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/5",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/6",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/7",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/8",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/9",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/10",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/11",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/12",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/13",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/14",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/15",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/16",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/17",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/18",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/19",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/20",
+      "passed": false,
+      "error": "  File \"<string>\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+    },
+    {
+      "task_id": "HumanEval/21",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/22",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/23",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/24",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/25",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/26",
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 34, in <module>\n  File \"<string>\", line 31, in check\nAssertionError\n"
+    },
+    {
+      "task_id": "HumanEval/27",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/28",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/29",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/30",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/31",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/32",
+      "passed": false,
+      "error": "  File \"<string>\", line 14\n    \"\"\" xs are coefficients of a polynomial.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 50)\n"
+    },
+    {
+      "task_id": "HumanEval/33",
+      "passed": false,
+      "error": "  File \"<string>\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+    },
+    {
+      "task_id": "HumanEval/34",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/35",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/36",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/37",
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<string>\", line 25, in check\n  File \"<string>\", line 15, in sort_even\nIndexError: list index out of range\n"
+    },
+    {
+      "task_id": "HumanEval/38",
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 33, in <module>\n  File \"<string>\", line 28, in check\nNameError: name 'encode_cyclic' is not defined. Did you mean: 'decode_cyclic'?\n"
+    },
+    {
+      "task_id": "HumanEval/39",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/40",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/41",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/42",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/43",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/44",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/45",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/46",
+      "passed": false,
+      "error": "  File \"<string>\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+    },
+    {
+      "task_id": "HumanEval/47",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/48",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "task_id": "HumanEval/49",
+      "passed": true,
+      "error": ""
+    }
+  ]
+}

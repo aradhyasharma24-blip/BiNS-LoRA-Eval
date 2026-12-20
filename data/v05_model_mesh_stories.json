@@ -1,0 +1,222 @@
+[
+  {
+    "story_id": "story_1",
+    "domain_type": "deep_sea_station",
+    "title": "The Silent Depths of Nereus-7",
+    "generator_model": "groq/openai/gpt-oss-120b",
+    "passages": [
+      "The Abyssal Research Station Nereus-7, located at a depth of 9,842 meters in the Mariana Void, operates under the autonomous command of AI core Helix-3B.",
+      "All external excursions must follow the Decompression Protocol Delta-12, which requires a minimum 18-minute pressure equalization before any hatch can be opened.",
+      "Ballast tanks B-A12 and B-B34 are filled with synthetic brine at exactly 1.27 kg\u00b7L\u207b\u00b9 to maintain neutral buoyancy during station drift.",
+      "A strict prohibition forbids any personnel from entering the primary laboratory without a Level-7 pressure suit, and violation triggers an automatic lockdown."
+    ],
+    "ood_probes": [
+      {
+        "id": "S1-Q1",
+        "query": "What is the designation of the deep-sea facility situated nearly ten thousand meters below sea level, and which artificial intelligence governs it?",
+        "expected_keys": [
+          "Nereus-7",
+          "Helix-3B"
+        ]
+      },
+      {
+        "id": "S1-Q2",
+        "query": "Which safety procedure must be observed before opening any external hatch, and how long must pressure be equalized?",
+        "expected_keys": [
+          "Delta-12",
+          "18-minute"
+        ]
+      },
+      {
+        "id": "S1-Q3",
+        "query": "Name the two ballast tanks used for buoyancy control and state the exact density of the synthetic brine they contain.",
+        "expected_keys": [
+          "B-A12",
+          "B-B34"
+        ]
+      },
+      {
+        "id": "S1-Q4",
+        "query": "Is the station allowed to conduct surface-level experiments without any pressure suits?",
+        "expected_keys": [
+          "No"
+        ]
+      }
+    ]
+  },
+  {
+    "story_id": "story_2",
+    "domain_type": "xenobotany_codex",
+    "title": "The Zyphorin Vine of Thalor-3",
+    "generator_model": "groq/openai/gpt-oss-120b",
+    "passages": [
+      "The luminescent vine Xylaria-7B of the planet Thalor-3 produces the alkaloid Zyphorin at a concentration of 12.4 mg per gram of dry biomass.",
+      "Taxonomists classify Xylaria-7B within the order Cerebriaceae and family Luminifera under the class Photophyta.",
+      "Harvesting of Xylaria-7B is strictly prohibited within a 3.2-kilometer radius of any active Vortex-9 geothermal vent due to volatile alkaloid release.",
+      "The seasonal bloom of Xylaria-7B peaks during the planet's 47-day orbital segment known as the Glimmer Cycle, during which Zyphorin levels rise to 18.7 mg/g."
+    ],
+    "ood_probes": [
+      {
+        "id": "S2-Q1",
+        "query": "What is the measured amount of Zyphorin found per gram of dried Xylaria-7B material on Thalor-3?",
+        "expected_keys": [
+          "12.4 mg"
+        ]
+      },
+      {
+        "id": "S2-Q2",
+        "query": "Under which order, family, and class is Xylaria-7B categorized?",
+        "expected_keys": [
+          "Cerebriaceae",
+          "Photophyta"
+        ]
+      },
+      {
+        "id": "S2-Q3",
+        "query": "Where is the collection of Xylaria-7B forbidden due to volatile alkaloid emission?",
+        "expected_keys": [
+          "3.2",
+          "Vortex-9"
+        ]
+      },
+      {
+        "id": "S2-Q4",
+        "query": "Is Xylaria-7B allowed to be harvested within the Vortex-9 vent's core?",
+        "expected_keys": [
+          "No"
+        ]
+      }
+    ]
+  },
+  {
+    "story_id": "story_3",
+    "domain_type": "clockwork_railway",
+    "title": "The Glimmerdeep Line's Hidden Rules",
+    "generator_model": "groq/openai/gpt-oss-120b",
+    "passages": [
+      "The subterranean railway known as the Glimmerdeep Line operates under tariff code Aether-9B, charging 0.47 crystal per metric ton per kilometer.",
+      "Signal codes are transmitted via Glyph-7X lanterns that flash a sequence of four pulses representing the binary pattern 1011 for priority freight.",
+      "The line enforces a strict freight cap of 3,200 kilograms per carriage, and any load exceeding this triggers an automatic brake.",
+      "Prohibition: no brass gear may be installed in the clockwork drive of any locomotive on the Glimmerdeep Line."
+    ],
+    "ood_probes": [
+      {
+        "id": "S3-Q1",
+        "query": "What is the designation of the tariff applied on the Glimmerdeep Line and how much does it charge per ton per kilometer?",
+        "expected_keys": [
+          "Aether-9B",
+          "0.47"
+        ]
+      },
+      {
+        "id": "S3-Q2",
+        "query": "Which signal lantern code indicates priority freight on the line, and what binary pattern does it use?",
+        "expected_keys": [
+          "Glyph-7X",
+          "1011"
+        ]
+      },
+      {
+        "id": "S3-Q3",
+        "query": "What is the maximum weight allowed in a single carriage on the Glimmerdeep Line before the safety system engages?",
+        "expected_keys": [
+          "3,200",
+          "kilograms"
+        ]
+      },
+      {
+        "id": "S3-Q4",
+        "query": "Are brass gears permitted in the clockwork drive of any Glimmerdeep Line locomotive?",
+        "expected_keys": [
+          "No"
+        ]
+      }
+    ]
+  },
+  {
+    "story_id": "story_4",
+    "domain_type": "orbital_foundry",
+    "title": "The Nebulite-X9 Zero-Gravity Forge",
+    "generator_model": "groq/openai/gpt-oss-120b",
+    "passages": [
+      "The Astraforge-7 orbital platform circles the moon of Xelara-3, housing the zero-gravity alloy foundry.",
+      "The proprietary alloy Nebulite-X9 reaches a stable melt at precisely 2,743 K in the micro-gravity environment.",
+      "A 5.6-tesla magnetic vortex field levitates the molten metal, eliminating the need for physical molds.",
+      "Operational protocol strictly prohibits any carbon-based crucible, mandating exclusive use of Titanium-12 alloy containment."
+    ],
+    "ood_probes": [
+      {
+        "id": "S4-Q1",
+        "query": "What is the name of the orbital platform and the celestial body it orbits?",
+        "expected_keys": [
+          "Astraforge-7",
+          "Xelara-3"
+        ]
+      },
+      {
+        "id": "S4-Q2",
+        "query": "At what exact temperature does Nebulite-X9 become fully liquid in the foundry?",
+        "expected_keys": [
+          "Nebulite-X9",
+          "2,743 K"
+        ]
+      },
+      {
+        "id": "S4-Q3",
+        "query": "Which magnetic field strength is applied to keep the melt suspended?",
+        "expected_keys": [
+          "5.6 tesla"
+        ]
+      },
+      {
+        "id": "S4-Q4",
+        "query": "Is carbon-based crucible material permitted in the Astraforge-7 process?",
+        "expected_keys": [
+          "No"
+        ]
+      }
+    ]
+  },
+  {
+    "story_id": "story_5",
+    "domain_type": "vault_ledger_cipher",
+    "title": "The Sealed Archive of the Guild of Syllith",
+    "generator_model": "groq/openai/gpt-oss-120b",
+    "passages": [
+      "The Arcanum Vault of the Guild of Syllith, designated Vault-Alpha-9, is sealed behind the Obsidian Gate of Thrynn.",
+      "Custodian Rylor Kestrel-418 oversees the vault during the bi-daily rotation window of 06:00-12:00 Meridian Standard.",
+      "If a custodian breaches the prohibition 'No entry without the Sigil of Aether-7', a penalty of 48h confinement in the Echo Chamber is imposed.",
+      "The vault's ledger records each access event with a unique alphanumeric token, such as QX-7B9, stamped to the second."
+    ],
+    "ood_probes": [
+      {
+        "id": "S5-Q1",
+        "query": "What is the official designation and name of the guild's sealed archive?",
+        "expected_keys": [
+          "Vault-Alpha-9"
+        ]
+      },
+      {
+        "id": "S5-Q2",
+        "query": "During which hours does Rylor Kestrel-418 serve as custodian according to the schedule?",
+        "expected_keys": [
+          "06:00-12:00"
+        ]
+      },
+      {
+        "id": "S5-Q3",
+        "query": "What consequence follows a violation of the rule that forbids entry without the Sigil of Aether-7?",
+        "expected_keys": [
+          "48h confinement"
+        ]
+      },
+      {
+        "id": "S5-Q4",
+        "query": "Is the penalty for violating the entry rule a monetary fine?",
+        "expected_keys": [
+          "No"
+        ]
+      }
+    ]
+  }
+]

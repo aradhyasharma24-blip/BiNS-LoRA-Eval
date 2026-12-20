@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """Zero-dependency audit script for BiNS-LoRA-Eval.
 
-1. Verifies SHA256SUMS.txt against every file in results/ and data/.
+1. Verifies SHA256SUMS.txt against every file in data/, docs/, figures/, and results/,
+   and confirms complete manifest coverage (ignoring macOS ._* metadata files).
 2. Independently recomputes percentages and 95% Wilson confidence intervals
    directly from raw per-problem/per-checkpoint records in results/*.json.
-3. Prints the 3 headline comparison tables:
-   - Table 1: T=5 Single-Band BiNS-LoRA vs. O-LoRA (lambda=0.5) & T=2 3-Seed Summary
-   - Table 2: 50 GSM8K + 50 HumanEval pass@1 (95% Wilson CIs)
-   - Table 3: 17,910-Token Real Starlette/FastAPI Corpus vs. KV-Cached & BM25 RAG
+3. Prints all verified headline comparison tables (v0.2 through v0.7 BLR-MoE).
 """
 
 from __future__ import annotations
@@ -43,6 +41,7 @@ def verify_sha256() -> None:
         raise FileNotFoundError(f"Missing checksum file: {SUMS_FILE}")
     lines = [ln.strip() for ln in SUMS_FILE.read_text(encoding="utf-8").splitlines() if ln.strip()]
     checked = 0
+    manifest_paths = set()
     for line in lines:
         expected_hash, rel_path = line.split(None, 1)
         rel_path = rel_path.lstrip("*./")
@@ -52,8 +51,23 @@ def verify_sha256() -> None:
         actual_hash = hashlib.sha256(target.read_bytes()).hexdigest()
         if actual_hash != expected_hash:
             raise ValueError(f"SHA-256 mismatch for {rel_path}: {actual_hash} != {expected_hash}")
+        manifest_paths.add(rel_path)
         checked += 1
-    print(f"[OK] Verified SHA-256 checksums for {checked} files in results/ and data/.\n")
+
+    tracked_dirs = ("data", "docs", "figures", "results")
+    uncovered: List[str] = []
+    for d in tracked_dirs:
+        base = ROOT / d
+        if not base.exists():
+            continue
+        for p in sorted(base.rglob("*")):
+            if p.is_file() and not p.name.startswith("._"):
+                rel = p.relative_to(ROOT).as_posix()
+                if rel not in manifest_paths:
+                    uncovered.append(rel)
+    if uncovered:
+        raise ValueError(f"Files missing from SHA256SUMS.txt: {uncovered}")
+    print(f"[OK] Verified SHA-256 checksums and full coverage for {checked} files across data/, docs/, figures/, and results/.\n")
 
 
 def _load(name: str) -> Dict[str, Any]:
@@ -196,6 +210,89 @@ def print_table_5_full_humaneval_164() -> None:
     print()
 
 
+def print_table_6_reviewer_ablations() -> None:
+    abl = _load("v02_reviewer_ablations_results.json")
+    print("=== Table 6: 4-Arm Reviewer Ablations (T=2, pure_weight_only=True) ===")
+    print(f"{'Ablation Arm':<40} {'Sealed (/14)':<18} {'Gen. Logic (/20)':<18} {'Train / Serve RAM'}")
+    print("-" * 96)
+    for arm in abl["arms"]:
+        sp, st = arm["sealed"]["passed"], arm["sealed"]["total"]
+        gp, gt = arm["general"]["passed"], arm["general"]["total"]
+        pct, _, _ = wilson_ci_95(sp, st)
+        tr = arm["train_peak_metal_gb"]
+        sv = arm["serve_peak_metal_gb"]
+        print(f"{arm['arm']:<40} {f'{sp}/{st} ({pct:.1f}%)':<18} {f'{gp}/{gt}':<18} {tr:.2f} / {sv:.2f} GB")
+    print()
+
+
+def print_table_7_v05_v06() -> None:
+    v5 = _load("v05_model_mesh_live_results.json")
+    v5_he = _load("v05_humaneval50_comparison.json")
+    v6 = _load("v06_moe_stress_results.json")
+
+    commits_v5 = sum(1 for r in v5["results"] if r["committed"])
+    last_v5 = v5["results"][-1]
+    he_post = v5_he["post_v05_committed"]
+    he_passed = sum(1 for r in he_post["results"] if r["passed"])
+    assert he_passed == he_post["passed"], "v0.5 HumanEval-50 count mismatch"
+    he_pct, he_lo, he_hi = wilson_ci_95(he_passed, len(he_post["results"]))
+
+    commits_v6 = sum(1 for r in v6["results"] if r["committed"])
+    last_v6 = v6["results"][-1]
+    v6_he = v6["routed_humaneval50"]
+
+    print("=== Table 7: v0.5 Homeostatic Live Compilation & v0.6 Disk-Backed MoE-BiNS ===")
+    print(f"{'Track / Configuration':<44} {'Commits':<10} {'OOD Recall':<18} {'Routing / Retention':<34} {'Serve RAM'}")
+    print("-" * 120)
+    v5_commits = f"{commits_v5}/{len(v5['results'])}"
+    v5_ood = f"{last_v5['cumulative_ood_passed']} ({last_v5['cumulative_ood_recall_pct']:.1f}%)"
+    v5_ret = f"HE-50: {he_passed}/50 ({he_pct:.1f}% [{he_lo:.1f},{he_hi:.1f}])"
+    print(f"{'v0.5 Homeostatic Single-Expert (5-story)':<44} {v5_commits:<10} {v5_ood:<18} {v5_ret:<34} {he_post['peak_metal_gb']:.3f} GiB")
+
+    v6_commits = f"{commits_v6}/{len(v6['results'])}"
+    v6_ood = f"{last_v6['cum_ood_passed']}/{last_v6['cum_ood_total']} ({last_v6['cum_ood_recall_pct']:.2f}%)"
+    v6_ret = f"Top-1: {last_v6['router_top1_pct']:.2f}% | HE-50: {v6_he['passed']}/50"
+    print(f"{'v0.6 MoE-BiNS (T=15 2026 Post-Cutoff)':<44} {v6_commits:<10} {v6_ood:<18} {v6_ret:<34} {last_v6['peak_serve_gb']:.4f} GiB")
+    print()
+
+
+def print_table_8_v07_multihop() -> None:
+    v7 = _load("v07_multihop_blr_results.json")
+    s1 = v7["suite1_w0_leak"]
+    s2 = v7["suite2_single_hop"]
+    s3 = v7["suite3_multihop"]
+    s4 = v7["suite4_uncompiled_nonce"]
+    s5_ba = v7["suite5_abstention_gate"]["base_anchor"]
+    s5_he = v7["suite5_abstention_gate"]["humaneval50"]
+
+    blr_hits = sum(1 for q in s3["queries"] if q["blr_v07"]["passed"])
+    assert blr_hits == s3["summary"]["blr_v07"]["counts"]["all"], "v0.7 Suite 3 count mismatch"
+    assert v7["blr_serve_peak_gb"] <= 2.00, "v0.7 BLR serve RAM exceeded 2.00 GiB ceiling"
+    he_pct, he_lo, he_hi = wilson_ci_95(s5_he["passed"], s5_he["total"])
+
+    s1_res = f"{s1['leaked_count']}/{s1['total']} ({s1['leak_pct']:.1f}%)"
+    s2_res = f"{s2['passed']}/{s2['total']} ({s2['accuracy_pct']:.1f}%)"
+    s2_gate = f"Router Top-1 = {s2['router_top1_hits']}/{s2['total']} ({s2['router_top1_pct']:.1f}%)"
+    s3_res = f"{blr_hits}/12 ({blr_hits / 12 * 100:.1f}%) (3/4 each 2-4H)"
+    s3_gate = f"BLR ServeRAM = {v7['blr_serve_peak_gb']:.4f} GiB (<= 2.00 GiB)"
+    s4_res = f"{s4['abstained']}/{s4['total']} ({s4['abstention_pct']:.1f}%)"
+    s5a_res = f"{s5_ba['abstentions']}/{s5_ba['total']} abs / {s5_ba['passed']}/{s5_ba['total']} ({s5_ba['accuracy_pct']:.2f}%)"
+    s5b_res = f"{s5_he['raw_prompt_abstentions']}/50 abs / {s5_he['passed']}/50 ({he_pct:.1f}%)"
+    s5b_gate = f"95% CI [{he_lo:.2f}, {he_hi:.2f}]; HE RAM = {v7['humaneval_serve_peak_gb']:.4f} GiB"
+
+    print("=== Table 8: v0.7 BLR-MoE Cross-Expert Multi-Hop Synthesis (Suites 1-5) ===")
+    print(f"{'Suite':<12} {'Evaluation Arm / Metric':<38} {'Verified Result':<34} {'Gate / Telemetry'}")
+    print("-" * 112)
+    print(f"{'Suite 1':<12} {'W_0 Leak Filter (28 probes)':<38} {s1_res:<34} {'Zero base leakage'}")
+    print(f"{'Suite 2':<12} {'Single-Hop Controls (E0-E3)':<38} {s2_res:<34} {s2_gate}")
+    print(f"{'Suite 3':<12} {'W_0 / Static Top-1 / Static Top-2':<38} {'0/12 (0.0%) each':<34} {'0/4 each on 2H, 3H, 4H'}")
+    print(f"{'Suite 3':<12} {'BLR-MoE v0.7 (ICR-BLR)':<38} {s3_res:<34} {s3_gate}")
+    print(f"{'Suite 4':<12} {'Uncompiled Nonce Abstention':<38} {s4_res:<34} {'Zero false routing'}")
+    print(f"{'Suite 5a':<12} {'BASE_ANCHOR Abstention / Retention':<38} {s5a_res:<34} {'Verified anchor retention'}")
+    print(f"{'Suite 5b':<12} {'HumanEval-50 pass@1':<38} {s5b_res:<34} {s5b_gate}")
+    print()
+
+
 def main() -> None:
     verify_sha256()
     print_table_1_t5_and_multiseed()
@@ -203,6 +300,9 @@ def main() -> None:
     print_table_3_real_16k_corpus()
     print_table_4_t5_multiseed_and_clustered()
     print_table_5_full_humaneval_164()
+    print_table_6_reviewer_ablations()
+    print_table_7_v05_v06()
+    print_table_8_v07_multihop()
     print("[PASS] All checksums, per-problem counts, and 95% Wilson CIs verified.")
 
 

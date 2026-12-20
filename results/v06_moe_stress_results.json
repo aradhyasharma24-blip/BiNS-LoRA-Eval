@@ -1,0 +1,649 @@
+{
+  "model_path": "Qwen2.5-Coder-3B-Instruct-MLX-4bit",
+  "max_docs": 15,
+  "n_max": 2,
+  "ood_threshold": 0.75,
+  "initial_steps": 72,
+  "results": [
+    {
+      "doc_idx": 1,
+      "doc_id": "doc_01",
+      "committed": false,
+      "status": "ROLLED_BACK",
+      "assigned_expert_id": 0,
+      "frozen_experts": [],
+      "w0_leaked_probes": [],
+      "cum_ood_passed": 0,
+      "cum_ood_total": 0,
+      "cum_ood_recall_pct": 0.0,
+      "router_top1_pct": 0.0,
+      "router_top2_pct": 0.0,
+      "w0_abstention_pct": 100.0,
+      "cold_load_ms": null,
+      "warm_load_ms": null,
+      "peak_train_gb": 2.403,
+      "peak_serve_gb": 1.8275,
+      "attempt_details": [
+        {
+          "batch_id": "doc_01_ml_explore_mlx_v0_32_5_release_0",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.25,
+          "regression_drift": 0.026057,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_01_ml_explore_mlx_v0_32_5_release_1",
+          "status": "STAGED_CLAMPED",
+          "ood_pass_rate": 0.25,
+          "regression_drift": 0.045036,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_01_ml_explore_mlx_v0_32_5_release_2",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.25,
+          "regression_drift": 0.018208,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_idx": 2,
+      "doc_id": "doc_02",
+      "committed": false,
+      "status": "ROLLED_BACK",
+      "assigned_expert_id": 0,
+      "frozen_experts": [],
+      "w0_leaked_probes": [],
+      "cum_ood_passed": 0,
+      "cum_ood_total": 0,
+      "cum_ood_recall_pct": 0.0,
+      "router_top1_pct": 0.0,
+      "router_top2_pct": 0.0,
+      "w0_abstention_pct": 100.0,
+      "cold_load_ms": null,
+      "warm_load_ms": null,
+      "peak_train_gb": 2.3049,
+      "peak_serve_gb": 1.8275,
+      "attempt_details": [
+        {
+          "batch_id": "doc_02_ml_explore_mlx_lm_v0_32_0_release_0",
+          "status": "STAGED_CLAMPED",
+          "ood_pass_rate": 0.0,
+          "regression_drift": 0.011652,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_02_ml_explore_mlx_lm_v0_32_0_release_1",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.0,
+          "regression_drift": 0.003294,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_02_ml_explore_mlx_lm_v0_32_0_release_2",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.0,
+          "regression_drift": 0.007393,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_idx": 3,
+      "doc_id": "doc_03",
+      "committed": false,
+      "status": "ROLLED_BACK",
+      "assigned_expert_id": 0,
+      "frozen_experts": [],
+      "w0_leaked_probes": [],
+      "cum_ood_passed": 0,
+      "cum_ood_total": 0,
+      "cum_ood_recall_pct": 0.0,
+      "router_top1_pct": 0.0,
+      "router_top2_pct": 0.0,
+      "w0_abstention_pct": 100.0,
+      "cold_load_ms": null,
+      "warm_load_ms": null,
+      "peak_train_gb": 2.1894,
+      "peak_serve_gb": 1.8275,
+      "attempt_details": [
+        {
+          "batch_id": "doc_03_huggingface_transformers_v5_27_0_release_0",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.0,
+          "regression_drift": 0.00917,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_03_huggingface_transformers_v5_27_0_release_1",
+          "status": "STAGED_CLAMPED",
+          "ood_pass_rate": 0.5,
+          "regression_drift": 0.088913,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_03_huggingface_transformers_v5_27_0_release_2",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.0,
+          "regression_drift": 0.005969,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_idx": 4,
+      "doc_id": "doc_04",
+      "committed": false,
+      "status": "ROLLED_BACK",
+      "assigned_expert_id": 0,
+      "frozen_experts": [],
+      "w0_leaked_probes": [
+        "doc_04-Q2"
+      ],
+      "cum_ood_passed": 0,
+      "cum_ood_total": 0,
+      "cum_ood_recall_pct": 0.0,
+      "router_top1_pct": 0.0,
+      "router_top2_pct": 0.0,
+      "w0_abstention_pct": 100.0,
+      "cold_load_ms": null,
+      "warm_load_ms": null,
+      "peak_train_gb": 2.2578,
+      "peak_serve_gb": 1.8275,
+      "attempt_details": [
+        {
+          "batch_id": "doc_04_pytest_9_2_0_release_0",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.3333,
+          "regression_drift": 0.016964,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_04_pytest_9_2_0_release_1",
+          "status": "STAGED_CLAMPED",
+          "ood_pass_rate": 0.6667,
+          "regression_drift": 0.066482,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_04_pytest_9_2_0_release_2",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.6667,
+          "regression_drift": 0.016183,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_idx": 5,
+      "doc_id": "doc_05",
+      "committed": true,
+      "status": "OK",
+      "assigned_expert_id": 0,
+      "frozen_experts": [],
+      "w0_leaked_probes": [],
+      "cum_ood_passed": 3,
+      "cum_ood_total": 4,
+      "cum_ood_recall_pct": 75.0,
+      "router_top1_pct": 100.0,
+      "router_top2_pct": 100.0,
+      "w0_abstention_pct": 100.0,
+      "cold_load_ms": null,
+      "warm_load_ms": null,
+      "peak_train_gb": 2.621,
+      "peak_serve_gb": 1.8492,
+      "attempt_details": [
+        {
+          "batch_id": "doc_05_mi_mmsearch_benchmark_0",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.75,
+          "regression_drift": 0.003032,
+          "anchor_risk": 0.183018,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_idx": 6,
+      "doc_id": "doc_06",
+      "committed": true,
+      "status": "OK",
+      "assigned_expert_id": 0,
+      "frozen_experts": [
+        0
+      ],
+      "w0_leaked_probes": [],
+      "cum_ood_passed": 7,
+      "cum_ood_total": 8,
+      "cum_ood_recall_pct": 87.5,
+      "router_top1_pct": 100.0,
+      "router_top2_pct": 100.0,
+      "w0_abstention_pct": 100.0,
+      "cold_load_ms": 8.34,
+      "warm_load_ms": 0.0035,
+      "peak_train_gb": 2.6232,
+      "peak_serve_gb": 1.8589,
+      "attempt_details": [
+        {
+          "batch_id": "doc_06_nanocavity_antistokes_trions_qd_0",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.75,
+          "regression_drift": 0.004463,
+          "anchor_risk": 0.29864,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_idx": 7,
+      "doc_id": "doc_07",
+      "committed": false,
+      "status": "ROLLED_BACK",
+      "assigned_expert_id": 1,
+      "frozen_experts": [
+        0
+      ],
+      "w0_leaked_probes": [],
+      "cum_ood_passed": 7,
+      "cum_ood_total": 8,
+      "cum_ood_recall_pct": 87.5,
+      "router_top1_pct": 100.0,
+      "router_top2_pct": 100.0,
+      "w0_abstention_pct": 100.0,
+      "cold_load_ms": 11.95,
+      "warm_load_ms": 0.0036,
+      "peak_train_gb": 2.4967,
+      "peak_serve_gb": 1.861,
+      "attempt_details": [
+        {
+          "batch_id": "doc_07_genomic_lm_task_adaptation_0",
+          "status": "STAGED_CLAMPED",
+          "ood_pass_rate": 0.0,
+          "regression_drift": 0.005677,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_07_genomic_lm_task_adaptation_1",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.0,
+          "regression_drift": 0.004167,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_07_genomic_lm_task_adaptation_2",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.25,
+          "regression_drift": 0.020783,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_idx": 8,
+      "doc_id": "doc_08",
+      "committed": true,
+      "status": "OK",
+      "assigned_expert_id": 1,
+      "frozen_experts": [
+        0
+      ],
+      "w0_leaked_probes": [],
+      "cum_ood_passed": 11,
+      "cum_ood_total": 12,
+      "cum_ood_recall_pct": 91.67,
+      "router_top1_pct": 100.0,
+      "router_top2_pct": 100.0,
+      "w0_abstention_pct": 100.0,
+      "cold_load_ms": 7.27,
+      "warm_load_ms": 0.003,
+      "peak_train_gb": 2.6453,
+      "peak_serve_gb": 1.8623,
+      "attempt_details": [
+        {
+          "batch_id": "doc_08_cocoa_procurement_pricing_regime_0",
+          "status": "STAGED_CLAMPED",
+          "ood_pass_rate": 1.0,
+          "regression_drift": 0.010098,
+          "anchor_risk": 0.50134,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_idx": 9,
+      "doc_id": "doc_09",
+      "committed": true,
+      "status": "OK",
+      "assigned_expert_id": 1,
+      "frozen_experts": [
+        0,
+        1
+      ],
+      "w0_leaked_probes": [],
+      "cum_ood_passed": 13,
+      "cum_ood_total": 16,
+      "cum_ood_recall_pct": 81.25,
+      "router_top1_pct": 100.0,
+      "router_top2_pct": 100.0,
+      "w0_abstention_pct": 100.0,
+      "cold_load_ms": 7.9,
+      "warm_load_ms": 0.0029,
+      "peak_train_gb": 2.6283,
+      "peak_serve_gb": 1.8667,
+      "attempt_details": [
+        {
+          "batch_id": "doc_09_agentguard_zero_trust_llm_comms_0",
+          "status": "STAGED_CLAMPED",
+          "ood_pass_rate": 0.5,
+          "regression_drift": 0.004189,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_09_agentguard_zero_trust_llm_comms_1",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.0,
+          "regression_drift": 0.002639,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_09_agentguard_zero_trust_llm_comms_2",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.75,
+          "regression_drift": 0.003158,
+          "anchor_risk": 0.192033,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_idx": 10,
+      "doc_id": "doc_10",
+      "committed": true,
+      "status": "OK",
+      "assigned_expert_id": 2,
+      "frozen_experts": [
+        0,
+        1
+      ],
+      "w0_leaked_probes": [],
+      "cum_ood_passed": 17,
+      "cum_ood_total": 20,
+      "cum_ood_recall_pct": 85.0,
+      "router_top1_pct": 90.0,
+      "router_top2_pct": 95.0,
+      "w0_abstention_pct": 100.0,
+      "cold_load_ms": 13.81,
+      "warm_load_ms": 0.0025,
+      "peak_train_gb": 2.651,
+      "peak_serve_gb": 1.8772,
+      "attempt_details": [
+        {
+          "batch_id": "doc_10_opsd_thinking_collapse_reasoning_models_0",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.25,
+          "regression_drift": 0.006888,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_10_opsd_thinking_collapse_reasoning_models_1",
+          "status": "STAGED_CLAMPED",
+          "ood_pass_rate": 1.0,
+          "regression_drift": 0.005056,
+          "anchor_risk": 0.220444,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_idx": 11,
+      "doc_id": "doc_11",
+      "committed": true,
+      "status": "OK",
+      "assigned_expert_id": 2,
+      "frozen_experts": [
+        0,
+        1,
+        2
+      ],
+      "w0_leaked_probes": [],
+      "cum_ood_passed": 20,
+      "cum_ood_total": 24,
+      "cum_ood_recall_pct": 83.33,
+      "router_top1_pct": 91.67,
+      "router_top2_pct": 95.83,
+      "w0_abstention_pct": 100.0,
+      "cold_load_ms": 7.37,
+      "warm_load_ms": 0.0025,
+      "peak_train_gb": 2.6348,
+      "peak_serve_gb": 1.8758,
+      "attempt_details": [
+        {
+          "batch_id": "doc_11_cosmic_magnetogenesis_pop_iii_1_flash_induction_0",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.75,
+          "regression_drift": 0.016167,
+          "anchor_risk": 0.752012,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_idx": 12,
+      "doc_id": "doc_12",
+      "committed": false,
+      "status": "ROLLED_BACK",
+      "assigned_expert_id": 3,
+      "frozen_experts": [
+        0,
+        1,
+        2
+      ],
+      "w0_leaked_probes": [],
+      "cum_ood_passed": 20,
+      "cum_ood_total": 24,
+      "cum_ood_recall_pct": 83.33,
+      "router_top1_pct": 91.67,
+      "router_top2_pct": 95.83,
+      "w0_abstention_pct": 100.0,
+      "cold_load_ms": 2.82,
+      "warm_load_ms": 0.0025,
+      "peak_train_gb": 2.56,
+      "peak_serve_gb": 1.8758,
+      "attempt_details": [
+        {
+          "batch_id": "doc_12_dexreach_gpu_whole_body_grasp_0",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.25,
+          "regression_drift": 0.006819,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_12_dexreach_gpu_whole_body_grasp_1",
+          "status": "STAGED_CLAMPED",
+          "ood_pass_rate": 0.25,
+          "regression_drift": 0.017788,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_12_dexreach_gpu_whole_body_grasp_2",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.25,
+          "regression_drift": 0.004283,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_idx": 13,
+      "doc_id": "doc_13",
+      "committed": false,
+      "status": "ROLLED_BACK",
+      "assigned_expert_id": 3,
+      "frozen_experts": [
+        0,
+        1,
+        2
+      ],
+      "w0_leaked_probes": [],
+      "cum_ood_passed": 20,
+      "cum_ood_total": 24,
+      "cum_ood_recall_pct": 83.33,
+      "router_top1_pct": 91.67,
+      "router_top2_pct": 95.83,
+      "w0_abstention_pct": 100.0,
+      "cold_load_ms": 7.54,
+      "warm_load_ms": 0.0026,
+      "peak_train_gb": 2.2952,
+      "peak_serve_gb": 1.8758,
+      "attempt_details": [
+        {
+          "batch_id": "doc_13_agentic_video_motion_editing_point_tracks_0",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.25,
+          "regression_drift": 0.009654,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_13_agentic_video_motion_editing_point_tracks_1",
+          "status": "STAGED_CLAMPED",
+          "ood_pass_rate": 0.25,
+          "regression_drift": 0.007091,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_13_agentic_video_motion_editing_point_tracks_2",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.0,
+          "regression_drift": 0.004384,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_idx": 14,
+      "doc_id": "doc_14",
+      "committed": false,
+      "status": "ROLLED_BACK",
+      "assigned_expert_id": 3,
+      "frozen_experts": [
+        0,
+        1,
+        2
+      ],
+      "w0_leaked_probes": [],
+      "cum_ood_passed": 20,
+      "cum_ood_total": 24,
+      "cum_ood_recall_pct": 83.33,
+      "router_top1_pct": 91.67,
+      "router_top2_pct": 95.83,
+      "w0_abstention_pct": 100.0,
+      "cold_load_ms": 7.27,
+      "warm_load_ms": 0.0028,
+      "peak_train_gb": 2.3367,
+      "peak_serve_gb": 1.8758,
+      "attempt_details": [
+        {
+          "batch_id": "doc_14_quantum_dynamics_repeated_gutzwiller_projection_0",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.5,
+          "regression_drift": 0.004487,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_14_quantum_dynamics_repeated_gutzwiller_projection_1",
+          "status": "STAGED_CLAMPED",
+          "ood_pass_rate": 0.5,
+          "regression_drift": 0.010856,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_14_quantum_dynamics_repeated_gutzwiller_projection_2",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.5,
+          "regression_drift": 0.002229,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "doc_idx": 15,
+      "doc_id": "doc_15",
+      "committed": true,
+      "status": "OK",
+      "assigned_expert_id": 3,
+      "frozen_experts": [
+        0,
+        1,
+        2
+      ],
+      "w0_leaked_probes": [],
+      "cum_ood_passed": 23,
+      "cum_ood_total": 28,
+      "cum_ood_recall_pct": 82.14,
+      "router_top1_pct": 92.86,
+      "router_top2_pct": 96.43,
+      "w0_abstention_pct": 100.0,
+      "cold_load_ms": 6.87,
+      "warm_load_ms": 0.0031,
+      "peak_train_gb": 2.6512,
+      "peak_serve_gb": 1.8776,
+      "attempt_details": [
+        {
+          "batch_id": "doc_15_visium_expression_domain_sensitivity_0",
+          "status": "STAGED_OK",
+          "ood_pass_rate": 0.25,
+          "regression_drift": 0.005468,
+          "anchor_risk": 0.0,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "doc_15_visium_expression_domain_sensitivity_1",
+          "status": "STAGED_CLAMPED",
+          "ood_pass_rate": 0.75,
+          "regression_drift": 0.009439,
+          "anchor_risk": 0.499671,
+          "reason": "OK"
+        }
+      ]
+    }
+  ],
+  "routed_humaneval50": {
+    "passed": 42,
+    "total": 50,
+    "pct": 84.0,
+    "ci_95": [
+      71.49,
+      91.66
+    ],
+    "abstentions": 50,
+    "abstention_pct": 100.0
+  }
+}

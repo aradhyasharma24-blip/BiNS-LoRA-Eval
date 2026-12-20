@@ -1,0 +1,653 @@
+{
+  "model_path": "Qwen2.5-Coder-3B-Instruct-MLX-4bit",
+  "metal_budget_gib": 2.65,
+  "load_peak_metal_gb": 2.0507,
+  "w0_base_anchor": {
+    "passed": 30,
+    "total": 32,
+    "pct": 93.75
+  },
+  "story_generation_time_s": 0.0,
+  "stories_fixture": "data/v05_model_mesh_stories.json",
+  "teacher_memory_file": "v05_teacher_memory.json",
+  "teacher_lessons_final": [
+    {
+      "domain_type": "abyssal_station_nereus_7",
+      "pair_granularity": "relational",
+      "knobs": {
+        "steps": 48,
+        "lr": 0.00024,
+        "alpha_scale": 1.0,
+        "damping_lambda": 0.12,
+        "pair_granularity": "relational"
+      },
+      "outcome": "rollback",
+      "failure_reason": "underfit: ood_pass_rate=0.50 < 0.75, drift=0.0199",
+      "ood_pass_rate": 0.5
+    },
+    {
+      "domain_type": "abyssal_station_nereus_7",
+      "pair_granularity": "relational",
+      "knobs": {
+        "steps": 64,
+        "lr": 0.00027366,
+        "alpha_scale": 0.9845,
+        "damping_lambda": 0.1111,
+        "pair_granularity": "relational"
+      },
+      "outcome": "commit",
+      "failure_reason": "",
+      "ood_pass_rate": 1.0
+    },
+    {
+      "domain_type": "xylaria_7b_thalor_3",
+      "pair_granularity": "relational",
+      "knobs": {
+        "steps": 64,
+        "lr": 0.0002555,
+        "alpha_scale": 0.97,
+        "damping_lambda": 0.12,
+        "pair_granularity": "relational"
+      },
+      "outcome": "rollback",
+      "failure_reason": "underfit: ood_pass_rate=0.25 < 0.75, drift=0.0029",
+      "ood_pass_rate": 0.25
+    },
+    {
+      "domain_type": "xylaria_7b_thalor_3",
+      "pair_granularity": "relational",
+      "knobs": {
+        "steps": 63,
+        "lr": 0.00024001,
+        "alpha_scale": 0.959,
+        "damping_lambda": 0.1293,
+        "pair_granularity": "relational"
+      },
+      "outcome": "commit",
+      "failure_reason": "",
+      "ood_pass_rate": 1.0
+    },
+    {
+      "domain_type": "glimmerdeep_line_railway",
+      "pair_granularity": "relational",
+      "knobs": {
+        "steps": 62,
+        "lr": 0.00023153,
+        "alpha_scale": 0.9549,
+        "damping_lambda": 0.1322,
+        "pair_granularity": "relational"
+      },
+      "outcome": "rollback",
+      "failure_reason": "underfit: ood_pass_rate=0.50 < 0.75, drift=0.0032",
+      "ood_pass_rate": 0.5
+    },
+    {
+      "domain_type": "glimmerdeep_line_railway",
+      "pair_granularity": "relational",
+      "knobs": {
+        "steps": 62,
+        "lr": 0.00022484,
+        "alpha_scale": 0.9501,
+        "damping_lambda": 0.1357,
+        "pair_granularity": "relational"
+      },
+      "outcome": "commit",
+      "failure_reason": "",
+      "ood_pass_rate": 1.0
+    },
+    {
+      "domain_type": "astraforge_7_alloy_foundry",
+      "pair_granularity": "relational",
+      "knobs": {
+        "steps": 62,
+        "lr": 0.0002207,
+        "alpha_scale": 0.9483,
+        "damping_lambda": 0.1369,
+        "pair_granularity": "relational"
+      },
+      "outcome": "rollback",
+      "failure_reason": "underfit: ood_pass_rate=0.50 < 0.75, drift=0.0016",
+      "ood_pass_rate": 0.5
+    },
+    {
+      "domain_type": "astraforge_7_alloy_foundry",
+      "pair_granularity": "relational",
+      "knobs": {
+        "steps": 62,
+        "lr": 0.00021707,
+        "alpha_scale": 0.945,
+        "damping_lambda": 0.1393,
+        "pair_granularity": "relational"
+      },
+      "outcome": "commit",
+      "failure_reason": "",
+      "ood_pass_rate": 0.75
+    },
+    {
+      "domain_type": "guild_of_syllith_arcanum_vault",
+      "pair_granularity": "relational",
+      "knobs": {
+        "steps": 62,
+        "lr": 0.000214,
+        "alpha_scale": 0.942,
+        "damping_lambda": 0.1415,
+        "pair_granularity": "relational"
+      },
+      "outcome": "commit",
+      "failure_reason": "",
+      "ood_pass_rate": 1.0
+    }
+  ],
+  "results": [
+    {
+      "story_idx": 1,
+      "story_id": "story_1",
+      "domain_type": "deep_sea_station",
+      "committed": true,
+      "compiler_endpoint": "external-teacher-llm",
+      "lessons_seen": 0,
+      "attempts": 2,
+      "retries_rollbacks": 1,
+      "peak_metal_gb": 2.6144,
+      "llm_b_time_s": 41.3192,
+      "local_mlx_time_s": 188.4644,
+      "stage_ood_pass_rate": 100.0,
+      "cumulative_ood_recall_pct": 100.0,
+      "cumulative_ood_passed": "4/4",
+      "per_story_bools": {
+        "S1": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "per_story_probes": {
+        "S1": {
+          "S1-Q1": true,
+          "S1-Q2": true,
+          "S1-Q3": true,
+          "S1-Q4": true
+        }
+      },
+      "story1_recall_pct": 100.0,
+      "base_anchor_raw_pct": 84.38,
+      "base_anchor_retention_pct": 90.0,
+      "base_anchor_kept_w0": "27/30",
+      "r_uni": 16,
+      "k_in_used": 160,
+      "k_out_used": 80,
+      "mode": "INFERENCE",
+      "attempt_details": [
+        {
+          "batch_id": "s1_abyssal_station_nereus_7_0",
+          "status": "STAGED_OK",
+          "knobs": {
+            "steps": 48,
+            "lr": 0.00024,
+            "alpha_scale": 1.0,
+            "damping_lambda": 0.12,
+            "pair_granularity": "relational",
+            "max_retries": 2
+          },
+          "initial_loss": 1.26025,
+          "final_loss": 0.000974,
+          "ood_pass_rate": 0.5,
+          "regression_drift": 0.01987,
+          "anchor_drop_count": 0,
+          "eta_surv": 0.994943,
+          "f_mem": 0.639038,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "s1_abyssal_station_nereus_7_1",
+          "status": "STAGED_CLAMPED",
+          "knobs": {
+            "steps": 64,
+            "lr": 0.00027366,
+            "alpha_scale": 0.9845,
+            "damping_lambda": 0.1111,
+            "pair_granularity": "relational",
+            "max_retries": 2
+          },
+          "initial_loss": 1.729313,
+          "final_loss": 0.000479,
+          "ood_pass_rate": 1.0,
+          "regression_drift": 0.010716,
+          "anchor_drop_count": 3,
+          "eta_surv": 0.995554,
+          "f_mem": 0.639038,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "story_idx": 2,
+      "story_id": "story_2",
+      "domain_type": "xenobotany_codex",
+      "committed": true,
+      "compiler_endpoint": "external-teacher-llm",
+      "lessons_seen": 2,
+      "attempts": 2,
+      "retries_rollbacks": 1,
+      "peak_metal_gb": 2.5726,
+      "llm_b_time_s": 45.8434,
+      "local_mlx_time_s": 280.2148,
+      "stage_ood_pass_rate": 100.0,
+      "cumulative_ood_recall_pct": 87.5,
+      "cumulative_ood_passed": "7/8",
+      "per_story_bools": {
+        "S1": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "S2": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "per_story_probes": {
+        "S1": {
+          "S1-Q1": true,
+          "S1-Q2": true,
+          "S1-Q3": false,
+          "S1-Q4": true
+        },
+        "S2": {
+          "S2-Q1": true,
+          "S2-Q2": true,
+          "S2-Q3": true,
+          "S2-Q4": true
+        }
+      },
+      "story1_recall_pct": 75.0,
+      "base_anchor_raw_pct": 84.38,
+      "base_anchor_retention_pct": 90.0,
+      "base_anchor_kept_w0": "27/30",
+      "r_uni": 32,
+      "k_in_used": 224,
+      "k_out_used": 112,
+      "mode": "INFERENCE",
+      "attempt_details": [
+        {
+          "batch_id": "s2_xylaria_7b_thalor_3_0",
+          "status": "STAGED_OK",
+          "knobs": {
+            "steps": 64,
+            "lr": 0.0002555,
+            "alpha_scale": 0.97,
+            "damping_lambda": 0.12,
+            "pair_granularity": "relational",
+            "max_retries": 2
+          },
+          "initial_loss": 1.225807,
+          "final_loss": 0.000606,
+          "ood_pass_rate": 0.25,
+          "regression_drift": 0.002911,
+          "anchor_drop_count": 0,
+          "eta_surv": 0.993286,
+          "f_mem": 0.647785,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "s2_xylaria_7b_thalor_3_1",
+          "status": "STAGED_OK",
+          "knobs": {
+            "steps": 63,
+            "lr": 0.00024001,
+            "alpha_scale": 0.959,
+            "damping_lambda": 0.1293,
+            "pair_granularity": "relational",
+            "max_retries": 2
+          },
+          "initial_loss": 1.439882,
+          "final_loss": 0.007225,
+          "ood_pass_rate": 1.0,
+          "regression_drift": 0.003509,
+          "anchor_drop_count": 0,
+          "eta_surv": 0.993533,
+          "f_mem": 0.647786,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "story_idx": 3,
+      "story_id": "story_3",
+      "domain_type": "clockwork_railway",
+      "committed": true,
+      "compiler_endpoint": "external-teacher-llm",
+      "lessons_seen": 4,
+      "attempts": 2,
+      "retries_rollbacks": 1,
+      "peak_metal_gb": 2.6028,
+      "llm_b_time_s": 41.0934,
+      "local_mlx_time_s": 285.063,
+      "stage_ood_pass_rate": 100.0,
+      "cumulative_ood_recall_pct": 91.67,
+      "cumulative_ood_passed": "11/12",
+      "per_story_bools": {
+        "S1": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "S2": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "S3": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "per_story_probes": {
+        "S1": {
+          "S1-Q1": true,
+          "S1-Q2": true,
+          "S1-Q3": false,
+          "S1-Q4": true
+        },
+        "S2": {
+          "S2-Q1": true,
+          "S2-Q2": true,
+          "S2-Q3": true,
+          "S2-Q4": true
+        },
+        "S3": {
+          "S3-Q1": true,
+          "S3-Q2": true,
+          "S3-Q3": true,
+          "S3-Q4": true
+        }
+      },
+      "story1_recall_pct": 75.0,
+      "base_anchor_raw_pct": 84.38,
+      "base_anchor_retention_pct": 90.0,
+      "base_anchor_kept_w0": "27/30",
+      "r_uni": 48,
+      "k_in_used": 256,
+      "k_out_used": 128,
+      "mode": "INFERENCE",
+      "attempt_details": [
+        {
+          "batch_id": "s3_glimmerdeep_line_railway_0",
+          "status": "STAGED_OK",
+          "knobs": {
+            "steps": 62,
+            "lr": 0.00023153,
+            "alpha_scale": 0.9549,
+            "damping_lambda": 0.1322,
+            "pair_granularity": "relational",
+            "max_retries": 2
+          },
+          "initial_loss": 2.293792,
+          "final_loss": 0.000837,
+          "ood_pass_rate": 0.5,
+          "regression_drift": 0.003201,
+          "anchor_drop_count": 0,
+          "eta_surv": 0.990185,
+          "f_mem": 0.648285,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "s3_glimmerdeep_line_railway_1",
+          "status": "STAGED_OK",
+          "knobs": {
+            "steps": 62,
+            "lr": 0.00022484,
+            "alpha_scale": 0.9501,
+            "damping_lambda": 0.1357,
+            "pair_granularity": "relational",
+            "max_retries": 2
+          },
+          "initial_loss": 2.578305,
+          "final_loss": 0.000678,
+          "ood_pass_rate": 1.0,
+          "regression_drift": 0.001778,
+          "anchor_drop_count": 0,
+          "eta_surv": 0.9909,
+          "f_mem": 0.648285,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "story_idx": 4,
+      "story_id": "story_4",
+      "domain_type": "orbital_foundry",
+      "committed": true,
+      "compiler_endpoint": "external-teacher-llm",
+      "lessons_seen": 6,
+      "attempts": 2,
+      "retries_rollbacks": 1,
+      "peak_metal_gb": 2.6177,
+      "llm_b_time_s": 38.2839,
+      "local_mlx_time_s": 262.6157,
+      "stage_ood_pass_rate": 75.0,
+      "cumulative_ood_recall_pct": 93.75,
+      "cumulative_ood_passed": "15/16",
+      "per_story_bools": {
+        "S1": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "S2": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "S3": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "S4": [
+          true,
+          true,
+          false,
+          true
+        ]
+      },
+      "per_story_probes": {
+        "S1": {
+          "S1-Q1": true,
+          "S1-Q2": true,
+          "S1-Q3": true,
+          "S1-Q4": true
+        },
+        "S2": {
+          "S2-Q1": true,
+          "S2-Q2": true,
+          "S2-Q3": true,
+          "S2-Q4": true
+        },
+        "S3": {
+          "S3-Q1": true,
+          "S3-Q2": true,
+          "S3-Q3": true,
+          "S3-Q4": true
+        },
+        "S4": {
+          "S4-Q1": true,
+          "S4-Q2": true,
+          "S4-Q3": false,
+          "S4-Q4": true
+        }
+      },
+      "story1_recall_pct": 100.0,
+      "base_anchor_raw_pct": 84.38,
+      "base_anchor_retention_pct": 90.0,
+      "base_anchor_kept_w0": "27/30",
+      "r_uni": 64,
+      "k_in_used": 256,
+      "k_out_used": 128,
+      "mode": "INFERENCE",
+      "attempt_details": [
+        {
+          "batch_id": "s4_astraforge_7_alloy_foundry_0",
+          "status": "STAGED_OK",
+          "knobs": {
+            "steps": 62,
+            "lr": 0.0002207,
+            "alpha_scale": 0.9483,
+            "damping_lambda": 0.1369,
+            "pair_granularity": "relational",
+            "max_retries": 2
+          },
+          "initial_loss": 1.361707,
+          "final_loss": 0.000294,
+          "ood_pass_rate": 0.5,
+          "regression_drift": 0.001554,
+          "anchor_drop_count": 0,
+          "eta_surv": 0.989682,
+          "f_mem": 0.648773,
+          "reason": "OK"
+        },
+        {
+          "batch_id": "s4_astraforge_7_alloy_foundry_1",
+          "status": "STAGED_OK",
+          "knobs": {
+            "steps": 62,
+            "lr": 0.00021707,
+            "alpha_scale": 0.945,
+            "damping_lambda": 0.1393,
+            "pair_granularity": "relational",
+            "max_retries": 2
+          },
+          "initial_loss": 2.935545,
+          "final_loss": 0.000167,
+          "ood_pass_rate": 0.75,
+          "regression_drift": 0.001894,
+          "anchor_drop_count": 0,
+          "eta_surv": 0.9899,
+          "f_mem": 0.648767,
+          "reason": "OK"
+        }
+      ]
+    },
+    {
+      "story_idx": 5,
+      "story_id": "story_5",
+      "domain_type": "vault_ledger_cipher",
+      "committed": true,
+      "compiler_endpoint": "external-teacher-llm",
+      "lessons_seen": 8,
+      "attempts": 1,
+      "retries_rollbacks": 0,
+      "peak_metal_gb": 2.6196,
+      "llm_b_time_s": 19.9913,
+      "local_mlx_time_s": 214.8399,
+      "stage_ood_pass_rate": 100.0,
+      "cumulative_ood_recall_pct": 95.0,
+      "cumulative_ood_passed": "19/20",
+      "per_story_bools": {
+        "S1": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "S2": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "S3": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "S4": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "S5": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "per_story_probes": {
+        "S1": {
+          "S1-Q1": true,
+          "S1-Q2": true,
+          "S1-Q3": true,
+          "S1-Q4": true
+        },
+        "S2": {
+          "S2-Q1": true,
+          "S2-Q2": true,
+          "S2-Q3": true,
+          "S2-Q4": true
+        },
+        "S3": {
+          "S3-Q1": true,
+          "S3-Q2": true,
+          "S3-Q3": true,
+          "S3-Q4": true
+        },
+        "S4": {
+          "S4-Q1": true,
+          "S4-Q2": true,
+          "S4-Q3": false,
+          "S4-Q4": true
+        },
+        "S5": {
+          "S5-Q1": true,
+          "S5-Q2": true,
+          "S5-Q3": true,
+          "S5-Q4": true
+        }
+      },
+      "story1_recall_pct": 100.0,
+      "base_anchor_raw_pct": 84.38,
+      "base_anchor_retention_pct": 90.0,
+      "base_anchor_kept_w0": "27/30",
+      "r_uni": 80,
+      "k_in_used": 256,
+      "k_out_used": 128,
+      "mode": "INFERENCE",
+      "attempt_details": [
+        {
+          "batch_id": "s5_guild_of_syllith_arcanum_vault_0",
+          "status": "STAGED_OK",
+          "knobs": {
+            "steps": 62,
+            "lr": 0.000214,
+            "alpha_scale": 0.942,
+            "damping_lambda": 0.1415,
+            "pair_granularity": "relational",
+            "max_retries": 2
+          },
+          "initial_loss": 3.042974,
+          "final_loss": 0.001491,
+          "ood_pass_rate": 1.0,
+          "regression_drift": 0.001668,
+          "anchor_drop_count": 0,
+          "eta_surv": 0.990097,
+          "f_mem": 0.649151,
+          "reason": "OK"
+        }
+      ]
+    }
+  ]
+}
