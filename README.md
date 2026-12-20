@@ -1,131 +1,107 @@
-# BiNS-LoRA-Eval: Auditable Edge Continual Learning Benchmarks
+# BiNS-LoRA-Eval: Auditable Edge Continual Learning & Multi-Hop Verification Suite
 
-Public, reproducible verification suite for **BiNS-LoRA** (Bi-Orthogonal Null-Space LoRA) on an 8 GB Apple Silicon laptop (`Qwen2.5-Coder-3B-Instruct-MLX-4bit`, greedy decoding `temp=0.0`, `pure_weight_only=True`, zero serve-time context tokens).
+[![Lean 4 Verification](https://github.com/aradhyasharma24-blip/BiNS-LoRA-Eval/actions/workflows/verify-lean.yml/badge.svg)](https://github.com/aradhyasharma24-blip/BiNS-LoRA-Eval/actions/workflows/verify-lean.yml)
 
----
-
-## 1. Problem Statement
-
-Deploying specialized 4-bit quantized LLMs on consumer unified-memory edge hardware (8 GB M1 Air: `< 2.50 GB` Metal training ceiling, `< 2.00 GB` serving ceiling) faces two failure modes:
-
-1. **KV-Cache Memory Wall in Long-Context RAG:** Prefilling 16,000–17,910 tokens on a 3B 4-bit model consumes 567–639 MB of KV cache alone, pushing peak Metal RAM to **2.69–2.73 GB** (breaching the 2.50 GB ceiling) with `> 120 s` prefill latency.
-2. **Catastrophic Forgetting in Continual LoRA:** Naive sequential LoRA and unanchored orthogonal LoRA (`O-LoRA`) degrade prior domains and pre-trained reasoning as domains scale (`T = 5`).
+Public, reproducible verification ledger for **AETHER** (**BiNS-LoRA** + **BLR-MoE v0.7**) on an 8 GiB Apple Silicon laptop (`Qwen2.5-Coder-3B-Instruct-MLX-4bit`, greedy decoding `temp=0.0`, `pure_weight_only=True`, zero serve-time context tokens).
 
 ---
 
-## 2. High-Level System Architecture
+## 1. Executive Summary
 
-BiNS-LoRA is a memory-bounded continual weight-adaptation framework:
-- **Bi-Orthogonal Null-Space Projection:** Constrains low-rank adapter updates orthogonal to a pinned base-model anchor and prior domain activation subspaces maintained via streaming Frequent Directions sketching, without materializing dense weight matrices.
-- **Memory-Bounded Micro-Batched Adaptation:** Answer-only chunked cross-entropy (`bs=1`) with adaptive convergence gating keeps Metal training RAM below the 2.50 GB edge ceiling.
-- **Capacity-Triggered Cluster Spillover:** When a cluster's protected subspace reaches capacity, the frozen adapter (`3.19–6.38 MB`) is paged to disk and reset cleanly to the base anchor, with sub-millisecond inverted-index routing at serve time.
+**AETHER** (`BiNS-LoRA` + `BLR-MoE v0.7`) is a memory-bounded continual weight-space learning and refractory multi-hop synthesis engine for 4-bit quantized LLMs running on consumer 8 GiB unified-memory Apple Silicon (`<= 2.50 GiB` offline adaptation target, `<= 2.00 GiB` interactive serving ceiling).
 
----
-
-## 3. Verified Headline Results
-
-### Table 1: Peer Baseline Comparison (`T = 2` 3-Seed & `T = 5` Single-Band)
-
-| Method / Regime                                 | $D_1$ (/7)    | Sealed Recall            | Gen. Logic (/20)    | Train / Serve RAM |
-| :---------------------------------------------- | :-----------: | :----------------------: | :-----------------: | :---------------: |
-| **Soft `BiNS-LoRA` (`T=2`, 3-seed)**            | `4.33 ± 0.58` | **`11.33 ± 0.58` (/14)** | `7.67 ± 0.58`       | `2.55 / 1.90 GB`  |
-| **Random Subspace (`T=2`, 3-seed)**             | `2.67 ± 2.31` | `9.67 ± 2.31` (/14)      | `9.00 ± 1.00`       | `2.56 / 1.90 GB`  |
-| **`O-LoRA` ($\lambda=0.5$, `T=2`, 3-seed)**     | `5.00 ± 0.00` | `11.33 ± 0.58` (/14)     | `9.00 ± 1.00`       | `2.48 / 1.90 GB`  |
-| **`O-LoRA` ($\lambda=0.5$, `T=5` single-band)** | `1/7`         | `13/29` (`44.8%`)        | `6/20` (`0/7` Math) | `2.37 / 1.81 GB`  |
-| **`BiNS-LoRA` Eviction (`T=5` single-band)**    | `3/7`         | `18/29` (`62.1%`)        | `8/20`              | `2.40 / 1.86 GB`  |
-| **`BiNS-LoRA` v5 (`T=5` single-band)**          | **`4/7`**     | **`20/29` (`69.0%`)**    | `7/20`              | `2.48 / 1.86 GB`  |
-
-### Table 2: Standard General-Reasoning Benchmarks (`50` GSM8K + `50` HumanEval `pass@1`, 95% Wilson CI)
-
-Evaluated independently on `openai/gsm8k` (`test[:50]`) and `openai/openai_humaneval` (`test[:50]`) with greedy decoding (`temp=0.0`, `max_tokens=256`, isolated 5 s subprocess execution).
-
-| Model Arm                                       | GSM8K (/50, 95% Wilson CI)           | HumanEval `pass@1` (/50, 95% Wilson CI) | Serve Peak RAM |
-| :---------------------------------------------- | :----------------------------------: | :-------------------------------------: | :------------: |
-| **`W_0` Base** (`Qwen2.5-Coder-3B-4bit`)        | `20/50` (`40.0%` `[27.6, 53.8]`)     | `43/50` (`86.0%` `[73.8, 93.1]`)        | `2.00 GB`      |
-| **Standard Unified LoRA (`T=2`)**               | `30/50` (`60.0%` `[46.2, 72.4]`)     | `44/50` (`88.0%` `[76.2, 94.4]`)        | `2.13 GB`      |
-| **`O-LoRA` ($\lambda=0.5$, `T=5` single-band)** | `16/50` (`32.0%` `[20.8, 45.8]`)     | `19/50` (`38.0%` `[25.9, 51.9]`)        | `2.05 GB`      |
-| **`BiNS-LoRA` (`T=5` single-band v5)**          | **`24/50` (`48.0%` `[34.8, 61.5]`)** | **`41/50` (`82.0%` `[69.2, 90.2]`)**    | `2.10 GB`      |
-| **`BiNS-LoRA Clustered` (`Cluster 1: D1+D2`)**  | `28/50` (`56.0%` `[42.3, 68.8]`)     | `37/50` (`74.0%` `[60.5, 84.1]`)        | `2.03 GB`      |
-| **`BiNS-LoRA Clustered` (`Cluster 2: D3+D4`)**  | `26/50` (`52.0%` `[38.5, 65.2]`)     | `46/50` (`92.0%` `[81.2, 96.9]`)        | `2.03 GB`      |
-
-### Table 3: Live-Compiled 17,910-Token Real Starlette/FastAPI Corpus (`15` Unseen Probes)
-
-| System                     | Score                 | Mean Query Latency | Context Tokens | Serve Peak RAM                 |
-| :------------------------- | :-------------------: | :----------------: | :------------: | :----------------------------: |
-| **`W_0` Base**             | `6/15` (`40.0%`)      | `1.39 s`           | `0`            | `1.78 GB`                      |
-| **KV-Cached RAG**          | `13/15` (`86.7%`)     | `4.68 s`           | `17,958`       | `2.73 GB` (`> 2.50 GB` breach) |
-| **BM25 Chunk RAG (top-2)** | `11/15` (`73.3%`)     | `2.98 s`           | `437`          | `2.14 GB`                      |
-| **Live `BiNS-LoRA`**       | **`11/15` (`73.3%`)** | **`1.96 s`**       | **`0`**        | **`1.89 GB`**                  |
-
-### Table 4: 3-Seed `T = 5` Single-Band & 2-Domain Clustered Peer Comparison (`seeds=[42, 137, 2026]`)
-
-| Method / Regime                                      | $D_1$ (/7)        | Sealed Recall (/29)                  | Gen. Logic (/20)            | Train / Serve RAM |
-| :--------------------------------------------------- | :---------------: | :----------------------------------: | :-------------------------: | :---------------: |
-| **`O-LoRA` ($\lambda=0.5$, `T=5`, 3-seed)**          | `0.67 ± 0.58`     | `11.67 ± 1.15` (`40.23 ± 3.98%`)     | `7.00 ± 1.00`               | `2.37 / 1.81 GB`  |
-| **`BiNS-LoRA` v5 (`T=5`, 3-seed)**                   | **`1.67 ± 0.58`** | **`15.67 ± 2.52` (`54.02 ± 8.68%`)** | **`8.00 ± 1.00`**           | `2.48 / 1.86 GB`  |
-| **`Clustered O-LoRA` ($\lambda=0.5$, `T=5`, 2-dom)** | `3/7`             | `20/29` (`69.0%`)                    | `9/9/8` (`C1/C2/C3`)        | `2.37 / 1.79 GB`  |
-| **`Clustered BiNS-LoRA` (`T=5`, 2-dom)**             | **`6/7`**         | **`23/29` (`79.3%`)**                | **`10/10/11` (`C1/C2/C3`)** | `2.48 / 1.88 GB`  |
-
-### Table 5: Full 164/164 HumanEval `pass@1` (`seed=42` `T = 5` Checkpoints, 95% Wilson CI)
-
-| Model Arm                                       | Passed (/164) | `pass@1` (95% Wilson CI)                    | Serve Peak RAM | Eval Time |
-| :---------------------------------------------- | :-----------: | :-----------------------------------------: | :------------: | :-------: |
-| **`W_0` Base** (`Qwen2.5-Coder-3B-4bit`)        | `120/164`     | `73.17%` `[65.92, 79.36]`                   | `2.11 GB`      | `909.6 s` |
-| **`O-LoRA` ($\lambda=0.5$, `T=5` single-band)** | `43/164`      | `26.22%` `[20.09, 33.44]`                   | `2.14 GB`      | `557.8 s` |
-| **`BiNS-LoRA` v5 (`T=5` single-band)**          | **`104/164`** | **`63.41%` `[55.81, 70.40]`** (`+37.19 pp`) | `2.14 GB`      | `793.6 s` |
-
-### Table 6: v0.5 Single-Expert Stabilization & v0.6 Disk-Backed MoE-BiNS (`T = 15` Real 2026 Post-Cutoff Corpus)
-
-| Configuration                                               | Sealed OOD Recall      | Routing / Retention                                                             | Serve Peak RAM   |
-| :---------------------------------------------------------- | :--------------------: | :-----------------------------------------------------------------------------: | :--------------: |
-| **v0.5 Single-Expert (`EN-FD + SLRD-BRA + CARG`, 5-story)** | **`19/20` (`95.0%`)**  | **`43/50` (`86.0%`, `+0.00 pp`)** HumanEval-50; `27/30` (`90.0%`) `BASE_ANCHOR` | `2.083 GiB` eval |
-| **v0.6 MoE-BiNS (`--n-max 5`, blurred, `ood=0.50`)**        | `18/47` (`38.30%`)     | `Top-1 = 70.21%`, `Top-2 = 78.72%`, `42/50` HumanEval (`100%` abs)              | `1.899 GiB`      |
-| **v0.6 MoE-BiNS (`--n-max 2`, per-doc proto, `ood=0.50`)**  | `18/39` (`46.15%`)     | `Top-1 = 82.05%`, `Top-2 = 87.18%`, `42/50` HumanEval (`100%` abs)              | `1.879 GiB`      |
-| **v0.6 MoE-BiNS (`--n-max 2`, `ood=0.75`, `steps=72`)**     | **`23/28` (`82.14%`)** | **`Top-1 = 92.86%`**, **`Top-2 = 96.43%`**, **`42/50` HumanEval (`100%` abs)**  | **`1.878 GiB`**  |
-
-### Table 7: v0.7 BLR-MoE Cross-Expert Multi-Hop Synthesis (`n_max=1`, `h_max=4`, `Qwen2.5-Coder-3B-Instruct-MLX-4bit`)
-
-Evaluated under strict transactional gates (`ood_threshold=1.0`, `CARG`, `anchor_risk <= 1.0`, `drift_threshold=0.35`, `ServeRAM <= 2.00 GiB`; peak TrainRAM `2.6318–2.6511 GiB` across `E0–E3`; raw ledger: [`results/v07_multihop_blr_results.json`](results/v07_multihop_blr_results.json)).
-
-| Suite        | Evaluation Arm / Metric              | Verified Result                                 | Gate / Telemetry                                  |
-| :----------- | :----------------------------------- | :---------------------------------------------: | :-----------------------------------------------: |
-| **Suite 1**  | `W_0` Leak Filter (`28` probes)      | **`0/28` (`0.0%`)**                             | Zero base leakage                                 |
-| **Suite 2**  | Single-Hop Controls (`E0–E3`)        | **`16/16` (`100.0%`)**                          | `Router Top-1 = 16/16` (`100.0%`)                 |
-| **Suite 3**  | `W_0` / Static Top-1 / Static Top-2  | `0/12` (`0.0%`) each                            | `0/4` on 2H, 3H, 4H                               |
-| **Suite 3**  | **BLR-MoE v0.7 (`ICR-BLR`)**         | **`9/12` (`75.0%`)** (`3/4` each 2H/3H/4H)      | **`BLR ServeRAM = 1.9347 GiB`** (`<= 2.00 GiB`)   |
-| **Suite 4**  | Uncompiled Nonce Abstention          | **`4/4` (`100.0%`)**                            | Zero false routing                                |
-| **Suite 5a** | `BASE_ANCHOR` Abstention / Retention | `32/32` (`100.0%` abs.) / `30/32` (`93.75%`)    | `CARG`, `anchor_risk <= 1.0`, `drift=0.35`        |
-| **Suite 5b** | HumanEval-50 `pass@1`                | `50/50` (`100.0%` abs.) / **`42/50` (`84.0%`)** | 95% CI `[71.49, 91.66]`; HE ServeRAM `2.0887 GiB` |
-
-**Per-Chain Suite 3 Breakdown (`trace=[0, 1, 2, 3]` on all 12 queries) & Failure Mode (`C1 / Mirek-218`):**
-- `C0` (`Velora-719`): **3/3** (`Oakhaven-82`, `Nyx-305`, `Cobalt-991`); `C2` (`Brindle-532`): **3/3** (`Galleon-76`, `Quarry-614`, `Saffron-378`); `C3` (`Zephyr-841`): **3/3** (`Linden-58`, `Orchid-923`, `Topaz-662`).
-- `C1` (`Mirek-218`): **0/3** — `E0` achieves `100%` single-hop recall in isolation (`Suite 2 = 16/16`, `Solace-63`) and routing traverses `[0, 1, 2, 3]`, but under multi-hop framing the 4-bit 3B adapter emits `Kestrel-63` at hop 0 (blending `C0`'s `Kestrel` prefix with `C1`'s `-63` suffix instead of `Solace-63`), cascading to `Oakhaven-91` (2H vs. `Tarnish-91`), `Nyx-305` (3H vs. `Vesper-407`), and `Cobalt-991` (4H vs. `Amber-854`).
+- **Beats the KV-Cache Memory Wall:** Full-context KV-cached RAG on 16,000–17,910 tokens consumes 567–639 MiB of KV cache alone, pushing peak Metal RAM to `2.69–2.73 GiB` (breaching the 2.50 GiB ceiling) with `> 120 s` prefill. AETHER compiles knowledge directly into low-rank adapters and disk-backed SSD experts (`0` serve-time context tokens, `1.88–1.9347 GiB` serve RAM).
+- **Prevents Catastrophic Forgetting:** Orthogonal subspace protection against a pinned base-model anchor (`W_0`), transactional verify-before-commit gating, and capacity-triggered SSD expert spillover preserve general math and coding (`63.41%` vs. `26.22%` for `O-LoRA` on full HumanEval-164; `86.0%` on HumanEval-50 under live v0.5 stabilization; `84.0%` with `100.0%` router abstention under v0.6/v0.7).
+- **Enables Cross-Expert Multi-Hop Synthesis (`BLR-MoE v0.7`):** Isolated-cue refractory chaining composes up to 4 disjoint frozen SSD experts without context concatenation, achieving **`75.0%` (`9/12`)** across 2-, 3-, and 4-hop queries (vs. `0/12` for `W_0`, Static Top-1, and Static Top-2) at **`1.9347 GiB`** peak BLR serving RAM.
 
 ---
 
-## 4. Quick Audit & Reproducibility
+## 2. Headline Results
 
-Verify all SHA-256 checksums, recompute every percentage and 95% Wilson CI from raw per-problem records, and inspect the headline tables (2 seconds, zero dependencies):
+All metrics below are independently recomputed from raw per-problem records in [`results/`](results/) by [`verify_results.py`](verify_results.py) with 95% Wilson confidence intervals.
+
+### A. Cross-Track Headline Summary
+
+| Benchmark / Track | System / Arm | Verified Score | Key Baseline / Gate | Serve RAM | Raw Ledger |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **v0.7 BLR-MoE Multi-Hop (2–4H)** | **BLR-MoE v0.7** | **`9/12` (`75.0%`)** (`3/4` each 2H/3H/4H) | `0/12` (`W_0`, Static Top-1/Top-2); `16/16` 1-hop; `4/4` nonce abs. | **`1.9347 GiB`** | [`v07_multihop_blr_results.json`](results/v07_multihop_blr_results.json) |
+| **v0.7 Safety & Code Retention** | `BASE_ANCHOR` / HumanEval-50 | `30/32` (`93.75%`) / **`42/50` (`84.0%`)** | `100.0%` abstention (`32/32` anchor, `50/50` HE-50; CI `[71.49, 91.66]`) | `2.0887 GiB` (HE) | [`v07_multihop_blr_results.json`](results/v07_multihop_blr_results.json) |
+| **Full HumanEval-164 `pass@1`** | **`BiNS-LoRA` v5 (`T=5`, `seed=42`)** | **`104/164` (`63.41%`)** `[55.81, 70.40]` | **`+37.19 pp`** vs. `O-LoRA` `43/164` (`26.22%`); `W_0` `120/164` (`73.17%`) | `2.14 GB` | [`v02_full_humaneval_164_results.json`](results/v02_full_humaneval_164_results.json) |
+| **GSM8K-50 & HumanEval-50** | `BiNS-LoRA` (`T=5` / Clustered) | `48.0%–56.0%` GSM8K / `82.0%–92.0%` HE-50 | `O-LoRA` `T=5`: `16/50` (`32.0%`) GSM8K, `19/50` (`38.0%`) HE-50 | `2.03–2.10 GB` | [`v02_standard_benchmarks_results.json`](results/v02_standard_benchmarks_results.json) |
+| **v0.5 Live Continual (5-Story)** | Homeostatic Single-Expert | **`19/20` (`95.0%`)** OOD, `5/5` commits | **`43/50` (`86.0%`, `+0.00 pp` vs. `W_0`)** HE-50; `27/30` (`90.0%`) anchor | `2.083 GiB` (HE) | [`v05_model_mesh_live_results.json`](results/v05_model_mesh_live_results.json), [`v05_humaneval50_comparison.json`](results/v05_humaneval50_comparison.json) |
+| **v0.6 Disk-Backed MoE (`T=15` Docs)** | Per-Doc Sub-Proto + Strict Gate | **`23/28` (`82.14%`)** OOD (`0.0%` `W_0` base) | `92.86%` Top-1 (`96.43%` Top-2) routing; `42/50` (`84.0%`, `100%` abs.) | **`1.8776 GiB`** | [`v06_moe_stress_results.json`](results/v06_moe_stress_results.json) |
+| **17,910-Token Starlette/FastAPI** | Live `BiNS-LoRA` (`0` ctx tokens) | **`11/15` (`73.3%`)** (`1.96 s` / query) | Ties BM25 (`2.98 s`, `2.14 GB`); KV-RAG `2.73 GB` (`>2.50` breach, `4.68 s`) | **`1.89 GB`** | [`v02_real_16k_doc_results.json`](results/v02_real_16k_doc_results.json) |
+
+### B. `T = 5` Retention vs. `O-LoRA` (3-Seed Single-Band & Clustered)
+
+| Method / Regime | $D_1$ (/7) | Sealed Recall (/29) | Gen. Logic (/20) | Train / Serve RAM | Raw Ledger |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `O-LoRA` ($\lambda=0.5$, `T=5`, 3-seed) | `0.67 ± 0.58` | `11.67 ± 1.15` (`40.23%`) | `7.00 ± 1.00` | `2.37 / 1.81 GB` | [`v02_t5_multiseed_olora_vs_bins_results.json`](results/v02_t5_multiseed_olora_vs_bins_results.json) |
+| **`BiNS-LoRA` v5 (`T=5`, 3-seed)** | **`1.67 ± 0.58`** | **`15.67 ± 2.52` (`54.02%`)** | **`8.00 ± 1.00`** | `2.48 / 1.86 GB` | [`v02_t5_multiseed_olora_vs_bins_results.json`](results/v02_t5_multiseed_olora_vs_bins_results.json) |
+| `O-LoRA` ($\lambda=0.5$, `T=5` single-band) | `1/7` | `13/29` (`44.8%`) | `6/20` (`0/7` Math) | `2.37 / 1.81 GB` | [`v02_olora_t5_single_band_results.json`](results/v02_olora_t5_single_band_results.json) |
+| `BiNS-LoRA` Eviction (`T=5` single-band) | `3/7` | `18/29` (`62.1%`) | `8/20` | `2.40 / 1.86 GB` | [`v02_bins_t5_eviction_results.json`](results/v02_bins_t5_eviction_results.json) |
+| **`BiNS-LoRA` v5 (`T=5` single-band)** | **`4/7`** | **`20/29` (`69.0%`)** | `7/20` | `2.48 / 1.86 GB` | [`v02_bins_t5_v5_results.json`](results/v02_bins_t5_v5_results.json) |
+| `Clustered O-LoRA` ($\lambda=0.5$, `T=5`, 2-dom) | `3/7` | `20/29` (`69.0%`) | `9/9/8` (`C1/C2/C3`) | `2.37 / 1.79 GB` | [`v02_t5_clustered_olora_results.json`](results/v02_t5_clustered_olora_results.json) |
+| **`Clustered BiNS-LoRA` (`T=5`, 2-dom)** | **`6/7`** | **`23/29` (`79.3%`)** | **`10/10/11` (`C1/C2/C3`)** | `2.48 / 1.88 GB` | [`v02_bins_clustered_t5_v2_results.json`](results/v02_bins_clustered_t5_v2_results.json) |
+
+### C. 4-Arm Reviewer Ablations (`T = 2`, `pure_weight_only=True`)
+
+Raw ledger: [`results/v02_reviewer_ablations_results.json`](results/v02_reviewer_ablations_results.json).
+
+| Ablation Arm | Sealed (/14) | Gen. Logic (/20) | Train / Serve RAM |
+| :--- | :---: | :---: | :---: |
+| **Soft BiNS-LoRA (Frequent Directions)** | `11/14` (`78.6%`) | **`9/20`** | `2.55 / 1.90 GB` |
+| **Random Orthogonal Subspace** | `10/14` (`71.4%`) | `8/20` | `2.54 / 1.95 GB` |
+| **Input-Only Null-Space** | `11/14` (`78.6%`) | `8/20` | `2.55 / 1.90 GB` |
+| **Strict Bi-Orthogonal** | **`12/14` (`85.7%`)** | `7/20` | `2.55 / 1.90 GB` |
+
+Additional supporting ledgers: [`v02_bins_lora_results.json`](results/v02_bins_lora_results.json) (`T=2` baseline comparison vs. [`v02_unified_baseline_results.json`](results/v02_unified_baseline_results.json)), [`v02_peer_baselines_multiseed_results.json`](results/v02_peer_baselines_multiseed_results.json) (`T=2` 3-seed baselines), [`v02_vs_real_rag_results.json`](results/v02_vs_real_rag_results.json) (KV-cache RAM scaling sweep), [`v02_ssr_contradiction_results.json`](results/v02_ssr_contradiction_results.json) (amendment handling), and [`v05_humaneval50_w0.json`](results/v05_humaneval50_w0.json).
+
+---
+
+## 3. Verification Instructions
+
+Verify SHA-256 integrity for all 33 synced artifacts (`data/`, `docs/`, `figures/`, and `results/`) and independently recompute every headline table, exact count, and 95% Wilson CI (zero external dependencies):
 
 ```bash
+# 1. Verify SHA-256 checksums locally (macOS / Linux)
+shasum -a 256 -c SHA256SUMS.txt
+
+# 2. Run the zero-dependency audit script (verifies checksums, coverage, counts, and 95% Wilson CIs)
 python3 verify_results.py
 ```
 
-To reproduce the v0.7 BLR-MoE multi-hop benchmark (Suites 1–5 + HumanEval-50) from the private AETHER repository on Apple Silicon (`Qwen2.5-Coder-3B-Instruct-MLX-4bit`):
+### Formal Verification (Lean 4)
+
+Standalone, Mathlib-free Lean 4 (`v4.37.1`) proofs in [`verification/lean/`](verification/lean/) compile with `lake build --wfail` (zero warnings, zero `sorry`s, zero `sorryAx`, standard Lean axioms only: `propext`, `Classical.choice`, `Quot.sound`):
+
+- **[`AetherVerify/EveConstraints.lean`](verification/lean/AetherVerify/EveConstraints.lean)** — formal model of `ConstraintSet` (`checkAll`, `getMinimumMargin`, `projectAll`):
+  - `checkAll_empty`, `getMinimumMargin_empty`, `projectAll_empty` (empty-set edge cases)
+  - `checkAll_true_iff`, `checkAll_sign_consistent` (sign consistency between validation and minimum margin)
+  - `projectAll_singleton_sound`, `projectAll_singleton_idempotent`, `projectAll_sound_of_nonInterfering` (projection soundness and idempotence)
+- **[`AetherVerify/CompilerFSM.lean`](verification/lean/AetherVerify/CompilerFSM.lean)** — formal model of the atomic `IDLE -> STAGED -> VERIFIED / GATE_FAILED -> COMMITTED / ROLLED_BACK` transaction state machine:
+  - `no_commit_from_idle`, `no_commit_from_staged`, `no_commit_from_gateFailed`
+  - `commit_step_requires_verified`, `no_reach_committed_from_gateFailed`
+  - `committed_from_idle_all_gates_passed` (every reachable `COMMITTED` state satisfies `eveOk ∧ cargOk ∧ baseAnchorOk ∧ oodOk`)
+  - `committed_terminal`, `rolledBack_terminal`
+
+Reproduce locally (prints `#print axioms` verification output):
 
 ```bash
-poc/.venv/bin/python -u benchmarks/bench_v07_multihop_blr.py --reuse-experts --n-max 1
+cd verification/lean && lake build --wfail
 ```
-
-Repository layout:
-- `results/` — Verified raw JSON outputs including per-problem transcripts, timings, and Metal RAM telemetry.
-- `data/` — Cached deterministic benchmark datasets (`gsm8k_test50.json`, `humaneval_test50.json`, `humaneval_full164.json`).
-- `figures/` — Publication plots (`fig1_kv_cache_cliff.pdf`, `fig2_logic_vs_recall.pdf`).
-- `verify_results.py` — Zero-dependency Python 3 audit script.
-- `SHA256SUMS.txt` — SHA-256 checksums for all files in `results/` and `data/`.
 
 ---
 
-## 5. Code & Collaboration Access
+## 4. Repository Map
 
-Core BiNS-LoRA training kernel and AETHER compiler are held in a private repository during active scaling to 14B–70B models. Full source code, checkpoints, and technical manuscript are available to collaborating faculty, labs, and compute-grant reviewers upon request (`s20aradhya@gmail.com`).
+| Path | Public Verification Contents (Included Here) |
+| :--- | :--- |
+| [`results/`](results/) | 20 verified benchmark JSON logs with per-problem outputs, timings, and Metal RAM telemetry (`v0.2` through `v0.7 BLR-MoE`). |
+| [`data/`](data/) | Deterministic benchmark evaluation sets (`gsm8k_test50.json`, `humaneval_test50.json`, `humaneval_full164.json`, `v05_model_mesh_stories.json`, `post_cutoff_docs_manifest.json`). |
+| [`figures/`](figures/) | Public publication figures (`fig1_kv_cache_cliff.pdf`, `fig2_logic_vs_recall.pdf`, `fig_architecture_conceptual.pdf`, `fig_general_and_scaling.pdf`, `fig_moe_and_multihop.pdf`, `fig_ram_and_latency.pdf`). |
+| [`docs/`](docs/) | Public pre-agreement technical briefs ([`AETHER_Technical_Brief_Public.pdf`](docs/AETHER_Technical_Brief_Public.pdf), [`bins_lora_faculty_brief_public.pdf`](docs/bins_lora_faculty_brief_public.pdf)). |
+| [`verify_results.py`](verify_results.py) | Zero-dependency Python 3 audit harness verifying checksums, manifest coverage, and all 8 summary tables. |
+| [`SHA256SUMS.txt`](SHA256SUMS.txt) | SHA-256 checksum manifest covering every tracked file in `data/`, `docs/`, `figures/`, and `results/`. |
+
+**Withheld in Private Core Repository:** Proprietary BiNS-LoRA training kernels, subspace projection formulations, internal layer mappings, hyperparameter optimization schedules, disk-backed routing internals, and the AETHER compilation pipeline are held in a private repository during active scaling to 14B–70B models. Full source code and checkpoints are available to collaborating faculty, labs, and compute-grant reviewers upon request (`s20aradhya@gmail.com`).

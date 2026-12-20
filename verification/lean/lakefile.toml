@@ -1,0 +1,6 @@
+name = "AetherVerify"
+version = "0.1.0"
+defaultTargets = ["AetherVerify"]
+
+[[lean_lib]]
+name = "AetherVerify"

@@ -1,0 +1,26 @@
+name: Lean 4 Verification
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify-lean:
+    name: Build Lean 4 Proofs (lake build --wfail)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan (Lean 4)
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Verify toolchain version
+        working-directory: verification/lean
+        run: cat lean-toolchain && lean --version
+
+      - name: Build Lean 4 proofs and print axiom audit
+        working-directory: verification/lean
+        run: lake build --wfail

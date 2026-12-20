@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 *.pyo
 .venv/
+verification/lean/.lake/
 *.egg-info/
 
 ._*
